@@ -5,3 +5,7 @@
   draw them. In season, and everyone has felt it. It must end on an answer
   the viewer can keep: the human turned down an ending on "nobody knows yet",
   so what is still debated goes in the description at most.
+- 2026-12-26 · script + take · script b, read by take1, unchanged: the human
+  preferred it by ear. It opens on the door ("문만 열려는데 왜 찌릿할까요?",
+  answered at once by "문까지 걸어왔으니까요"); variant a opened on "이 정전기,
+  발밑에서 시작됐어요". No notes on wording or pronunciation.
