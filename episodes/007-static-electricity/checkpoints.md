@@ -9,3 +9,6 @@
   preferred it by ear. It opens on the door ("문만 열려는데 왜 찌릿할까요?",
   answered at once by "문까지 걸어왔으니까요"); variant a opened on "이 정전기,
   발밑에서 시작됐어요". No notes on wording or pronunciation.
+- 2026-12-26 · storyboard · on hold, not approved: the flow drew no notes, but
+  the pictures look flat to the human. Before production, one agent draws the
+  opening beats with any engine and look it likes, to compare.

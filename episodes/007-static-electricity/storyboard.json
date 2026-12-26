@@ -1,0 +1,1908 @@
+{
+  "slug": "007-static-electricity",
+  "loop": false,
+  "notes": [
+    "Written against script.md (script b) and take1@1.08.words.json, which narration.json names.",
+    "WORLD. Everything is one picture seen through one Camera, so the shoe of the close-up is the shoe of the person who walks. Coordinates are world px, origin top-left, y down, and equal frame px only at zoom 1. A world point p shows at (540, 745) + zoom × (p − center). Three framings: CLOSE-UP center [685.4, 720.5] zoom 4.2 (hand and knob: B1, B9, B10, B11, identical each time), WIDE center [445, 745] zoom 0.85 (whole person: B2, B7, B8), CONTACT center [532, 1084.4] zoom 5.2 (one shoe on the carpet: B3–B6). Ground line (carpet top) y 1120: on screen 1064 WIDE, 930 CONTACT.",
+    "STROKES AND MARKS KEEP THEIR SCREEN SIZE. The zoom runs from 0.85 to 5.2, so the new components divide every stroke width by the live zoom (read the Camera's state): outlines stroke.line 4, the hand's outline stroke.hand 5. Charge discs are 44 + 1.5 × (zoom − 1) px across on screen: 44 WIDE, 49 CLOSE-UP, 50 CONTACT. Grains are 24 px dots on screen, the spark 430 px.",
+    "THE WALK IS A TREADMILL. The person's body stays at world x 470; walking scrolls the ground (carpet pile, prints and the + marks on them, door) to the left by the distance walked, so the camera never tracks and centers stay in range. A planted foot is fixed to the ground, never sliding on it. Door drawn x = its resting x + the distance still to walk.",
+    "EDGES. The Camera's clip is 8 px inside the bounds and the visual zone here (x 148–932, y 248–1242; prop inset 8, theme default 4), because white outlines, red discs and the arm run off it (005: a white edge rings about 8 px in the encode). The knob's outline ends at x 920 in the close-up.",
+    "COUNTS, the contact (B3–B6). Eight seats in the carpet, numbered 0–7, one grain in each. B3: grains 0, 1, 3, 4, 6, 7 cross to the shoe, 2 and 5 stay. B4: 1 and 6 go back to their seats, 0, 3, 4, 7 stay on the sole. B5: + on seats 0, 3, 4, 7 and − on the same four on the sole: 4 and 4. B6: during the one slide the grains 1, 2, 5, 6 cross too: 8 and 8. No grain is ever added or removed: each is in its seat, or on the sole leaving a hollow ring that becomes a +. The four grains still in their seats in B5 stay plain white dots.",
+    "COUNTS, the walk (B7–B8). One foot lift = one + left on that print and one − on the person, at the same moment. 19 steps run evenly from B7's '걸을' to B9's '손끝이': 8.82 s with the pauses below, about 0.46 s a step. The first step only finishes the near foot already in the air (B6 ends with it lifted), so there are 18 lift-offs: 8 by the end of B7, 5 on the humid day, 5 in winter. The humid day drains the person to 4, so winter ends at 9, the full body (9 slots). If pauses move, keep those rules (one per lift, drain to 4, 9 at the door) and retune the step count, odd so that the near foot lands last. The + marks scroll out at the left with their prints, so at most four are in view at once while the person carries more; one sign per step replaces the close-up's 8 and 8, a different scale.",
+    "NO NAME FOR WHAT MOVES. The grains carry no sign and are not called electrons in any label (C5). Signs first light in B5. + and − are drawn only as discs, never spoken for a side: shoe and person −, carpet + (C6).",
+    "HUMID DAY (C9). The − leave only along the wet film on the outside of a planted shoe and fade 30 px into the carpet. None may leave from the body, the hand or the head into the air. Winter changes nothing but the film and the badge; the − count grows only at lift-offs.",
+    "ONE SPARK. B1, B9 and B11 draw the same Spark at the same world point [708, 718] and size, on screen at (635, 735), 430 px. In B1 and B9 a fingertip ends 9 world px (38 px on screen) from the knob's rim, in B11 the key's tip ends at the same point. Neither ever touches the knob on screen.",
+    "LOOP. Last frame to frame 0 is a match cut: camera, door, knob, spark and the point where hand or key ends are identical, and only the gripped key becomes a fingertip (script B11). The frames therefore differ by design, so loop is false: true would hold check-render to 500 px. Show Spark's same flicker variant (variant 0) on the last frame and on frame 0.",
+    "FRAME 0 is visible before any sound: knob, pointing hand and the 430 px spark over the whole visual zone. The other visibleAtStart elements (carpet, the person's body) are outside this framing.",
+    "DRAW ORDER is declaration order: carpet < door < me < sole < body < badge, and each spark on top; the badge shares space with nothing. The hand is in front of the door, the charges are in front of the person, the sparks in front of all.",
+    "PACING. Pauses are the script's holds (B2 0.3, B5 0.8, B7 0.3, B9 0.6, B11 0.6) plus B6 0.3, so 8 and 8 can be seen after the slide, and B8 0.4, two more winter steps of the walk to the door. B4 must stay 0: the take breathes there and has no 0.15 s silence. Estimated length 42.0 s.",
+    "Checked in a scratch SVG draft of the ten beat ends built from the geometry below. Extents on screen: knob x 635–920, y 516–802 in the close-up; person x 459–663 (head), y 515–1064 WIDE, door x 752–927, badge x 175–365, y 294–484; shoe x 301–779 CONTACT, 436–914 after the slide; sole discs 59 px apart (9 px between them). Ink spans the full clip width at every beat end (door and arm in the close-up, carpet otherwise), so centering holds by construction. Swing arm and mid-step legs are not measured. Captions measured at 60 px bold: the widest are '전하가 한꺼번에 빠져나가면서' 702 px and the first, 696 px."
+  ],
+  "colors": {
+    "blue": "− 전하 (신발, 사람)",
+    "red": "+ 전하 (카펫)",
+    "yellow": "불꽃, 전하가 지나는 살갗",
+    "teal": "습한 날의 물 (빗방울, 신발의 물막)",
+    "text": "부호 없는 알갱이, 윤곽선, 열쇠",
+    "muted": "사람, 문, 카펫"
+  },
+  "components": [
+    {
+      "name": "Camera",
+      "status": "existing (003), extended",
+      "spec": "Reused as is (moveTo {center, zoom}; shift and zoom move linearly together), with two optional props: start {center, zoom}, the framing on frame 0 (default: at rest, zoom 1), and inset, the clip's distance inside the bounds and the visual zone (default cameraInset 4; 8 here). Components that keep strokes at screen size read its state."
+    },
+    {
+      "name": "Carpet",
+      "status": "new",
+      "spec": "The carpet in side view. Props: ground (y of its top), color. Drawing: a filled band from ground down past the frame's bottom and past both sides at every framing (muted at 0.22 over the background), a 4 px muted line along the top, and short slanted pile strokes on that line every 6 world px, muted 0.8. Prints: a shoe-long flattened dent just under the top line (from x ±40 at ground + 3 to ±34 at ground + 13), text at 0.4. Props prints: x of the prints there from the start. During the walk each lift-off leaves a print where the foot stood. Pile and prints scroll with the walker (prop walker). Actions: lightPrints (each print rises to 0.9 and back in turn, left to right, over the span), clearPrints (removes all prints at once, used out of view), exit."
+    },
+    {
+      "name": "Door",
+      "status": "new",
+      "spec": "A door seen from the front with a round metal knob near its left edge. Props: knob [x, y], r (34), walker. Drawing: panel from x knob − 48 to knob + 158, y 300 to the ground, fill muted 0.18 over the background, 5 px muted outline; two recessed panels (x knob + 44 to + 124, y 360–620 and 790–1060) in 4 px muted at 0.7; the knob a disc of r 34 (muted 0.55) with an inner disc r 25 (muted 0.9), both outlined 4 px in text, and a short text highlight arc (r 17, 100°–170°). No keyhole: it would suggest unlocking. Actions: wait (invisible change, used out of view: from now on the door stands where the walker's coming walk ends, so it is out of frame until the last steps), exit. x is its resting x plus the walker's distance still to walk."
+    },
+    {
+      "name": "Walker",
+      "status": "new, built from figure.ts and Person's chibi look",
+      "spec": "The 003 chibi figure in side view, facing screen right. It is separate from Person, whose looks, turn and raised open hand are all front/back. Solid as Person is: body muted 0.5 over the background, hair 0.3, far leg and far shoe 0.35, shoes 0.7, hands 0.75, outlines text. Proportions in r (92) from the head's center (x 470, y 594): head radius 1.3r with hair over the back and top, one eye (0.6, 0.1) and a small smile near the front edge in head radii; a bell body from 0.9r to 4.1r below, ±0.85r at the shoulders, ±1.15r at 2.7r; two legs (tubes, radius 20) from the hip at 3.6r to the ankles, bending forward at the knee; shoes from geometry.shoe (origin: middle of the sole's bottom; the lowest 12 px are the sole band, three laces on the near shoe), toe right; arm a tube from the shoulder (0.1r, 1.85r), radius 0.3r tapering to 18.5 at the wrist. Hands from geometry in hand coordinates (origin at the fingertip or key tip, x forward, y down), turned up by deg about that origin; the arm follows the wrist. pointing: index out, thumb along the curled fingers, a small nail. grip: a fist round a key, whose blade comes out in front (near white: text 0.85 over the background, 3 px outline), the thumb pressed on top, three finger creases below, and the key's round bow inside the fist drawn as a dashed text line (4 px, 0.75), so the skin is seen to wrap it. Reach pose: tip on the line at deg from the knob's center, gap px from its rim. Props: at, r, ground, stance [far, near] (foot x offsets), step (px a step), hand, deg, gap, knob. Actions: flinch {gap, lift} (hand back, near foot lifts: a start; it stays there), setFoot {lift} (near foot straight up or down, x fixed), slideFoot {dx} (near foot along the ground, body still), walk {steps} (starts an even walk that ends exactly on the later arrive cue: step length step, feet alternate from the near foot, each lifting straight up 20 px in the first quarter, forward, straight down in the last quarter; arms swing ±20°; it runs on through beat ends and pauses), arrive {gap} (the walk ends in the standing stance; over its span the arm rises to the reach pose), reach {gap}, retreat (the hand goes back along its line until fully out of the close-up), setHand {hand: pointing | grip} (instant, out of view), squeeze (the fist tightens to 0.96 and back, its outline thickening), wet {on} (a teal film 5 px on screen round the outside of both shoes down to the carpet, fading in or out), glow {part: tip | grip | none} (yellow 0.4, soft-edged, inside the hand: tip = only the last 12 px of the finger; grip = all the skin within 26 px of the key, clipped to the fist), pulse {part: key}. State for the other components: distance walked and still to walk, each foot's x, lift and lift-off frames, and the hand's transform.",
+      "geometry": {
+        "units": "world px, polygons in order",
+        "pointing": [
+          [
+            -8.5,
+            8.5
+          ],
+          [
+            -6.8,
+            8.3
+          ],
+          [
+            -5.2,
+            7.9
+          ],
+          [
+            -3.8,
+            7.1
+          ],
+          [
+            -2.5,
+            6.0
+          ],
+          [
+            -1.4,
+            4.7
+          ],
+          [
+            -0.6,
+            3.3
+          ],
+          [
+            -0.2,
+            1.7
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.2,
+            -1.7
+          ],
+          [
+            -0.6,
+            -3.3
+          ],
+          [
+            -1.4,
+            -4.7
+          ],
+          [
+            -2.5,
+            -6.0
+          ],
+          [
+            -3.8,
+            -7.1
+          ],
+          [
+            -5.2,
+            -7.9
+          ],
+          [
+            -6.8,
+            -8.3
+          ],
+          [
+            -8.5,
+            -8.5
+          ],
+          [
+            -44,
+            -10
+          ],
+          [
+            -48.1,
+            -12.1
+          ],
+          [
+            -52.4,
+            -13.9
+          ],
+          [
+            -57.0,
+            -15.2
+          ],
+          [
+            -61.8,
+            -16.2
+          ],
+          [
+            -66.8,
+            -16.8
+          ],
+          [
+            -72.0,
+            -17.0
+          ],
+          [
+            -77.9,
+            -16.9
+          ],
+          [
+            -83.6,
+            -16.6
+          ],
+          [
+            -89.0,
+            -16.0
+          ],
+          [
+            -94.2,
+            -15.2
+          ],
+          [
+            -99.2,
+            -14.2
+          ],
+          [
+            -104.0,
+            -13.0
+          ],
+          [
+            -104,
+            20
+          ],
+          [
+            -100.1,
+            21.5
+          ],
+          [
+            -96.4,
+            23.2
+          ],
+          [
+            -93.0,
+            25.2
+          ],
+          [
+            -89.8,
+            27.6
+          ],
+          [
+            -86.8,
+            30.1
+          ],
+          [
+            -84.0,
+            33.0
+          ],
+          [
+            -81.2,
+            35.7
+          ],
+          [
+            -78.0,
+            37.8
+          ],
+          [
+            -74.5,
+            39.2
+          ],
+          [
+            -70.7,
+            40.1
+          ],
+          [
+            -66.5,
+            40.4
+          ],
+          [
+            -62.0,
+            40.0
+          ],
+          [
+            -56.4,
+            39.8
+          ],
+          [
+            -51.4,
+            39.1
+          ],
+          [
+            -47.2,
+            37.9
+          ],
+          [
+            -43.8,
+            36.2
+          ],
+          [
+            -41.0,
+            34.1
+          ],
+          [
+            -38.9,
+            31.6
+          ],
+          [
+            -37.6,
+            28.5
+          ],
+          [
+            -37.0,
+            25.0
+          ],
+          [
+            -36.6,
+            21.5
+          ],
+          [
+            -36.7,
+            18.4
+          ],
+          [
+            -37.2,
+            15.6
+          ],
+          [
+            -38.3,
+            13.2
+          ],
+          [
+            -39.9,
+            11.2
+          ],
+          [
+            -42.0,
+            9.5
+          ]
+        ],
+        "pointingThumb": {
+          "path": [
+            [
+              -82,
+              14
+            ],
+            [
+              -66,
+              15
+            ],
+            [
+              -46,
+              17
+            ]
+          ],
+          "radius": 7.5
+        },
+        "fist": [
+          [
+            -64,
+            -14
+          ],
+          [
+            -66.2,
+            -17.0
+          ],
+          [
+            -68.8,
+            -19.7
+          ],
+          [
+            -71.7,
+            -21.9
+          ],
+          [
+            -75.0,
+            -23.8
+          ],
+          [
+            -78.7,
+            -25.2
+          ],
+          [
+            -82.8,
+            -26.2
+          ],
+          [
+            -87.2,
+            -26.8
+          ],
+          [
+            -92.0,
+            -27.0
+          ],
+          [
+            -98.4,
+            -26.5
+          ],
+          [
+            -104.4,
+            -25.6
+          ],
+          [
+            -110.0,
+            -24.2
+          ],
+          [
+            -115.1,
+            -22.6
+          ],
+          [
+            -119.8,
+            -20.5
+          ],
+          [
+            -124.0,
+            -18.0
+          ],
+          [
+            -124,
+            18
+          ],
+          [
+            -121.2,
+            21.8
+          ],
+          [
+            -118.2,
+            25.0
+          ],
+          [
+            -115.0,
+            27.8
+          ],
+          [
+            -111.6,
+            30.0
+          ],
+          [
+            -107.9,
+            31.8
+          ],
+          [
+            -104.0,
+            33.0
+          ],
+          [
+            -95.9,
+            34.0
+          ],
+          [
+            -88.6,
+            34.6
+          ],
+          [
+            -82.2,
+            34.6
+          ],
+          [
+            -76.5,
+            34.2
+          ],
+          [
+            -71.7,
+            33.4
+          ],
+          [
+            -67.6,
+            32.1
+          ],
+          [
+            -64.4,
+            30.3
+          ],
+          [
+            -62.0,
+            28.0
+          ],
+          [
+            -60.2,
+            24.3
+          ],
+          [
+            -58.9,
+            20.6
+          ],
+          [
+            -58.0,
+            16.7
+          ],
+          [
+            -57.5,
+            12.6
+          ],
+          [
+            -57.5,
+            8.5
+          ],
+          [
+            -57.9,
+            4.2
+          ],
+          [
+            -58.8,
+            -0.1
+          ],
+          [
+            -60.1,
+            -4.6
+          ],
+          [
+            -61.8,
+            -9.3
+          ]
+        ],
+        "fistThumb": {
+          "path": [
+            [
+              -110,
+              -14
+            ],
+            [
+              -90,
+              -15
+            ],
+            [
+              -64,
+              -11
+            ]
+          ],
+          "radius": 9
+        },
+        "keyBlade": [
+          [
+            0,
+            -2
+          ],
+          [
+            -4,
+            -6
+          ],
+          [
+            -72,
+            -6
+          ],
+          [
+            -72,
+            6
+          ],
+          [
+            -34,
+            6
+          ],
+          [
+            -34,
+            2
+          ],
+          [
+            -29,
+            2
+          ],
+          [
+            -29,
+            7
+          ],
+          [
+            -23,
+            7
+          ],
+          [
+            -23,
+            2
+          ],
+          [
+            -18,
+            2
+          ],
+          [
+            -18,
+            6
+          ],
+          [
+            -12,
+            6
+          ],
+          [
+            -12,
+            2
+          ],
+          [
+            -8,
+            2
+          ],
+          [
+            -3,
+            3
+          ]
+        ],
+        "keyBow": {
+          "center": [
+            -86,
+            0
+          ],
+          "r": 17,
+          "hole": {
+            "center": [
+              -91,
+              0
+            ],
+            "r": 6
+          }
+        },
+        "shoe": [
+          [
+            -46,
+            0
+          ],
+          [
+            -46,
+            -12
+          ],
+          [
+            -46.2,
+            -18.1
+          ],
+          [
+            -46.0,
+            -24.2
+          ],
+          [
+            -45.5,
+            -30.5
+          ],
+          [
+            -44.7,
+            -36.9
+          ],
+          [
+            -43.5,
+            -43.4
+          ],
+          [
+            -42.0,
+            -50.0
+          ],
+          [
+            4,
+            -50
+          ],
+          [
+            5.7,
+            -44.4
+          ],
+          [
+            8.0,
+            -39.7
+          ],
+          [
+            11.0,
+            -35.8
+          ],
+          [
+            14.7,
+            -32.7
+          ],
+          [
+            19.0,
+            -30.4
+          ],
+          [
+            24.0,
+            -29.0
+          ],
+          [
+            30.2,
+            -27.7
+          ],
+          [
+            35.3,
+            -25.8
+          ],
+          [
+            39.5,
+            -23.2
+          ],
+          [
+            42.7,
+            -20.1
+          ],
+          [
+            44.8,
+            -16.4
+          ],
+          [
+            46.0,
+            -12.0
+          ],
+          [
+            46,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "SoleCharges",
+      "status": "new",
+      "spec": "The grains and signs between one shoe and the carpet. Props: of (Walker), seats (world x of the 8 seats), carpetY (9 below the ground), soleY (6 above the shoe's bottom: in the sole band; it follows the near foot, x included). A grain is a text dot, 24 px on screen, no sign; a seat whose grain has left is a hollow muted ring of the same size. Signs are discs with a text bar or cross: red + in an empty seat, blue − on a grain on the sole. Actions: appear (the 8 grains in their seats), cross {seats} (those grains rise to the same places on the sole, a slight stagger; they keep up with a moving shoe), return {seats} (they fall back into their seats), pulse {seats} (brighter with a soft halo, 1.3×, and back), sign {side: carpet | shoe} (every empty seat, or every grain on the sole, pops into its sign; from then on a crossing grain turns to − as it lands and its seat to +), exit."
+    },
+    {
+      "name": "BodyCharges",
+      "status": "new",
+      "spec": "The charge a walking person carries, same discs. Props: of (Walker), slots (9: three rows of three, 56 px apart, centered on the body's x, lowest row 210 above the ground, filled bottom row first, left to right; they ride with the body), plusY (36 below the ground). From appear on, at every lift-off of the walker a red + pops on the print left behind and scrolls with it, and at that same moment a blue − comes off the sole and climbs the leg to the next free slot (about 0.35 s). Actions: appear (empty; starts counting), leak {to} (over the span the − run down the leg, along the wet film on the outside of whichever shoe is planted, onto the carpet and fade there, at an even rate beside the newly gained ones, leaving `to` at the end), pulse, gather {to: tip} (all − rush, accelerating, from the body along the arm and pack into the finger behind the fingertip, single file: hand coordinates in packed), discharge {by: tip | grip} (all leave through the gap into the knob and fade on it: by tip as one burst out of the fingertip; by grip each from its own place on the skin into the key, then along the key to its tip), load {n} (out of view: n − at the wrist end of the hand, 3 × 3 at hand x −108, −120, −132 and y −13, 0, 13), spread (they move apart to 9 places evenly round the key's bow: 27 from [-86, 2], from 38° to 322°, 0° forward), exit.",
+      "geometry": {
+        "packed": [
+          [
+            -9.5,
+            0
+          ],
+          [
+            -22,
+            0
+          ],
+          [
+            -34.5,
+            0
+          ],
+          [
+            -47,
+            0
+          ],
+          [
+            -59,
+            -7
+          ],
+          [
+            -59,
+            8
+          ],
+          [
+            -71.5,
+            -8
+          ],
+          [
+            -71.5,
+            10
+          ],
+          [
+            -84,
+            -4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Spark",
+      "status": "new",
+      "spec": "One electric spark: an 11-pointed uneven star of thin rays in yellow with a half-size star in text at its core. Props: at (world), size (px on screen, whatever the zoom), color. It flickers all the time it is on: three fixed ray variants in turn, 3 frames each, the longest ray always size / 2, no blank frames. Actions: appear (bursts from 0 to full size in 3 frames), pulse (1.15× and back), exit."
+    },
+    {
+      "name": "WeatherBadge",
+      "status": "new",
+      "spec": "A round weather icon, no text: circle r 112 (world) in 4 px muted. humid: a muted cloud with three teal drops falling in a loop; winter: a six-armed snowflake in text, 6 px strokes, slowly turning. Props: at, r, weather. Actions: appear, set {weather} (crossfade), exit."
+    }
+  ],
+  "beats": [
+    {
+      "id": "B1",
+      "name": "훅",
+      "readAloud": "문만 열려는데 왜 찌릿할까요?",
+      "captions": [
+        {
+          "text": "문만 열려는데 왜 찌릿할까요?",
+          "at": {
+            "word": "문만"
+          }
+        }
+      ],
+      "pauseAfter": 0,
+      "elements": [
+        {
+          "id": "cam",
+          "component": "Camera",
+          "visibleAtStart": true,
+          "props": {
+            "start": {
+              "center": [
+                685.4,
+                720.5
+              ],
+              "zoom": 4.2
+            },
+            "inset": 8
+          },
+          "where": "starts in the CLOSE-UP on hand and knob"
+        },
+        {
+          "id": "carpet",
+          "component": "Carpet",
+          "visibleAtStart": true,
+          "props": {
+            "walker": "me",
+            "ground": 1120,
+            "color": "muted",
+            "prints": [
+              36,
+              160,
+              284,
+              408
+            ]
+          },
+          "where": "along the bottom of the WIDE framing, ground line y 1120; not in view in the close-up. Prints lead up to the far foot"
+        },
+        {
+          "id": "door",
+          "component": "Door",
+          "visibleAtStart": true,
+          "props": {
+            "walker": "me",
+            "knob": [
+              742,
+              700
+            ],
+            "r": 34
+          },
+          "where": "right side: in the close-up its panel fills x 526–932 from top to bottom and the knob is a disc 286 px across at (778, 659)"
+        },
+        {
+          "id": "me",
+          "component": "Walker",
+          "visibleAtStart": true,
+          "props": {
+            "at": [
+              470,
+              594
+            ],
+            "r": 92,
+            "ground": 1120,
+            "stance": [
+              -62,
+              62
+            ],
+            "step": 124,
+            "hand": "pointing",
+            "deg": 28,
+            "gap": 9,
+            "knob": [
+              742,
+              700
+            ]
+          },
+          "where": "stands left of the door; in the close-up only the hand and wrist show, coming in from the lower left with the fingertip 38 px short of the knob"
+        },
+        {
+          "id": "spark1",
+          "component": "Spark",
+          "visibleAtStart": true,
+          "props": {
+            "at": [
+              708,
+              718
+            ],
+            "size": 430,
+            "color": "yellow"
+          },
+          "where": "in the gap between fingertip and knob, screen (635, 735)"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "문만"
+          },
+          "target": "spark1",
+          "action": "pulse",
+          "params": {
+            "ease": "linear"
+          },
+          "speed": "fast",
+          "note": "the spark already on frame 0 jumps on the first word and keeps flickering"
+        },
+        {
+          "at": {
+            "word": "찌릿할까요"
+          },
+          "target": "me",
+          "action": "flinch",
+          "params": {
+            "gap": 45,
+            "lift": 26
+          },
+          "speed": "fast",
+          "note": "'찌릿할까요': the finger jerks back from the knob; out of view the near foot comes up too, ready for B2 and B3"
+        },
+        {
+          "at": {
+            "word": "찌릿할까요"
+          },
+          "target": "spark1",
+          "action": "exit",
+          "note": "the spark dies as the hand jumps"
+        }
+      ],
+      "endFrame": "Close-up without a spark: the pointing hand pulled back about 150 px from the knob, held still, the door and knob unchanged. Caption '문만 열려는데 왜 찌릿할까요?'",
+      "claims": [
+        "C11",
+        "C13"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "첫 답",
+      "readAloud": "문까지 걸어왔으니까요.",
+      "captions": [
+        {
+          "text": "문까지 걸어왔으니까요.",
+          "at": {
+            "word": "문까지"
+          }
+        }
+      ],
+      "pauseAfter": 0.3,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "문까지"
+          },
+          "target": "cam",
+          "action": "moveTo",
+          "params": {
+            "center": [
+              445,
+              745
+            ],
+            "zoom": 0.85
+          },
+          "speed": "base",
+          "note": "pull back in one move: the hand turns out to belong to a person at a door"
+        },
+        {
+          "at": {
+            "word": "걸어왔으니까요"
+          },
+          "target": "carpet",
+          "action": "lightPrints",
+          "speed": "slow",
+          "note": "'걸어왔으니까요': the prints light one after another toward the feet, so the eye goes from the hand down to the floor"
+        }
+      ],
+      "endFrame": "The whole person in side view, startled, one foot off the floor and a hand still held out toward the door's knob at the right; a line of shoe prints on the carpet behind them. No charges, no spark",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "닿았다 떨어지면",
+      "readAloud": "신발과 바닥처럼, 두 물체가 닿았다 떨어지기만 해도 정전기가 생겨요.",
+      "captions": [
+        {
+          "text": "신발과 바닥처럼,",
+          "at": {
+            "word": "신발과"
+          }
+        },
+        {
+          "text": "두 물체가 닿았다",
+          "at": {
+            "word": "두"
+          }
+        },
+        {
+          "text": "떨어지기만 해도",
+          "at": {
+            "word": "떨어지기만"
+          }
+        },
+        {
+          "text": "정전기가 생겨요.",
+          "at": {
+            "word": "정전기가"
+          }
+        }
+      ],
+      "pauseAfter": 0,
+      "elements": [
+        {
+          "id": "sole",
+          "component": "SoleCharges",
+          "props": {
+            "of": "me",
+            "seats": [
+              492.5,
+              503.8,
+              515.1,
+              526.4,
+              537.7,
+              549,
+              560.3,
+              571.6
+            ],
+            "carpetY": 1129,
+            "soleY": 6
+          },
+          "where": "CONTACT framing: 8 seats in a row under the shoe, 59 px apart on screen, 47 px under the carpet's top; on the shoe they sit in the sole band"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "신발과"
+          },
+          "target": "cam",
+          "action": "moveTo",
+          "params": {
+            "center": [
+              532,
+              1084.4
+            ],
+            "zoom": 5.2
+          },
+          "speed": "slow",
+          "note": "push in on the raised foot: the shoe alone over the carpet, already up, so nothing has to be lifted first"
+        },
+        {
+          "at": {
+            "word": "바닥처럼"
+          },
+          "target": "sole",
+          "action": "appear",
+          "speed": "base",
+          "note": "'바닥처럼': eight plain grains in the carpet"
+        },
+        {
+          "at": {
+            "word": "물체가"
+          },
+          "target": "me",
+          "action": "setFoot",
+          "params": {
+            "lift": 0
+          },
+          "until": {
+            "word": "닿았다"
+          },
+          "note": "the shoe comes straight down and lands on '닿았다'"
+        },
+        {
+          "at": {
+            "word": "닿았다"
+          },
+          "target": "sole",
+          "action": "cross",
+          "params": {
+            "seats": [
+              0,
+              1,
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "until": {
+            "word": "떨어지기만"
+          },
+          "note": "'닿았다': in contact, six grains cross into the sole and leave hollow seats"
+        },
+        {
+          "at": {
+            "word": "떨어지기만"
+          },
+          "target": "me",
+          "action": "setFoot",
+          "params": {
+            "lift": 6
+          },
+          "until": {
+            "word": "정전기가"
+          },
+          "note": "'떨어지기만': the shoe starts straight up, a narrow gap opens (about 31 px on screen)"
+        }
+      ],
+      "endFrame": "Side view of one shoe just above the carpet, a narrow even gap between them. Six plain white grains in the sole, two in the carpet, six hollow seats. No signs. The shoe has not moved sideways",
+      "claims": [
+        "C1",
+        "C2",
+        "C7"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "왜 남나",
+      "readAloud": "닿을 때 넘어간 전하가, 떨어질 때 다 돌아오지는 못하거든요.",
+      "captions": [
+        {
+          "text": "닿을 때 넘어간 전하가,",
+          "at": {
+            "word": "닿을"
+          }
+        },
+        {
+          "text": "떨어질 때",
+          "at": {
+            "word": "떨어질"
+          }
+        },
+        {
+          "text": "다 돌아오지는 못하거든요.",
+          "at": {
+            "word": "다"
+          }
+        }
+      ],
+      "pauseAfter": 0,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "넘어간"
+          },
+          "target": "sole",
+          "action": "pulse",
+          "params": {
+            "seats": [
+              0,
+              1,
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "speed": "base",
+          "note": "'넘어간 전하': these are the ones that crossed"
+        },
+        {
+          "at": {
+            "word": "떨어질"
+          },
+          "target": "me",
+          "action": "setFoot",
+          "params": {
+            "lift": 26
+          },
+          "until": {
+            "word": "못하거든요"
+          },
+          "note": "the same lift goes on, slowly"
+        },
+        {
+          "at": {
+            "word": "다"
+          },
+          "target": "sole",
+          "action": "return",
+          "params": {
+            "seats": [
+              1,
+              6
+            ]
+          },
+          "until": {
+            "word": "못하거든요"
+          },
+          "note": "'다 돌아오지는': only two fall back into their seats while the gap widens"
+        },
+        {
+          "at": {
+            "word": "못하거든요"
+          },
+          "target": "sole",
+          "action": "pulse",
+          "params": {
+            "seats": [
+              0,
+              3,
+              4,
+              7
+            ]
+          },
+          "speed": "base",
+          "note": "'못하거든요': the four that stay on the sole"
+        }
+      ],
+      "endFrame": "The shoe straight above where it stood, gap about 135 px. Four plain grains in the sole, four in the carpet, four hollow seats right below the sole's four. Still no signs",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "플러스와 마이너스",
+      "readAloud": "그래서 한쪽은 플러스, 한쪽은 마이너스가 돼요.",
+      "captions": [
+        {
+          "text": "그래서 한쪽은 $+$,",
+          "at": {
+            "word": "그래서"
+          }
+        },
+        {
+          "text": "한쪽은 $-$가 돼요.",
+          "at": {
+            "word": "한쪽은",
+            "nth": 2
+          }
+        }
+      ],
+      "pauseAfter": 0.8,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "플러스"
+          },
+          "target": "sole",
+          "action": "sign",
+          "params": {
+            "side": "carpet"
+          },
+          "speed": "fast",
+          "note": "'플러스': the four empty seats in the carpet light as +, the first signs in the video"
+        },
+        {
+          "at": {
+            "word": "플러스"
+          },
+          "target": "door",
+          "action": "wait",
+          "speed": "fast",
+          "note": "out of view: the door moves to the end of the walk to come"
+        },
+        {
+          "at": {
+            "word": "플러스"
+          },
+          "target": "carpet",
+          "action": "clearPrints",
+          "speed": "fast",
+          "note": "out of view: a clean carpet for B7"
+        },
+        {
+          "at": {
+            "word": "마이너스가"
+          },
+          "target": "sole",
+          "action": "sign",
+          "params": {
+            "side": "shoe"
+          },
+          "speed": "fast",
+          "note": "'마이너스가': the four grains left on the sole become −"
+        }
+      ],
+      "endFrame": "Everything still: four blue − in the sole, four red + in the carpet straight below them, four plain grains between the +. Shoe raised, gap about 135 px",
+      "claims": [
+        "C2",
+        "C6"
+      ]
+    },
+    {
+      "id": "B6",
+      "name": "문지르면",
+      "readAloud": "문지르면 더 많이 생길 뿐이에요.",
+      "captions": [
+        {
+          "text": "문지르면 더 많이",
+          "at": {
+            "word": "문지르면"
+          }
+        },
+        {
+          "text": "생길 뿐이에요.",
+          "at": {
+            "word": "생길"
+          }
+        }
+      ],
+      "pauseAfter": 0.3,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "문지르면"
+          },
+          "target": "me",
+          "action": "setFoot",
+          "params": {
+            "lift": 0
+          },
+          "speed": "fast",
+          "note": "the same shoe, its − still on it, comes back down"
+        },
+        {
+          "at": {
+            "word": "더"
+          },
+          "target": "me",
+          "action": "slideFoot",
+          "params": {
+            "dx": 26
+          },
+          "until": {
+            "word": "뿐이에요"
+          },
+          "note": "one sweep to the right, 135 px on screen: the only sideways slide in the video"
+        },
+        {
+          "at": {
+            "word": "더"
+          },
+          "target": "sole",
+          "action": "cross",
+          "params": {
+            "seats": [
+              1,
+              2,
+              5,
+              6
+            ]
+          },
+          "until": {
+            "word": "생길"
+          },
+          "note": "'더 많이': the other four cross during the sweep, each landing as − and leaving a +"
+        },
+        {
+          "at": {
+            "word": "뿐이에요"
+          },
+          "target": "me",
+          "action": "setFoot",
+          "params": {
+            "lift": 26
+          },
+          "speed": "base",
+          "note": "up again: 8 and 8"
+        }
+      ],
+      "endFrame": "The shoe raised, 135 px right of where it was: eight − in the sole, eight + in the carpet, no plain grains left",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B7",
+      "name": "걸음마다 쌓인다",
+      "readAloud": "걸을 때마다 신발이 닿았다 떨어지니까, 몸에 전하가 쌓여요.",
+      "captions": [
+        {
+          "text": "걸을 때마다",
+          "at": {
+            "word": "걸을"
+          }
+        },
+        {
+          "text": "신발이 닿았다 떨어지니까,",
+          "at": {
+            "word": "신발이"
+          }
+        },
+        {
+          "text": "몸에 전하가 쌓여요.",
+          "at": {
+            "word": "몸에"
+          }
+        }
+      ],
+      "pauseAfter": 0.3,
+      "elements": [
+        {
+          "id": "body",
+          "component": "BodyCharges",
+          "props": {
+            "of": "me",
+            "slots": 9,
+            "plusY": 1156
+          },
+          "where": "− inside the person's body, three rows of three filling from the hem up; + under each print, screen y 1094"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "걸을"
+          },
+          "target": "sole",
+          "action": "exit",
+          "note": "the close-up's signs clear as the camera leaves"
+        },
+        {
+          "at": {
+            "word": "걸을"
+          },
+          "target": "cam",
+          "action": "moveTo",
+          "params": {
+            "center": [
+              445,
+              745
+            ],
+            "zoom": 0.85
+          },
+          "speed": "base",
+          "note": "back to the whole person; the raised shoe is the one just seen, and it takes the first step"
+        },
+        {
+          "at": {
+            "word": "걸을"
+          },
+          "target": "body",
+          "action": "appear",
+          "speed": "fast",
+          "note": "counting starts: from here each foot lift leaves one + on its print and gives the person one −"
+        },
+        {
+          "at": {
+            "word": "걸을"
+          },
+          "target": "me",
+          "action": "walk",
+          "params": {
+            "steps": 19
+          },
+          "note": "an even walk that runs on through B8 to B9's first word (about 0.46 s a step)"
+        },
+        {
+          "at": {
+            "word": "쌓여요"
+          },
+          "target": "body",
+          "action": "pulse",
+          "speed": "base",
+          "note": "'쌓여요': what has piled up in the body"
+        }
+      ],
+      "endFrame": "The person mid-walk on the carpet, eight − stacked in the body from the hem up, a + on each print behind them (up to four in view), no door, no badge",
+      "claims": [
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "id": "B8",
+      "name": "왜 겨울",
+      "readAloud": "습한 날엔 전하가 새어 나가지만, 건조한 겨울엔 몸에 남아요.",
+      "captions": [
+        {
+          "text": "습한 날엔",
+          "at": {
+            "word": "습한"
+          }
+        },
+        {
+          "text": "전하가 새어 나가지만,",
+          "at": {
+            "word": "전하가"
+          }
+        },
+        {
+          "text": "건조한 겨울엔",
+          "at": {
+            "word": "건조한"
+          }
+        },
+        {
+          "text": "몸에 남아요.",
+          "at": {
+            "word": "몸에"
+          }
+        }
+      ],
+      "pauseAfter": 0.4,
+      "elements": [
+        {
+          "id": "badge",
+          "component": "WeatherBadge",
+          "props": {
+            "at": [
+              127,
+              327
+            ],
+            "r": 112,
+            "weather": "humid"
+          },
+          "where": "top left, screen circle x 175–365, y 294–484, clear of the head (x 459–663, from y 515)"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "습한"
+          },
+          "target": "badge",
+          "action": "appear",
+          "speed": "fast",
+          "note": "'습한 날엔': cloud and rain; the person walks on"
+        },
+        {
+          "at": {
+            "word": "습한"
+          },
+          "target": "me",
+          "action": "wet",
+          "params": {
+            "on": true
+          },
+          "speed": "base",
+          "note": "a thin teal film round both shoes"
+        },
+        {
+          "at": {
+            "word": "전하가"
+          },
+          "target": "body",
+          "action": "leak",
+          "params": {
+            "to": 4
+          },
+          "until": {
+            "word": "건조한"
+          },
+          "note": "'새어 나가지만': − run down the leg and along the film into the carpet faster than the steps bring new ones; four are left"
+        },
+        {
+          "at": {
+            "word": "건조한"
+          },
+          "target": "badge",
+          "action": "set",
+          "params": {
+            "weather": "winter"
+          },
+          "speed": "base",
+          "note": "'건조한 겨울엔': the rain turns to a snowflake"
+        },
+        {
+          "at": {
+            "word": "건조한"
+          },
+          "target": "me",
+          "action": "wet",
+          "params": {
+            "on": false
+          },
+          "speed": "fast",
+          "note": "the film dries off; same walk, one − a lift as before, and now none leaves"
+        },
+        {
+          "at": {
+            "word": "남아요"
+          },
+          "target": "body",
+          "action": "pulse",
+          "speed": "base",
+          "note": "'남아요': they stay"
+        }
+      ],
+      "endFrame": "The snowflake badge at the top left, dry shoes, nine − filling the body, the door just come in at the right as the person's last step brings them to it",
+      "claims": [
+        "C7",
+        "C8",
+        "C9",
+        "C10"
+      ]
+    },
+    {
+      "id": "B9",
+      "name": "불꽃",
+      "readAloud": "손끝이 손잡이에 닿기 직전, 전하가 한꺼번에 빠져나가면서 불꽃이 튀어요.",
+      "captions": [
+        {
+          "text": "손끝이 손잡이에 닿기 직전,",
+          "at": {
+            "word": "손끝이"
+          }
+        },
+        {
+          "text": "전하가 한꺼번에 빠져나가면서",
+          "at": {
+            "word": "전하가"
+          }
+        },
+        {
+          "text": "불꽃이 튀어요.",
+          "at": {
+            "word": "불꽃이"
+          }
+        }
+      ],
+      "pauseAfter": 0.6,
+      "elements": [
+        {
+          "id": "spark2",
+          "component": "Spark",
+          "props": {
+            "at": [
+              708,
+              718
+            ],
+            "size": 430,
+            "color": "yellow"
+          },
+          "where": "the same place and size as spark1"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "손끝이"
+          },
+          "target": "me",
+          "action": "arrive",
+          "params": {
+            "gap": 45
+          },
+          "until": {
+            "word": "손잡이에"
+          },
+          "note": "the walk ends in front of the door and the arm comes up"
+        },
+        {
+          "at": {
+            "word": "손끝이"
+          },
+          "target": "badge",
+          "action": "exit",
+          "note": "only the hand matters now"
+        },
+        {
+          "at": {
+            "word": "손끝이"
+          },
+          "target": "cam",
+          "action": "moveTo",
+          "params": {
+            "center": [
+              685.4,
+              720.5
+            ],
+            "zoom": 4.2
+          },
+          "until": {
+            "word": "닿기"
+          },
+          "note": "in to the first frame's framing"
+        },
+        {
+          "at": {
+            "word": "손잡이에"
+          },
+          "target": "me",
+          "action": "reach",
+          "params": {
+            "gap": 9
+          },
+          "until": {
+            "word": "직전"
+          },
+          "note": "the fingertip closes in and stops 38 px short on '직전'"
+        },
+        {
+          "at": {
+            "word": "전하가"
+          },
+          "target": "body",
+          "action": "gather",
+          "params": {
+            "to": "tip"
+          },
+          "until": {
+            "word": "불꽃이"
+          },
+          "note": "all nine − rush down the arm and crowd into the one finger"
+        },
+        {
+          "at": {
+            "word": "불꽃이"
+          },
+          "target": "spark2",
+          "action": "appear",
+          "speed": "fast",
+          "note": "the spark, before any touch"
+        },
+        {
+          "at": {
+            "word": "불꽃이"
+          },
+          "target": "body",
+          "action": "discharge",
+          "params": {
+            "by": "tip"
+          },
+          "speed": "fast",
+          "note": "all of them leave through that one point as the spark jumps"
+        },
+        {
+          "at": {
+            "word": "불꽃이"
+          },
+          "target": "me",
+          "action": "glow",
+          "params": {
+            "part": "tip"
+          },
+          "speed": "fast",
+          "note": "a small hot spot at the fingertip only, to compare with B11's wide glow"
+        },
+        {
+          "at": {
+            "word": "튀어요"
+          },
+          "target": "spark2",
+          "action": "pulse",
+          "speed": "base",
+          "note": "'튀어요'"
+        }
+      ],
+      "endFrame": "Frame 0's picture: the same hand, knob and spark at the same size and place, plus a small yellow glow in the fingertip. No − left. Fingertip and knob don't touch",
+      "claims": [
+        "C11",
+        "C12"
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "열쇠",
+      "readAloud": "다음엔 열쇠를 꼭 쥐고, 손잡이에 먼저 대 보세요.",
+      "captions": [
+        {
+          "text": "다음엔 열쇠를 꼭 쥐고,",
+          "at": {
+            "word": "다음엔"
+          }
+        },
+        {
+          "text": "손잡이에 먼저 대 보세요.",
+          "at": {
+            "word": "손잡이에"
+          }
+        }
+      ],
+      "pauseAfter": 0,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "다음엔"
+          },
+          "target": "spark2",
+          "action": "exit",
+          "note": "next time"
+        },
+        {
+          "at": {
+            "word": "다음엔"
+          },
+          "target": "me",
+          "action": "glow",
+          "params": {
+            "part": "none"
+          },
+          "speed": "fast",
+          "note": "the hot spot goes"
+        },
+        {
+          "at": {
+            "word": "다음엔"
+          },
+          "target": "me",
+          "action": "retreat",
+          "until": {
+            "word": "열쇠를"
+          },
+          "note": "the bare hand leaves the way it came, fully out of view"
+        },
+        {
+          "at": {
+            "word": "열쇠를"
+          },
+          "target": "me",
+          "action": "setHand",
+          "params": {
+            "hand": "grip"
+          },
+          "speed": "fast",
+          "note": "out of view: the hand now grips a key"
+        },
+        {
+          "at": {
+            "word": "열쇠를"
+          },
+          "target": "body",
+          "action": "load",
+          "params": {
+            "n": 9
+          },
+          "speed": "fast",
+          "note": "out of view: charged again, nine − at the wrist end of the fist"
+        },
+        {
+          "at": {
+            "word": "열쇠를"
+          },
+          "target": "me",
+          "action": "reach",
+          "params": {
+            "gap": 25
+          },
+          "until": {
+            "word": "꼭"
+          },
+          "note": "'열쇠를': the fist comes in with the key in front"
+        },
+        {
+          "at": {
+            "word": "꼭"
+          },
+          "target": "me",
+          "action": "squeeze",
+          "speed": "base",
+          "note": "'꼭 쥐고': fingers and thumb close tight round the key's bow"
+        },
+        {
+          "at": {
+            "word": "손잡이에"
+          },
+          "target": "me",
+          "action": "reach",
+          "params": {
+            "gap": 9
+          },
+          "until": {
+            "word": "대"
+          },
+          "note": "the key's tip, not a finger, closes in and stops at the same 38 px"
+        }
+      ],
+      "endFrame": "Close-up: a fist wrapped round a key (its bow dashed inside the hand), the key's tip 38 px short of the knob, where the fingertip was. Several − at the wrist end of the fist, cut by the left edge. No spark",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "넓게 나뉘어서",
+      "readAloud": "불꽃은 열쇠에서 튀고, 전하는 쥔 손으로 넓게 빠져나가서, 훨씬 덜 아파요.",
+      "captions": [
+        {
+          "text": "불꽃은 열쇠에서 튀고,",
+          "at": {
+            "word": "불꽃은"
+          }
+        },
+        {
+          "text": "전하는 쥔 손으로",
+          "at": {
+            "word": "전하는"
+          }
+        },
+        {
+          "text": "넓게 빠져나가서,",
+          "at": {
+            "word": "넓게"
+          }
+        },
+        {
+          "text": "훨씬 덜 아파요.",
+          "at": {
+            "word": "훨씬"
+          }
+        }
+      ],
+      "pauseAfter": 0.6,
+      "elements": [
+        {
+          "id": "spark3",
+          "component": "Spark",
+          "props": {
+            "at": [
+              708,
+              718
+            ],
+            "size": 430,
+            "color": "yellow"
+          },
+          "where": "the same place and size as spark1 and spark2, now off the key's tip"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "불꽃은"
+          },
+          "target": "spark3",
+          "action": "appear",
+          "speed": "fast",
+          "note": "the same spark, and it stays on to the loop"
+        },
+        {
+          "at": {
+            "word": "열쇠에서"
+          },
+          "target": "me",
+          "action": "pulse",
+          "params": {
+            "part": "key"
+          },
+          "speed": "base",
+          "note": "'열쇠에서': the key brightens; this time the spark is on metal"
+        },
+        {
+          "at": {
+            "word": "튀고"
+          },
+          "target": "spark3",
+          "action": "pulse",
+          "speed": "base",
+          "note": "'튀고'; the hand does not flinch"
+        },
+        {
+          "at": {
+            "word": "쥔"
+          },
+          "target": "body",
+          "action": "spread",
+          "until": {
+            "word": "넓게"
+          },
+          "note": "'쥔 손으로': the nine − move apart to nine places round the grip"
+        },
+        {
+          "at": {
+            "word": "넓게"
+          },
+          "target": "me",
+          "action": "glow",
+          "params": {
+            "part": "grip"
+          },
+          "speed": "base",
+          "note": "'넓게': all the skin round the key glows softly, against B9's one hot point"
+        },
+        {
+          "at": {
+            "word": "빠져나가서"
+          },
+          "target": "body",
+          "action": "discharge",
+          "params": {
+            "by": "grip"
+          },
+          "until": {
+            "word": "훨씬"
+          },
+          "note": "each crosses into the key from its own place, then runs along it and out at the tip"
+        }
+      ],
+      "endFrame": "Frame 0's framing and spark, with the gripped key's tip where the fingertip was: the fist still, a wide soft yellow glow through the skin round the key, no − left. Cutting to frame 0, only the key and grip become a pointing finger",
+      "claims": [
+        "C14",
+        "C15"
+      ]
+    }
+  ]
+}
