@@ -39,7 +39,8 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   `skills-lock.json` records what was installed.
 
 Prerequisites: Node 22.18 or later (the `.mts` scripts run directly; CI
-uses 24), ffmpeg with libmp3lame, `python3` (standard library only), and
+uses 24), ffmpeg with libmp3lame, `python3` (standard library only; CI uses
+3.15, and macOS's own 3.9 can pass what CI fails: `brew install python`), and
 [uv](https://docs.astral.sh/uv/) for `align.py` and `check/evidence.py`,
 which fetches their Python (3.10–3.12 for the aligner) and packages.
 `narrate.mts` needs `GEMINI_API_KEY` in the repo-root `.env`, and

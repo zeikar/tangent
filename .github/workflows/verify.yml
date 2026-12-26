@@ -17,5 +17,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: studio/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
       - run: npm ci
       - run: npm run verify
