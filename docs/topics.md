@@ -10,7 +10,8 @@ Made so far: 001 A4 paper ([episodes/001-a4-paper-ratio](../episodes/001-a4-pape
 003 the mirror's left and right ([episodes/003-mirror-left-right](../episodes/003-mirror-left-right/topic.md)),
 004 magenta missing from the rainbow ([episodes/004-magenta-rainbow](../episodes/004-magenta-rainbow/topic.md)),
 005 Hilbert's hotel ([episodes/005-hilbert-hotel](../episodes/005-hilbert-hotel/topic.md)),
-006 82000, zeros and ones in bases 2–5 ([episodes/006-zeros-and-ones](../episodes/006-zeros-and-ones/topic.md)).
+006 82000, zeros and ones in bases 2–5 ([episodes/006-zeros-and-ones](../episodes/006-zeros-and-ones/topic.md)),
+007 static electricity ([episodes/007-static-electricity](../episodes/007-static-electricity/topic.md)).
 
 ## The human's taste
 
@@ -81,8 +82,8 @@ the notes are in `git show d4a76eb:docs/topics.md`.
   colors, touch and Pauli exclusion.
 - 2026-10-05, the human's idea, lined up after 005: real numbers vs.
   integers, both infinite but different sizes (Cantor's diagonal; notes in
-  005's topic.md). Still next after 006, which the human brought on
-  2026-10-10 and put first.
+  005's topic.md). Passed over on 2026-12-26 as not interesting, for
+  static electricity (007), the human's own idea.
 - 2026-10-10, the human's idea while making 006, with a first draft from
   another chatbot (not kept; the pipeline writes its own): 1/3 never ends
   in base 10 but is 0.4 in base 12. The honest insight is that the
@@ -94,6 +95,7 @@ the notes are in `git show d4a76eb:docs/topics.md`.
   separate and shakier idea (a non-integer base: digits 0–3, expansions
   not unique, and 4 becomes 10.2201…), so it stays out of this one. Pairs
   with 006 as a bases episode, the second in the `정수론` playlist 006 opens.
+  Passed over with Cantor's diagonal on 2026-12-26.
 - Set aside earlier as already told in Korean, which no longer counts
   against an idea (2026-09-27): the lunar birthday cycle, 11,172 Hangul
   syllables, curved platform gaps, the West Sea's tides, bus bunching,
