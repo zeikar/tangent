@@ -12,3 +12,6 @@
 - 2026-12-26 · storyboard · on hold, not approved: the flow drew no notes, but
   the pictures look flat to the human. Before production, one agent draws the
   opening beats with any engine and look it likes, to compare.
+- 2026-12-26 · storyboard · the 3D clay look test (Blender, B1–B5) turned
+  down: too foreign beside the channel's other episodes. The picture stays
+  2D, made richer; stills of two 2D directions come next.
