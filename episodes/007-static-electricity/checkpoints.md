@@ -28,3 +28,6 @@
   walk set from hand-posed key drawings, played smoothly on every frame. The
   formula-driven walk looked awkward; a 12-drawings-a-second version was
   passed over.
+- 2026-12-27 · storyboard · approved (41.7 s). Notes for production: the humid
+  air must not look like rain, the hand holding the key is redrawn less stiff,
+  and the shoe gets a sole so it doesn't read as a sock.
