@@ -13,3 +13,9 @@
   try-it without color until the viewer has blown. Note for production: the
   palm has to face the mouth (on the rough it faced the viewer, so the breath
   hit the thumb's side), with a visible 1 cm gap; hands are settled first.
+- 2026-12-27 · storyboard · breath drawn as separate grains, picked from two
+  image-model mockups over ribbons, which looked more like breath but hid the
+  mixing. With it: a soft warm spot in the palm instead of an orange layer
+  (which read as blood), no solid orange mass, and a wider framing that shows
+  the hair and ear. The whole-scene mockup should have come before the first
+  finished shot; only the hand and mouths had one.
