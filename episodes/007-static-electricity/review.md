@@ -1,5 +1,40 @@
 # Review · 007-static-electricity
 
+## Round 5 · 2026-12-27
+
+**Verdict: ship.** r4#1 to r4#3 are fixed, both drawing leftovers are gone, and I
+found nothing new. No open issues.
+
+Short round: only the changed ranges, on render `48dcb0b3…`. Production rendered
+again while I was checking, so the file is now `37bbaf8f…`. All 1252 decoded
+frames and the audio are identical in the two files, so this verdict covers both.
+The changes were still uncommitted on top of d5505aa.
+
+- **r4#1, the smile: fixed.** The eyes stay open while the key moves in. It
+  touches at f1226–1227, the smile starts to widen at f1228, and the eyes are shut
+  from f1229. The head moves smoothly through it.
+  (`review/r5/b11-smile-f1218-1235.png`)
+- **r4#2, specks behind the neck: fixed.** The bright line (f36–40), its faint
+  twin in B9 (f952) and the orange speck (f80) are gone.
+  (`review/r5/neck-knob-r4-r5.png`)
+- **r4#3, the knob: fixed.** It is whole and lit past the door's edge in B1, B9,
+  B10 and B11, with and without the spark. (`review/r5/neck-knob-r4-r5.png`)
+- **Shoe under the bent sole: fixed.** The upper no longer shows below the sole
+  at any push-off in B7 or B8. (`review/r5/shoe-r4-r5.png`)
+- **Everything else:** I compared all frames with round 4's. Outside these places
+  there are only scattered compression differences of a few pixels.
+- **Audio and captions:** the audio matches round 4's (compared at 16 kHz mono).
+  In `cues.json` only the smile's cue moved, from f1218 to f1223. All 29 captions
+  still appear on their cue.
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip in production's run on the
+  current file. The warns are the two accepted in round 4. My own run gave the
+  same results except for a freshness fail, because the studio code was being
+  edited during it.
+
+### What the instructions should have said
+
+- Hand over a render for QA only when nobody is still editing or rendering it.
+
 ## Round 4 · 2026-12-27
 
 **Verdict: ship.** Nothing I checked has to be fixed before upload. With the new
