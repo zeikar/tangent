@@ -648,6 +648,16 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
 // nothing yet, halfway through its action and at its end.
 const acts = actsOf(storyboard, cues, (id) => fullIds.has(id));
 const actRows = await (async () => {
+  // The action a cue became, and when it starts: an entrance that shares its
+  // word with an exit waits for it (resolveTimeline), so it is timed from there.
+  const actionsOf = (act: (typeof acts)[number]) =>
+    act.cues.map((i) => {
+      const { target, action } = storyboard.beats[act.beat].cues[i];
+      const found = timeline.elements.find((e) => e.id === target)?.actions.find((q) => q.action === action && q.from >= act.frame);
+      if (!found) throw new Error(`${target}.${action} at f${act.frame} is not in the player's timeline`);
+      return found;
+    });
+  const starts = acts.map((act) => Math.min(...actionsOf(act).map((q) => q.from)));
   const last = cues.durationInFrames - 1;
   const o = {
     serveUrl,
@@ -660,20 +670,16 @@ const actRows = await (async () => {
     pixels: checks.changePixels,
   };
   const soon = [checks.reactionFrames, checks.cueFrames];
-  const first = await firstDifference(acts.map((act) => ({ act, frames: soon.map((n) => Math.min(last, act.frame + n)) })), o);
+  const first = await firstDifference(acts.map((act, i) => ({ act, frames: soon.map((n) => Math.min(last, starts[i] + n)) })), o);
   const quiet = acts.filter((_, i) => first[i] === null);
   const later = await firstDifference(
     quiet.map((act) => {
-      const ends = act.cues.map((i) => {
-        const { target, action } = storyboard.beats[act.beat].cues[i];
-        return timeline.elements.find((e) => e.id === target)!.actions.find((q) => q.action === action && q.from === act.frame)?.to ?? act.frame;
-      });
-      const to = Math.max(...ends);
-      return { act, frames: [Math.round((act.frame + to) / 2), to].map((f) => Math.min(last, f)) };
+      const to = Math.max(...actionsOf(act).map((q) => q.to));
+      return { act, frames: [Math.round((starts[acts.indexOf(act)] + to) / 2), to].map((f) => Math.min(last, f)) };
     }),
     o,
   );
-  return acts.map((act, i) => ({ ...act, beat: storyboard.beats[act.beat].id as string, seen: first[i] ?? later[quiet.indexOf(act)] ?? null }));
+  return acts.map((act, i) => ({ ...act, start: starts[i], beat: storyboard.beats[act.beat].id as string, seen: first[i] ?? later[quiet.indexOf(act)] ?? null }));
 })();
 
 {
@@ -713,7 +719,7 @@ const actRows = await (async () => {
       latency: px.reaction.get(c.frame) ?? null,
       idle: false,
     })),
-    ...actRows.map((a) => ({ beat: a.beat, frame: a.frame, what: a.what, latency: a.seen === null ? null : a.seen - a.frame, idle: a.seen === null })),
+    ...actRows.map((a) => ({ beat: a.beat, frame: a.frame, what: a.what, latency: a.seen === null ? null : a.seen - a.start, idle: a.seen === null })),
   ]
     .filter((c) => c.latency === null || c.latency > checks.cueFrames)
     .sort((a, b) => a.frame - b.frame);
