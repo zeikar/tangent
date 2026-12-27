@@ -1,5 +1,88 @@
 # Review · 007-static-electricity
 
+## Round 7 · 2026-12-27
+
+**Verdict: ship.** Nothing has to change before upload. The last beat now says
+"it hurt less", and the words still land on their pictures without the pulses.
+One optional point (r7#1).
+
+Checked on render `48cd6335…`: 41.73 s, 1252 frames, uncommitted on top of
+10a4172. The drawing and the quality of the animation are the other reviewer's.
+
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip. Both warns are accepted
+  below.
+- **Audio:** identical to round 6, sample for sample.
+
+Evidence is in `review/r7/`. Every tile is labeled with its frame number.
+
+### Must fix
+
+None.
+
+### Optional
+
+#### 1. B9: the child still smiles while the spark runs
+
+The spark starts at f934 and the child reacts from f949. For those 15 frames the
+finger is in the spark and the mouth keeps its small smile. In round 6 the mouth
+was already open there. An open mouth from f934 would make the smaller shock
+read a little sooner. The recoil itself reads, so this is not a must.
+(`b9-shock-r7-r6.png`, frames 936–949)
+
+### Round 6's points
+
+- **r6#1, B11 face: fixed.** The ">" eye is gone from the beat. The child looks at
+  the knob with an open eye and a small flat mouth. The key meets the knob at
+  f1214–1216, just before "덜" (f1218). The mouth lifts from f1220 and the full
+  smile is there at f1222, one frame before "아파요". Nothing recoils on the touch.
+  (`b11-face-touch.png`)
+- **r6#2, B2 hand: fixed.** The hand shakes around f64–78 and hangs by f90. The
+  prints (f97, f109) have the picture to themselves. (`b1-b2-sheet.png`)
+- **r6#3, B10 cut: fixed where it showed.** The key points the same way on both
+  sides of f1023/f1024. The fingers still go from closed to open and close again
+  by f1036. I would leave that, since the closing is what "꼭 쥐고" shows.
+  (`b10-cut.png`)
+
+### What the lead asked about
+
+- **"It hurt less":** yes. B9 has a startled face and a pull back, B11 a smile with
+  the key resting on the knob. It holds at 270 px too. (`phone-270.png`)
+- **Words without the pulses:** each one still has its picture.
+  - "넘어간 전하가": five grains sit in the sole over five empty places.
+  - "쌓여요": four − on the body, four + behind.
+  - "건조한 겨울엔": the water goes and two of each stay.
+  - "몸에 남아요": the child walks on with the −, and two more arrive.
+- **B9 as a shock:** yes, milder. The blue edge light (f949–952), the hand opening
+  and pulling away, the round mouth and the lean back all follow the spark.
+- **Counts:** right in every shot and across cuts.
+  - B5 three and three, B6 six and six.
+  - B7 one to four on the lifts, all whole on screen in the closer framing.
+  - B8 four to two on the damp rug, two and two on the dry one, then back to
+    four −, ending on three + as before.
+  - B9 and B10 four, B11 four and then four in each row, all eight on the knobs.
+- **Trembling:** none in the calm stretches I tracked. The one lively spot is the
+  charges pressing at the fingertip (f1146–1178), unchanged from round 6.
+- **Captions:** 29 of 29 on time, one line, in the zone, text unchanged.
+- **Frame 0:** the spark, the finger, the knob and the startled face all read at
+  full size and at 270 px. The caption is there from the first frame.
+
+### Also checked and fine
+
+- **Warn `cues`:** B2's prints 18 frames and B6's slide 20 frames after their
+  words. Same as before, accepted.
+- **Warn `seen`:** the first + leaving at the left in B8, and the charges that
+  fade after landing on the knob in B9. The rightmost reaches x 959, fully
+  visible.
+- **End frames:** all eleven match the storyboard, including B2's and B9's new
+  descriptions.
+- **Facts:** `verify.py` passes.
+- **Levels:** −14.2 LUFS, true peak −1.2 dBTP.
+
+### What the instructions should have said
+
+- When a round changes the acting, compare the face with the line being spoken,
+  frame by frame. The render check cannot see a wrong face.
+
 ## Round 6 · 2026-12-27
 
 **Verdict: fix then ship.** One thing should change before upload: at "훨씬 덜
