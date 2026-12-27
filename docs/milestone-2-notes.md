@@ -411,3 +411,40 @@ productions, because a metaphor flagged at the takes was deferred.
   A258107's English name was described in Korean.
 - **Human wait:** overnight between the second take and the rewrite's
   storyboard; every other checkpoint came back within minutes.
+
+### Episode 007, static electricity (2026-12-26 → 27)
+
+The first episode after a gap of about ten weeks, the first with a drawn
+character, and the first uploaded by the `upload` skill's steps. Decisions
+and their reasons: `episodes/007-static-electricity/checkpoints.md`.
+
+- **The look took longer than the story.** Topic, script and take passed at
+  once; the picture went through a 3D clay test, 2D stills and three
+  image-model mockups before "poster" was picked. What decided it was seeing
+  pictures side by side, then a moving test clip. Settle a new look that way
+  before the storyboard, not after.
+- **A formula can't act.** The formula-driven walk looked awkward. What worked
+  was planned steps with the feet pinned, springs for hair and cloth, and one
+  drawn key pose per few seconds, made with the image model and used only as
+  a reference. Final art stays code.
+- **Hands need a reference and a reviewer.** Two redraws passed every check
+  while a left hand sat on a right arm; the human saw it. QA checks facts,
+  timing and layout, not anatomy. A second reviewer that looks only at the
+  drawing found it unprompted, so it ran beside QA from then on. The code now
+  refuses a right hand on the far arm.
+- **Rich movement, simple art, two peaks.** With everything moving at once the
+  explanation lost its lead. Two strong moments (the first zap, the relief at
+  the end) and calm in between kept the acting and gave it back.
+- **Cost:** eight QA rounds and three full cuts kept for comparison; the
+  movement rework came after QA had already passed the film. Next time, judge
+  movement on one finished shot before building the rest.
+- **Limits:** agents judged stills and measurements only. Playback and sound
+  were the human's to check.
+- **Upload:** done in the human's Chrome while finding out whether it could
+  be automated. The agent uploaded the video as private before asking, which
+  the skill now rules out with two separate yeses. The human caught that
+  playlist and paid promotion were unset; both are now required in
+  `publish.md`. Chrome tabs opened at the same moment swap ids, so the skill
+  checks the file name Studio shows before it types anything.
+- **Open:** whether the poster look and the drawing reviewer become the
+  channel's default. Decide with the audience numbers against 001–006.
