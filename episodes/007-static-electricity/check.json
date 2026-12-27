@@ -1,14 +1,14 @@
 {
  "episode": "007-static-electricity",
  "render": "render.mp4",
- "renderSha256": "88695e575d51ccb661582294ea6721311e0f941bf2d5d35fc2a8547432395147",
- "storyboardSha256": "fda389f1d6619e314bdada10e6f08841f2eeae9dd68873b1f47b487ea48085ea",
- "studioSha256": "db6abdc97ab53558be80eb28506b6d7fc0ed802c13dfd3451afdf2145c3eab6e",
+ "renderSha256": "6c7cc33a868eaa9b95a6c030cf9029ccfb188646a2ec9bd8786a941bc57c73e1",
+ "storyboardSha256": "830fbbf960f2abe944300399d3e7f4c05433584263da80a86da4596638e9f4a8",
+ "studioSha256": "902cf909088393bd865f3e950b4f558ff6912c1617ebc8a3210d77b228b926f9",
  "verdict": "pass",
  "counts": {
   "fail": 0,
-  "warn": 1,
-  "pass": 17,
+  "warn": 2,
+  "pass": 16,
   "skip": 4
  },
  "contactSheet": "check/sheet.png",
@@ -577,83 +577,83 @@
   {
    "id": "reaction",
    "status": "pass",
-   "summary": "B1 +0, B2 +0, B3 +0, B4 +1, B5 +1, B6 +1, B7 +0, B8 +0, B9 +0, B10 +0, B11 +1 (frames from each beat's first word to the first visible change; — = no cue on that word; limit 3)",
+   "summary": "B1 ≤3, B2 ≤3, B3 ≤3, B4 ≤3, B5 ≤3, B6 ≤3, B7 ≤3, B8 ≤3, B9 ≤3, B10 ≤3, B11 ≤3 (frames from each beat's first word to the first visible change, ≤ where the shot is compared with itself without the cue; — = no cue on that word; limit 3)",
    "details": [
     {
      "beat": "B1",
      "frame": 1,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B2",
      "frame": 70,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B3",
      "frame": 138,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B4",
      "frame": 279,
      "hasCue": true,
-     "latency": 1,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B5",
      "frame": 399,
      "hasCue": true,
-     "latency": 1,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B6",
      "frame": 493,
      "hasCue": true,
-     "latency": 1,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B7",
      "frame": 573,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B8",
      "frame": 694,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B9",
      "frame": 838,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B10",
      "frame": 993,
      "hasCue": true,
-     "latency": 0,
+     "latency": 3,
      "status": "pass"
     },
     {
      "beat": "B11",
      "frame": 1081,
      "hasCue": true,
-     "latency": 1,
+     "latency": 3,
      "status": "pass"
     }
    ],
@@ -661,10 +661,27 @@
   },
   {
    "id": "cues",
-   "status": "pass",
-   "summary": "every cue after a beat's first word shows a change within 5 frames",
-   "details": [],
-   "cites": []
+   "status": "warn",
+   "summary": "1 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18",
+   "details": [
+    {
+     "beat": "B2",
+     "frame": 84,
+     "what": "hook.prints",
+     "latency": 18
+    }
+   ],
+   "cites": [
+    {
+     "frame": 84,
+     "pair": [
+      83,
+      89
+     ],
+     "note": "cues: B2 hook.prints at f84",
+     "file": "cues-1.png"
+    }
+   ]
   },
   {
    "id": "blank",
@@ -700,13 +717,13 @@
   {
    "id": "spark",
    "status": "pass",
-   "summary": "sparks on f0–41, f934–956, f1100–1120; at most 3 new shapes in one second (f0; limit 3)",
+   "summary": "sparks on f0–35, f934–950, f1100–1120; at most 3 new shapes in one second (f0; limit 3)",
    "cites": []
   },
   {
    "id": "tiles",
    "status": "pass",
-   "summary": "44 frames match their single stills in every 16 px block (within 13 levels; limit 24)",
+   "summary": "44 frames match their single stills in every 16 px block (within 12 levels; limit 24)",
    "cites": []
   },
   {

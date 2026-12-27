@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "fda389f1d6619e314bdada10e6f08841f2eeae9dd68873b1f47b487ea48085ea",
+ "storyboardSha256": "830fbbf960f2abe944300399d3e7f4c05433584263da80a86da4596638e9f4a8",
  "narrationSource": "take1@1.08.wav",
  "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
  "fps": 30,
@@ -124,13 +124,20 @@
      "action": "cross",
      "word": "닿았다",
      "frame": 197,
-     "untilFrame": 228
+     "untilFrame": 210
     },
     {
      "target": "shoe",
      "action": "setFoot",
-     "word": "해도",
-     "frame": 228,
+     "word": "떨어지기만",
+     "frame": 210,
+     "untilFrame": 236
+    },
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "정전기가",
+     "frame": 236,
      "untilFrame": 264
     }
    ]
@@ -376,12 +383,6 @@
      "word": "전하가",
      "frame": 713,
      "untilFrame": 755
-    },
-    {
-     "target": "shoe2",
-     "action": "air",
-     "word": "건조한",
-     "frame": 755
     },
     {
      "target": "shoe2",

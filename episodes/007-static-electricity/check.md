@@ -1,6 +1,6 @@
 # Render check · 007-static-electricity
 
-**Pass**: 0 fail, 1 warn, 17 pass, 4 skip · contact sheet `check/sheet.png`
+**Pass**: 0 fail, 2 warn, 16 pass, 4 skip · contact sheet `check/sheet.png`
 
 | Check | Status | Summary |
 |---|---|---|
@@ -13,16 +13,20 @@
 | labels | skip | no edge label has another element's line nearby |
 | captions | pass | all 29 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone |
 | readable | pass | every name and label stays fully visible at least 30 frames |
-| reaction | pass | B1 +0, B2 +0, B3 +0, B4 +1, B5 +1, B6 +1, B7 +0, B8 +0, B9 +0, B10 +0, B11 +1 (frames from each beat's first word to the first visible change; — = no cue on that word; limit 3) |
-| cues | pass | every cue after a beat's first word shows a change within 5 frames |
+| reaction | pass | B1 ≤3, B2 ≤3, B3 ≤3, B4 ≤3, B5 ≤3, B6 ≤3, B7 ≤3, B8 ≤3, B9 ≤3, B10 ≤3, B11 ≤3 (frames from each beat's first word to the first visible change, ≤ where the shot is compared with itself without the cue; — = no cue on that word; limit 3) |
+| cues | warn | 1 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18 |
 | blank | pass | the visual zone is never empty for more than 3 frames in a row |
 | shots | pass | every frame draws exactly one full-frame picture |
 | seen | warn | every must-see part (knob, face, hand, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk1's 0 after 16, walk1's 1 after 17, walk1's 2 after 29, walk2's 0 after 2, walk2's 1 after 17, walk2's 2 after 29 |
 | caption-ground | pass | nothing lighter than gray 45 within 24 px of any caption |
 | still | pass | the picture never stands still for more than 22 frames (from f1060; limit 36) |
-| spark | pass | sparks on f0–41, f934–956, f1100–1120; at most 3 new shapes in one second (f0; limit 3) |
-| tiles | pass | 44 frames match their single stills in every 16 px block (within 13 levels; limit 24) |
+| spark | pass | sparks on f0–35, f934–950, f1100–1120; at most 3 new shapes in one second (f0; limit 3) |
+| tiles | pass | 44 frames match their single stills in every 16 px block (within 12 levels; limit 24) |
 | loudness | pass | -14.2 LUFS integrated (target -14 ±1), true peak -1.2 dBTP (max -1), range 2.9 LU |
 | av-sync | pass | render audio is 0 ms off against narration.mp3 (limit ±20 ms) |
 | words | pass | 15 of 15 words after a pause start within 50 ms of an audible onset (widest "떨어질" at 10.84 s, +50 ms); limit ±200 ms |
 | loop | skip | the storyboard promises no loop (no "loop": true) |
+
+**cues** (warn)
+
+- `check/cues-1.png`: cues: B2 hook.prints at f84
