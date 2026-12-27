@@ -8,7 +8,7 @@ const { color: c } = poster;
 
 export type Tf = { at: P; deg?: number; s?: number };
 export const tfOf = (t?: Tf) =>
-  t ? `translate(${t.at[0].toFixed(2)} ${t.at[1].toFixed(2)}) rotate(${(t.deg ?? 0).toFixed(2)}) scale(${t.s ?? 1})` : undefined;
+  t ? `translate(${t.at[0].toFixed(4)} ${t.at[1].toFixed(4)}) rotate(${(t.deg ?? 0).toFixed(4)}) scale(${t.s ?? 1})` : undefined;
 
 export type Piece = {
   d: string;
@@ -38,7 +38,7 @@ export const Figure: React.FC<{
   shade?: number;
 }> = ({ pieces, rim, line, toward = poster.toward, outline, shade = 0 }) => {
   const id = useSafeId();
-  const shift = (k: number) => `translate(${(toward[0] * k).toFixed(2)} ${(toward[1] * k).toFixed(2)})`;
+  const shift = (k: number) => `translate(${(toward[0] * k).toFixed(4)} ${(toward[1] * k).toFixed(4)})`;
   const flat = (fill: string, rims = false) =>
     pieces.map((p, i) => (p.stroke || (rims && p.noRim) ? null : <path key={i} d={p.d} transform={tfOf(p.tf)} fill={fill} />));
   return (

@@ -17,7 +17,13 @@ export const turn = (v: P, deg: number): P => {
   const a = (deg * Math.PI) / 180;
   return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
 };
-const n1 = (n: number) => n.toFixed(1);
+// Path numbers. Coarser, a shape that moves slowly steps instead of gliding.
+const n3 = (n: number) => n.toFixed(3);
+const xy = (p: P) => `${n3(p[0])} ${n3(p[1])}`;
+// A round end is drawn in quarter turns of cubic curve, never as an SVG arc:
+// one of about half a circle finds its center from what its radius has over
+// half its chord, so a rounding of either throws the whole end about.
+const QUARTER = 0.5523; // of the radius: a quarter circle's handles
 
 // Seeded noise: the same frame always draws the same picture.
 export const rng = (seed: number) => {
@@ -51,20 +57,26 @@ const area = (p: readonly SP[]) =>
 const bend = (p0: SP, p1: SP, p2: SP, p3: SP) => {
   const c1 = p1.length === 3 ? p1 : [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
   const c2 = p2.length === 3 ? p2 : [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-  return `C${n1(c1[0])} ${n1(c1[1])} ${n1(c2[0])} ${n1(c2[1])} ${n1(p2[0])} ${n1(p2[1])}`;
+  return `C${n3(c1[0])} ${n3(c1[1])} ${n3(c2[0])} ${n3(c2[1])} ${n3(p2[0])} ${n3(p2[1])}`;
 };
 export const blob = (raw: readonly SP[]) => {
   const pts = area(raw) > 0 ? [...raw].reverse() : raw;
   const n = pts.length;
   const at = (i: number) => pts[(i + n) % n];
-  let d = `M${n1(pts[0][0])} ${n1(pts[0][1])}`;
+  let d = `M${n3(pts[0][0])} ${n3(pts[0][1])}`;
   for (let i = 0; i < n; i++) d += bend(at(i - 1), at(i), at(i + 1), at(i + 2));
   return d + "Z";
 };
 
-export const poly = (pts: readonly P[]) => "M" + pts.map((p) => `${n1(p[0])} ${n1(p[1])}`).join("L") + "Z";
-export const ellipse = (cx: number, cy: number, rx: number, ry: number) =>
-  `M${n1(cx - rx)} ${n1(cy)}A${n1(rx)} ${n1(ry)} 0 1 0 ${n1(cx + rx)} ${n1(cy)}A${n1(rx)} ${n1(ry)} 0 1 0 ${n1(cx - rx)} ${n1(cy)}Z`;
+export const poly = (pts: readonly P[]) => "M" + pts.map(xy).join("L") + "Z";
+export const ellipse = (cx: number, cy: number, rx: number, ry: number) => {
+  const at = (x: number, y: number) => xy([cx + x * rx, cy + y * ry]);
+  const k = QUARTER;
+  return (
+    `M${at(-1, 0)}C${at(-1, k)} ${at(-k, 1)} ${at(0, 1)}C${at(k, 1)} ${at(1, k)} ${at(1, 0)}` +
+    `C${at(1, -k)} ${at(k, -1)} ${at(0, -1)}C${at(-k, -1)} ${at(-1, -k)} ${at(-1, 0)}Z`
+  );
+};
 
 // A Catmull-Rom curve through points, `per` samples a piece, with a radius
 // eased from point to point.
@@ -95,21 +107,30 @@ const sides = (pts: readonly P[], rs: readonly number[]) => {
       const [tx, ty] = unit([b[0] - a[0], b[1] - a[1]]);
       return [p[0] - ty * r * sg, p[1] + tx * r * sg];
     });
-  return { L: side(1), R: side(-1).reverse(), r0: s[0].r, r1: s[s.length - 1].r };
+  return { L: side(1), R: side(-1).reverse() };
 };
-const line = (q: P[]) => q.map((p) => `${n1(p[0])} ${n1(p[1])}`).join("L");
-const arc = (r: number, q: P) => `A${n1(r)} ${n1(r)} 0 0 0 ${n1(q[0])} ${n1(q[1])}`;
+const line = (q: P[]) => q.map(xy).join("L");
+// Half round from a to b, bulging to the right of the way there (y down), away
+// from the limb.
+const cap = (a: P, b: P) => {
+  const mid = mixP(a, b, 0.5);
+  const u = add(a, mul(mid, -1)); // from the middle to a
+  const out: P = [u[1], -u[0]]; // from the middle to the tip
+  const tip = add(mid, out);
+  const to = (p: P, q: P) => xy(add(p, mul(q, QUARTER)));
+  return `C${to(a, out)} ${to(tip, u)} ${xy(tip)}C${to(tip, mul(u, -1))} ${to(b, out)} ${xy(b)}`;
+};
 
 // A limb: a tube of varying radius along a smooth centerline, its ends round
 // or (`flat`) cut square.
 export const tube = (pts: readonly P[], rs: readonly number[], flat = false) => {
-  const { L, R, r0, r1 } = sides(pts, rs);
-  return `M${line(L)}${flat ? "L" + line([R[0]]) : arc(r1, R[0])}L${line(R)}${flat ? "" : arc(r0, L[0])}Z`;
+  const { L, R } = sides(pts, rs);
+  return `M${line(L)}${flat ? "L" + line([R[0]]) : cap(L[L.length - 1], R[0])}L${line(R)}${flat ? "" : cap(R[R.length - 1], L[0])}Z`;
 };
 // An open smooth line through points, for a line inside a figure.
 export const curve = (pts: readonly SP[]) => {
   const at = (i: number) => pts[clamp(i, 0, pts.length - 1)];
-  let d = `M${n1(pts[0][0])} ${n1(pts[0][1])}`;
+  let d = `M${n3(pts[0][0])} ${n3(pts[0][1])}`;
   for (let i = 0; i < pts.length - 1; i++) d += bend(at(i - 1), at(i), at(i + 1), at(i + 2));
   return d;
 };

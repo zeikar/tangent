@@ -3,8 +3,9 @@ import storyboard from "../../../../episodes/007-static-electricity/storyboard.j
 import cues from "../../../../episodes/007-static-electricity/cues.json";
 import { Action, ElementTimeline, resolveTimeline } from "../../storyboard/timeline";
 import { hairSpan } from "./hook";
-import { gripSeat, onHand } from "./hands";
-import { ENTERED, keyAt, throughKey } from "./KeyStage";
+import { gripSeat } from "./hands";
+import { keyAt, SUNK, throughKey } from "./KeyStage";
+import { ellipse, tube } from "./kit";
 import { toScreen } from "./light";
 import { shoeAt } from "./ShoeStage";
 import { stageAt, WALK_N } from "./Stage";
@@ -49,17 +50,14 @@ describe("charges", () => {
 
 describe("charges through the key", () => {
   // One line of four across the front finger would be the bare finger's picture.
-  it("leave the four fingers together, side by side, and meet only in the metal", () => {
-    const tf = { at: [0, 0] as const, deg: -8, s: 1 };
-    const at = (i: number, t: number) => throughKey(tf, i, t, [80, 0], [140, 0], 28);
-    for (let t = 0; t <= ENTERED; t += ENTERED / 12) {
-      const all = [0, 1, 2, 3].map((i) => at(i, t));
-      const gone: number[] = [];
+  it("go in each at its own finger and come out together on the blade", () => {
+    const tf = { at: [0, 0] as const, deg: 0, s: 1 };
+    for (let t = 0; t < 1; t += 0.02) {
+      const all = [0, 1, 2, 3].map((i) => throughKey(tf, i, t, [80, 0], [140, 0], 28));
+      for (const q of all) expect(q.s).toBeCloseTo(all[0].s, 6);
       all.forEach((q, i) => {
-        const [from, to] = [onHand(tf, gripSeat(i)), at(i, ENTERED).at];
-        gone[i] = (q.at[1] - from[1]) / (to[1] - from[1]);
-        expect(gone[i]).toBeCloseTo(gone[0], 6); // all as far on their way as the first
-        if (i) expect(all[i - 1].at[0] - q.at[0]).toBeGreaterThan(30); // each in its own lane
+        if (t < SUNK) expect(q.at).toEqual(gripSeat(i));
+        else expect(q.at[0]).toBeGreaterThan(-160); // off the hand
       });
     }
   });
@@ -83,6 +81,45 @@ describe("a shot told something it can't do", () => {
   });
 });
 
+describe("a tube", () => {
+  it("has ends that bulge outward by their radius", () => {
+    for (const [a, b] of [[[0, 0], [100, 0]], [[0, 0], [0, 100]], [[60, 80], [0, 0]]] as const) {
+      const pts = tube([a, b], [20, 30]).match(/-?[\d.]+ -?[\d.]+/g)!.map((p) => p.split(" ").map(Number));
+      const u = [(b[0] - a[0]) / 100, (b[1] - a[1]) / 100];
+      const along = pts.map((p) => (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]);
+      expect(Math.min(...along)).toBeCloseTo(-20, 1);
+      expect(Math.max(...along)).toBeCloseTo(130, 1);
+    }
+  });
+});
+
+describe("a round shape drifting slowly", () => {
+  // The collar while the child breathes: a few hundredths a frame. As an arc its
+  // end jumped by a pixel or more on a radius rounded one way and then the other.
+  it("drifts evenly, its ends too", () => {
+    const at = (f: number) => {
+      const [x, y] = [0.037 * f, 0.021 * f];
+      return tube([[x, y], [58 + x, 8 + y], [112 + x, -2 + y]], [25.03, 27, 25.03]) + ellipse(40 + x, 60 + y, 33.03, 33.03);
+    };
+    const nums = (f: number) => at(f).match(/-?[\d.]+/g)!.map(Number);
+    expect(at(0)).not.toContain("A");
+    for (let f = 1; f < 60; f++) {
+      const [a, b, c] = [nums(f - 1), nums(f), nums(f + 1)];
+      b.forEach((v, i) => expect(Math.abs(v - (a[i] + c[i]) / 2)).toBeLessThan(0.0015));
+    }
+  });
+});
+
+describe("the shoe", () => {
+  it("rubs along the rug, never through the air", () => {
+    let dx = 0;
+    for (const { f, v } of views(shot("shoe"), shoeAt)) {
+      if (v.dx !== dx) expect(v.lift, `f${f}`).toBeCloseTo(0, 6);
+      dx = v.dx;
+    }
+  });
+});
+
 describe("the child", () => {
   it("never slides a planted foot", () => {
     for (const side of ["near", "far"] as const) {
@@ -95,6 +132,16 @@ describe("the child", () => {
         spot.set(foot.k, x);
       }
       expect(spot.size).toBeGreaterThan(1);
+    }
+  });
+
+  it("keeps hold of a key when startled", () => {
+    const flinch = { action: "flinch", params: {}, from: 0, to: 20, ease: (t: number) => t };
+    for (const [id, holds] of [["relief", ["key"]], ["touch", ["point", "half", "open", "fist"]]] as const) {
+      const told = { ...shot(id), spec: { ...shot(id).spec, visibleAtStart: true }, start: 0, actions: [flinch] };
+      const seen = new Set(Array.from({ length: 90 }, (_, f) => stageAt(told, f)!.pose.hold));
+      expect([...seen].sort()).toEqual([...holds].sort());
+      expect(stageAt(told, 0)!.spark!.power).toBe(0); // no spark was told
     }
   });
 

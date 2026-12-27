@@ -63,14 +63,14 @@ export const compareAt = (el: ElementTimeline, frame: number): CompareView | nul
       held = true;
       [0, 1, 2, 3].forEach((i) => (bare.minus[i].at = jam(3 - i)));
     },
-    // Above, one after another through the one spot; below, all four side by
-    // side. Both fours are on their knobs on the same frame.
+    // Above, one after another through the one spot; below, all four at
+    // once, each in at its own finger. Both fours are on their knobs on the same frame.
     pass: (a) =>
       [0, 1, 2, 3].forEach((i) => {
         const e = ss(inTurn(a, frame, i, 4, 17));
         const rest = (q: RowView): [P, P] => [knobFace(q.knob, KNOB_R), knobRest(q.knob, KNOB_R, i)];
         bare.minus[i] = { ...bare.minus[i], at: along([bare.minus[i].at, onHand(bare.tf, [0, 0]), ...rest(bare)], e, false), r: lerp(r, 34, e) };
-        key.minus[i] = { ...key.minus[i], ...throughKey(key.tf, i, ramp(frame, a.from, a.to), ...rest(key), r) };
+        key.minus[i] = throughKey(key.tf, i, ramp(frame, a.from, a.to), ...rest(key), r);
       }),
   });
   return { cam, rows: [bare, key] };

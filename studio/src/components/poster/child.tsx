@@ -29,7 +29,9 @@ export type Pose = {
   twist: number; // px the near shoulder comes forward and the far one goes back
   hips: number; // the same for the hip joints
   hold: Hold; // the near hand's drawing
+  grip?: number; // round a key: 0 loose, the fingers still open .. 1 (default) closed
   mouth: number; // 0 a closed smile .. 1 a wide "o"
+  joy?: number; // 0 (default) .. 1: the smile grows from cheek to cheek, and past the middle the eye shuts for it
   eye: number; // 1 at rest, larger when startled, 0 shut
   brow: number; // 0 .. 1 raised: the eye rides up with it
   rise: number; // hair standing up, 0 .. 1.2
@@ -73,7 +75,8 @@ const ear = blob([[-66, 20], [-58, -4], [-34, -10], [-16, 6], [-16, 30], [-34, 5
 const headDeg = (p: Pose) => p.lean * 0.5 + p.head.deg;
 const headPieces = (p: Pose): Piece[] => {
   const tf = { at: bodyPoints(p).head, deg: headDeg(p) };
-  const { mouth: m, eye: e } = p;
+  const { mouth: m, eye: e, joy = 0 } = p;
+  const j = joy * (1 - m); // no smile on an "o"
   return [
     {
       d: face,
@@ -82,7 +85,9 @@ const headPieces = (p: Pose): Piece[] => {
       see: "face",
       over: (
         <g fill={c.night}>
-          {e > 0.12 ? (
+          {j > 0.5 ? (
+            <path d={mark([47, 0], [76, -3], 8, -0.36, 0.45)} />
+          ) : e > 0.12 ? (
             <ellipse cx={61} cy={-4 - 5 * p.brow} rx={6.6 + (e - 1) * 7} ry={12.5 * e} transform="rotate(9 61 -4)" />
           ) : (
             <path d={mark([48, -2], [72, -4], 6, 0.2)} />
@@ -90,7 +95,7 @@ const headPieces = (p: Pose): Piece[] => {
           {m > 0.06 ? (
             <ellipse rx={4.5 + 6.5 * m} ry={5 + 11 * m} transform="translate(77 58) rotate(14)" />
           ) : (
-            <path d={mark([66, 54], [91, 50], 6.5, 0.17, 0.3)} />
+            <path d={mark([lerp(66, 45, j), lerp(54, 46, j)], [lerp(91, 95, j), lerp(50, 39, j)], lerp(6.5, 13, j), lerp(0.17, 0.34, j), 0.3)} />
           )}
         </g>
       ),
@@ -194,7 +199,7 @@ const childPieces = (p: Pose, dim = false): Piece[] => {
     ...headPieces(p),
     { d: tube([up(-46, -210), up(12, -202), up(66, -212)], [25, 27, 25]), fill: c.sleeve }, // collar
     { d: armN, fill: c.sleeve, noRim: true },
-    ...handPieces(p.hold, handOf(p), elN),
+    ...handPieces(p.hold, handOf(p), elN, { grip: p.grip }),
   ];
 };
 

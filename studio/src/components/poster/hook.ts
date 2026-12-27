@@ -57,8 +57,9 @@ export const flinched = (p: Pose, t: number): Pose => {
     head: { off: [p.head.off[0] + 2 * q, p.head.off[1] - 3 * q], deg: p.head.deg - 3 * q },
     handN: { wrist: mixP(back, [4, -262], calm), deg: lerp(deg0 + 9 * q, 58, calm) },
     handF: { wrist: mixP(p.handF.wrist, [62, -288], calm), deg: lerp(p.handF.deg, 70, calm) },
-    // drawing after drawing: caught half open, spread, and later let go again
-    hold: t < 0.05 ? "point" : t < 0.12 ? "half" : calm < 0.35 ? "open" : calm < 0.6 ? "half" : "fist",
+    // drawing after drawing: caught half open, spread, and later let go again.
+    // A hand round a key stays closed on it.
+    hold: p.hold === "key" ? "key" : t < 0.05 ? "point" : t < 0.12 ? "half" : calm < 0.35 ? "open" : calm < 0.6 ? "half" : "fist",
     mouth: lerp(lerp(p.mouth, 1, face), 0.3, calm),
     eye: lerp(lerp(p.eye, 1.35, face), 1.1, calm),
     brow: lerp(lerp(p.brow, 1, face), 0.4, calm),

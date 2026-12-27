@@ -186,7 +186,7 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
     pose: (a) => {
       const e = phase(a, frame);
       const { head, handN, ...rest } = a.params;
-      for (const k of ["mouth", "eye", "brow", "rise"] as const) if (rest[k] !== undefined) pose[k] = lerp(pose[k], rest[k], e);
+      for (const k of ["mouth", "eye", "brow", "rise", "joy"] as const) if (rest[k] !== undefined) pose[k] = lerp(pose[k] ?? 0, rest[k], e);
       if (head) pose.head = { off: mixP(pose.head.off, head.off, e), deg: lerp(pose.head.deg, head.deg, e) };
       if (handN) {
         raised = handN.raise * e;
@@ -234,7 +234,7 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
       const s = (frame - a.from) / VIDEO.fps;
       pose = flinched(pose, s);
       // Out before the hand is away: the bolt never stretches after it.
-      spark.power = 1 - ramp(frame, a.from, a.from + 2);
+      if (sparkFrom !== null) spark.power = 1 - ramp(frame, a.from, a.from + 2);
     },
   });
 

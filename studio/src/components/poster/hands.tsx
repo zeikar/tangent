@@ -105,8 +105,7 @@ const FINGERS: { knuckle: P; tip: P; r: number }[] = [
 const BLADE: P[] = [[-160, 24], [-133, 24], [-118, 11], [-103, 24], [-89, 13], [-74, 24], [-56, 11], [-37, 24], [0, 0], [-26, -23], [-160, -23]];
 const KEY = ellipse(-212, -3, 70, 70) + poly(BLADE);
 // Where a charge sits on each gripping finger, index first: a stair down to the
-// left, since the fingers are thinner than a sign, and so that each has a way
-// up to the key of its own.
+// left, since the fingers are thinner than a sign.
 export const gripSeat = (i: number): P => [-194 - 40 * i, FINGERS[i].knuckle[1]];
 // `grip` 0..1: the fingers curl in round the key one after another, from the
 // little one to the index, and the thumb comes down on its head last.

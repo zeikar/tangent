@@ -53,6 +53,7 @@ export const shoeAt = (el: ElementTimeline, frame: number): ShoeView | null => {
   let lift = p.lift as number;
   let dx = 0;
   let press = 0;
+  let down = -Infinity; // the frame the shoe last lands on
   let wet = (p.wet as number | undefined) ?? 0;
   const places: Place[] = (p.seats as number[]).map((x, i) => ({ x, rug: p.rug[i], sole: p.sole[i], rugS: 1, soleS: 1 }));
   const flyers: Flyer[] = [];
@@ -61,9 +62,11 @@ export const shoeAt = (el: ElementTimeline, frame: number): ShoeView | null => {
   play(el, frame, {
     setFoot: (a) => {
       lift = lerp(lift, a.params.lift, phase(a, frame));
+      if (a.params.lift === 0) down = a.to;
       if (a.params.lift === 0) press = Math.max(press, ramp(frame, a.to - 1, a.to + 2) * (1 - ss(ramp(frame, a.to + 2, a.to + 9))));
     },
-    slide: (a) => void (dx = lerp(dx, a.params.dx, phase(a, frame))),
+    // A slide told while the shoe is still coming down starts as it lands: it rubs.
+    slide: (a) => void (dx = lerp(dx, a.params.dx, phase({ ...a, from: Math.max(a.from, Math.min(down, a.to)) }, frame))),
     camera: (a) => void (cam = mixCam(cam, a.params as Cam, phase(a, frame))),
     wet: (a) => void (wet = lerp(wet, a.params.on ? 1 : 0, phase(a, frame))),
     ...Object.fromEntries(["cross", "goBack", "tryBack", "pulse", "sign", "leak"].map((k) => [k, () => {}])),

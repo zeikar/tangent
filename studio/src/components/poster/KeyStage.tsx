@@ -23,22 +23,22 @@ const HOME: Cam = { x: 540, y: 800, zoom: 1 };
 // The four - on the ball of the thumb by the wrist, clear of the closing
 // fingers, index finger's first.
 export const BACK: P[] = [[-380, 18], [-443, 54], [-384, 96], [-446, 132]];
-// The four leaving a gripping hand, `t` 0..1 for all of them at once: side by
-// side, each straight from its own finger to its own place on the metal, all
-// there on the same frame; from then on along the key, together, and over to
-// their places on the knob. `r` is their size on the hand, by the scale `s`.
-const ENTRY = [-84, -124, -164, -204]; // on the key, by finger: as far apart as they sit, so the ways run parallel
-export const ENTERED = 0.45;
-export const throughKey = (tf: Tf, i: number, t: number, face: P, rest: P, r: number): { at: P; r: number } => {
-  const s = tf.s ?? 1;
-  const entry = onHand(tf, [ENTRY[i], 0]);
-  const small = 17 * s;
-  if (t < ENTERED) {
-    const u = ss(t / ENTERED);
-    return { at: mixP(onHand(tf, gripSeat(i)), entry, u), r: lerp(r, small, u) };
-  }
-  const u = (t - ENTERED) / (1 - ENTERED);
-  return { at: along([entry, onHand(tf, [-8, 0]), face, rest], ss(u), false), r: lerp(small, 34, ss(ramp(u, 0.6, 1))) };
+// The four leaving a gripping hand, `t` 0..1 for all of them at once: each
+// sinks in at its own finger, where the skin holds the metal; they come out
+// together on the blade, clear of the hand, and go along it and over to their
+// places on the knob. None crosses another finger, and all four can always be
+// seen. `r` is their size on the
+// hand, by the scale `s`.
+const OUT = [-42, -75, -108, -141]; // on the blade, by finger
+export const SUNK = 0.3;
+const OUT_BY = 0.48;
+export const throughKey = (tf: Tf, i: number, t: number, face: P, rest: P, r: number): Charge => {
+  if (t < SUNK) return { at: onHand(tf, gripSeat(i)), r, s: lerp(1, 0.35, ss(t / SUNK)) };
+  const out = onHand(tf, [OUT[i], 0]);
+  const small = 15 * (tf.s ?? 1);
+  if (t < OUT_BY) return { at: out, r: small, s: lerp(0.35, 1, ss(ramp(t, SUNK, OUT_BY))) };
+  const u = ramp(t, OUT_BY, 1);
+  return { at: along([out, onHand(tf, [-8, 0]), face, rest], ss(u), false), r: lerp(small, 34, ss(ramp(u, 0.6, 1))), s: 1 };
 };
 
 type KeyView = { tf: Tf; grip: number; minus: Charge[]; spark: SparkSpec };
@@ -70,10 +70,7 @@ export const keyAt = (el: ElementTimeline, frame: number): KeyView | null => {
       spark.power = Math.min(clamp((frame - a.from + 1) / 3), 1 - ss(ramp(frame, a.to - 5, a.to)));
     },
     discharge: (a) =>
-      minus.forEach((m, i) => {
-        const q = throughKey(tf, i, ramp(frame, a.from, a.to), spark.b, knobRest(KNOB, KNOB_R, i), p.signR);
-        [m.at, m.r] = [q.at, q.r];
-      }),
+      minus.forEach((_, i) => (minus[i] = throughKey(tf, i, ramp(frame, a.from, a.to), spark.b, knobRest(KNOB, KNOB_R, i), p.signR))),
   });
   return { tf, grip, minus, spark };
 };
