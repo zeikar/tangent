@@ -1,10 +1,10 @@
-# 007 · 문만 열려는데 왜 정전기가 튈까?
+# 007 · 문만 열려는데 왜 정전기가 생길까?
 
 Video: `publish/007-static-electricity.mp4` · Thumbnail: `publish/007-static-electricity.thumb.png`
 
 ## Title
 ```
-문만 열려는데 왜 정전기가 튈까? #과학 #정전기 #겨울
+문만 열려는데 왜 정전기가 생길까? #과학 #정전기 #겨울
 ```
 
 ## Description

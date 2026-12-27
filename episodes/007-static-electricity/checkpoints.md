@@ -49,3 +49,5 @@
   the explanation leads.
 - 2026-12-27 · final · approved with metadata (cut 3585d15; title, description
   with the fire-safety line, thumbnail at 0:00.9)
+- 2026-12-27 · metadata · title verb 튈까 → 생길까: static "arises", sparks
+  "jump", and it matches how people search; playlist `전기 이야기` opened
