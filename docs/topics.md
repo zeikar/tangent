@@ -64,9 +64,15 @@ Cleared by the human on 2026-12-27; earlier names are in
   008's topic.md): a padded coat on a snowman and a snowman in the freezer
   (both the human's ideas), the spinning game (코끼리코), wrinkled fingertips,
   the threads floating in your sight.
-- 2026-12-27, brought up again by the human right after the backlog was
-  dropped, as the kind of deep topic the channel was started for; not
-  decided: touch and Pauli exclusion.
+- 2026-12-27, the candidate for 009, brought back by the human as the kind of
+  deep topic the channel was started for: touch and Pauli exclusion. Many
+  near-identical Korean Shorts ("atoms are empty, so why can't a hand go
+  through a desk?") came out that same week, the most viewed at 2.8K, while a
+  year-old one has 4.67M. The human is fine with the common question, as with
+  static electricity. Idea: open on it, then switch the exclusion rule off and
+  watch matter collapse (Dyson 1967, on two objects brought together releasing
+  energy like an atomic bomb's; from memory, check the paper). Try the picture
+  before research: no honest 2D one is settled yet.
 
 ## Rejected
 
