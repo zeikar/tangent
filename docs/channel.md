@@ -43,9 +43,10 @@ description, tags, thumbnail, and playlist.
 | Comments (댓글) | On, holding potentially inappropriate comments for review (사용, 부적절할 수 있는 댓글은 검토를 위해 보류) | |
 | Show like count (좋아요 수 표시) | Yes (예) | |
 
-Two per-video answers the defaults don't cover: Audience, "No, it's not made
-for kids" (시청자층, "아니요, 아동용이 아닙니다"), and Altered or synthetic
-content, "No" (변경되거나 합성된 콘텐츠, "아니요"; below).
+Three per-video answers the defaults don't cover: Audience, "No, it's not made
+for kids" (시청자층, "아니요, 아동용이 아닙니다"); Paid promotion, "No" (유료
+프로모션, "아니요"); and Altered or synthetic content, "No" (변경되거나 합성된
+콘텐츠, "아니요"; labelled AI 사용 in Studio as of 2026-12-27; below).
 
 ## AI disclosure
 
@@ -131,7 +132,9 @@ fill the metadata with `videos.update`, which the lock doesn't affect.
   the uncountable episode was lined up; the human's pick over 무한 이야기,
   무한의 크기 and 상상 속 수학, 2026-10-05, as the accurate field name),
   `정수론` (number theory, opened with 006 since 1/3 in base 12 is lined up;
-  the human's pick over 수열, 2026-10-11, a field name like 집합론). Add
+  the human's pick over 수열, 2026-10-11, a field name like 집합론),
+  `전기 이야기` (electricity, opened with 007 before a second episode was
+  lined up; the human wanted an electricity list, 2026-12-27). Add
   a theme playlist when a second episode shares a theme, or with the first
   when another in that theme is already lined up; otherwise an episode
   whose theme has no playlist goes in none, and publish.md names its theme
