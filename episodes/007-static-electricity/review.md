@@ -1,5 +1,111 @@
 # Review · 007-static-electricity
 
+## Round 4 · 2026-12-27
+
+**Verdict: ship.** Nothing I checked has to be fixed before upload. With the new
+arm the story reads as before or better, every count is right, and nothing
+trembles. Three nits follow; none is worth a render of its own. The drawing
+itself (the hands, the grip, the door) is another reviewer's.
+
+Checked on the new render (sha256 `393c6121…`): 41.73 s, 1252 frames. Its changes
+were still uncommitted on top of 94df05d when I checked it.
+
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip. Both warns are accepted
+  below.
+- **Audio:** identical to round 3, sample for sample.
+- **Round 3's nits:** r3#1 remains (now r4#1). r3#2, the sliver behind the
+  collar, is gone. r3#3, the wavy sleeve edge, is still faintly there on the new
+  arm.
+
+Evidence is in `review/r4/`. Every tile is labeled with its frame number.
+
+### What the lead asked about
+
+- **B9, charges through the body: yes, it reads.** The four − start on the head,
+  the near arm and the chest. They come down the front of the sweater, slip into
+  the far sleeve at the chest's edge and run along the hand to the fingertip.
+  They shrink on the way, and there are four at every step I looked at. The
+  fingertip and the gap in front of it stay clear until the spark at f934.
+  (`b9-charges-f888-935.png`, `b9-arm-f898-933.png`)
+- **Story:** the spark still jumps before contact in B1, B9 and B11, and both of
+  its ends stay on the finger or key and on the knob. In B1 and B9 the hand opens
+  only after the spark has gone. In B10 the key lies in an open hand on both
+  sides of the cut, then the fist closes. (`spark-ends.png`, `b10-f980-1081.png`)
+- **Counts:** all right, across cuts too.
+  - B5 three and three, B6 six and six.
+  - B7 builds to four −. B8 goes from four to two on the damp rug, stays at two
+    on the dry one, then builds back to four on the walk.
+  - B9 and B10 have four −, and B11 has four in each row, onto each knob.
+- **Timing:** captions land on their cues, and each beat's first change is within
+  3 frames of its first word.
+- **270 px:** face, hands, key, spark, signs and captions all read. The smallest
+  things are the four − jammed in B9's fingertip and those on the key's blade.
+  They read as a cluster rather than as a number, as before. (`phone-270px.png`)
+- **Captions over the lighter close-up door: fine.** The picture ends at y 1242
+  in the close-up and y 1264 in the comparison. The captions start at y 1362, on
+  near-black (gray 11 at most around them).
+- **Shimmer: none.** I followed edges frame by frame through 23 calm stretches,
+  as in round 3. The collar moves back and forth by 0.7 px at most, once. The new
+  arm, hand, key and knob show only single jumps of up to about 2 px while a move
+  settles. None repeats by more than half a pixel, apart from the four − in B11's
+  fingertip, which are meant to jostle.
+
+### Optional nits
+
+#### 1. B11: the eyes shut before the key touches (r3#1)
+
+The relief shot opens with open eyes for one frame (f1218). From f1219 they are
+shut, but the key reaches the knob only around f1226–1228, about a quarter second
+later. Starting the smile when the key arrives would fix both.
+(`b11-relief-f1218-1251.png`)
+
+#### 2. B1: a bright speck behind the neck
+
+As the child starts back, a thin bright line about 15 px long flashes in the dark
+behind the hair and goes again (f36–40, near x 150, y 655). It looks like a scrap
+of the hair's lit rim. It is there for five frames and hard to see at phone size.
+Keeping the rim out of the dark part would remove it. (`nits.png`)
+
+#### 3. B1, B9, B10, B11: the knob's left edge fades past the door
+
+In the hook framing the knob sticks out about 6 px past the door's edge. That
+strip is drawn gray and dim, so the knob looks cut off along the door. The wide
+shots and close-ups are fine, and round 3's render had it too. Drawing the whole
+knob in front of the dark would fix it. (`nits.png`)
+
+### check-render's warns
+
+- **`cues`:** accepted as before.
+  - B2's first footprint shows at f97, as in round 3, when its spot is in view.
+    The second lands at f109, right at the end of "걸어왔으니까요".
+  - B6's slide waits for the shoe to land.
+- **`seen`, walk signs:** accepted. The first two + go off as the camera follows
+  the child. The third now crosses the safe line after 19 frames, but it stays
+  whole on screen to the end of the beat.
+- **`seen`, B9's signs (new):** accepted. These are the − on the knob after the
+  spark. The right-hand pair sits up to 17 px past x 940, then all four drain
+  into the door (f958–975). They are fully visible, and by then the spark has
+  told the story.
+
+### Checked and fine
+
+- **End frames:** all eleven match the storyboard, including B1's open hand clear
+  of the chest, B2's bowed head with both arms down, and B11's far arm with a fist
+  round the key.
+- **Walk, every frame** (`b7-walk-f573-636.png`): the planted foot does not slide
+  (within about 1 px of the + on the rug, f621–628), and no joint breaks.
+- **B3–B6 and B8's shoe:** the picture matches round 3 apart from two in-between
+  frames (f332, f348), which look right.
+- **Facts:** `python3 verify.py` passes, and nothing new is claimed.
+- **Captions and read-aloud text:** they match the script. I did not transcribe
+  the narration again, since the audio is unchanged.
+- **Sound:** −14.2 LUFS, true peak −1.2 dBTP, A/V 0 ms.
+
+### What the instructions should have said
+
+- Look for specks that flash for a few frames when something moves fast. The
+  calm-stretch check skips those frames, and stills rarely land on them.
+
 ## Round 3 · 2026-12-27
 
 **Verdict: ship.** Nothing has to be fixed before upload. The collar no longer
