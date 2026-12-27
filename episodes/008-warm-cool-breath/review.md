@@ -1,5 +1,50 @@
 # Review · 008-warm-cool-breath
 
+## Round 3 · 2026-12-28
+
+**Verdict: ship.** r2#1 is fixed, the paler warmth still reads, and I found nothing new
+to fix. r1#8 ("거의 닿게 대고") is still with the human.
+
+Checked on render `a7292e0b…` (commit 2016e86): the changed parts in every beat with the
+hand or the face, and 40 frames across the whole video. Evidence is in `review/r3/`.
+
+- **check-render:** 0 fail, 1 warn, 17 pass, 4 skip. The warn is judged below.
+
+### Checked and fine
+
+- **r2#1, grains on the lips: fixed.** The lips cover what has not left them. No frame
+  of B8 f1044–1149 has an orange spot on the lip (54 had one). Clean in B1–B5, B7 and B9
+  too. (`lips.png`)
+- **Warmth at phone size:** it still says "따뜻하죠". At its fullest the spot is 7.2–7.3
+  from the skin color (OKLab ΔE ×100, where about 2 is barely noticeable); it was 11.7.
+  At 200 px wide B8 is clear. B6 is faint but visible next to the bare palm before it,
+  and the orange breath and the smiling eye carry the word with it. The spot is full at
+  f780 in B6 and f1046 in B8, while the word is spoken. I would not make it paler.
+  (`phone.png`, `warm-r2-r3.png`)
+- **At rest** the spot can hardly be seen (0.8 in B4), so in B5 the palm visibly warms
+  on "손의 열을" and cools again.
+- **Warn, five late cues:** accepted. The four `warm` cues are as in round 2. New is B5's
+  heat, "+27". In the pixels the first line shows faintly at f556 and in full by f562,
+  while "가져가서" (f554–569) is spoken, so it is on time. I did not trace why the check
+  counts more. (`b5-heat.png`)
+- **Heat lines:** they fade in as they leave the hand, with no thorn and no blue bead on
+  them.
+- **"하":** the upper lip's rim runs out without a drop under the nose, in B1, B2 and B6.
+  (`haa-lip.png`)
+- **B8 hair:** the front strand stays attached at f1044 and f1056. (`small-fixes.png`)
+- **B7:** the short bracket sits right under the gap, as wide as it, with no grain in
+  it. "약 1 cm" is clear.
+- **B2:** nothing shows under the lower collar any more.
+- **Unchanged:** the audio is identical to round 2, sample for sample, and so are the
+  cue times and captions. Loop: 340 pixels (limit 500). `verify.py` and the 26 poster
+  tests pass.
+- **007:** rendered again with this code, since `child.tsx` changed. All 1,252 frames are
+  identical to the render with the code from before 008.
+
+### What the instructions should have said
+
+- Nothing new.
+
 ## Round 2 · 2026-12-27
 
 **Verdict: fix then ship.** One small fix (r2#1), new in this render. r1#1–7 are all
