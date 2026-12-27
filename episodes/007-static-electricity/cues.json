@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "830fbbf960f2abe944300399d3e7f4c05433584263da80a86da4596638e9f4a8",
+ "storyboardSha256": "72d5b2f830b5281e2097dda6c1dbe94768f3617dd3b70bd653d743ca265258c1",
  "narrationSource": "take1@1.08.wav",
  "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
  "fps": 30,
@@ -276,8 +276,8 @@
     {
      "target": "shoe",
      "action": "slide",
-     "word": "더",
-     "frame": 515,
+     "word": "문지르면",
+     "frame": 493,
      "untilFrame": 533
     },
     {

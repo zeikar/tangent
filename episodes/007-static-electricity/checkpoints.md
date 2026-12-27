@@ -34,3 +34,6 @@
 - 2026-12-27 · first look · the hands look awkward: they are redrawn from a new
   hand reference (pointing, startled, a real key grip). Fix round 1 combines
   this with QA round 1 and the cut critique.
+- 2026-12-27 · first look · the redrawn hands stay; the collar trembled in
+  calm shots (outline points rounded too coarsely), fixed with the last polish
+  points from QA round 2.

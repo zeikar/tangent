@@ -14,7 +14,7 @@
 | captions | pass | all 29 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone |
 | readable | pass | every name and label stays fully visible at least 30 frames |
 | reaction | pass | B1 ≤3, B2 ≤3, B3 ≤3, B4 ≤3, B5 ≤3, B6 ≤3, B7 ≤3, B8 ≤3, B9 ≤3, B10 ≤3, B11 ≤3 (frames from each beat's first word to the first visible change, ≤ where the shot is compared with itself without the cue; — = no cue on that word; limit 3) |
-| cues | warn | 1 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18 |
+| cues | warn | 2 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18; B6 f493 shoe.slide +20 |
 | blank | pass | the visual zone is never empty for more than 3 frames in a row |
 | shots | pass | every frame draws exactly one full-frame picture |
 | seen | warn | every must-see part (knob, face, hand, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk1's 0 after 16, walk1's 1 after 17, walk1's 2 after 29, walk2's 0 after 2, walk2's 1 after 17, walk2's 2 after 29 |
@@ -30,3 +30,4 @@
 **cues** (warn)
 
 - `check/cues-1.png`: cues: B2 hook.prints at f84
+- `check/cues-2.png`: cues: B6 shoe.slide at f493

@@ -34,22 +34,22 @@
     {
       "name": "Stage",
       "status": "existing; extended",
-      "spec": "The room with the door: Wall, Door, Knob, Child, ChildShadow, LightCut, Camera, Spark, Glow, Sign, Dusk, at level 3. Props as in PIECES.md (v5); in the walk the − sit on bodySlot, radius 42: cam {x, y, zoom}, doorX, light, pose, inLight, spark, plus, minus, signs, dusk; here also start, a named moment: hook (hookStage at frame 0), walk (walkStage), and frame, the walk's frame the shot opens on, and ahead, how many steps short of the door the walk stops. Actions: camera {x, y, zoom} (mixCam), setLight {light} (mixLight, together with a camera move), pose {fields of pose} (each eases to its new value), flinch (hookPose from its flinch on; the bolt is out in 2 frames, on the fingertip to the end, before the hand changes; in this framing the body and head go back only a little and the arm does the rest, so the back of the hair stays in the frame), walk {cam: {from, to}} (walkStage frame for frame, its own rate of 14 frames a step, four lifts, ending as the child stands at the door; the camera follows the child's x averaged over a step, so the room doesn't jerk with each stride, and only their place in the frame eases from `from` to `to` over the 84 frames, also when the shot joins later, so the wall and rug pass by and the child never slides against them), prints (Footprints pop in one after another), reach {gap} (fingertip or key tip to that many world px from the knob; the arm does it from the elbow and the body leans at most 30, or the back of the hair would leave the frame), spark {on} (3 frames on, 5 off), gather (the four − run down the arm and jam into the pointing finger, small and overlapping, their front edge just behind its tip, so the tip and the gap stay clear), discharge (all leave through the spark into the knob, stand on the brass, two by two, for a moment, then sink along its plate into the door and fade), pulse {part: minus}, appear, exit. New for this: Footprints, the key hand, and hookSlot(pose, i), four places for − that show in the hook framing (bodySlot 0, 1 and 2, and [30, -404] on the sweater's chest instead of the shin, which is out of the frame: about (424, 329), (249, 513), (264, 920), (407, 994) on screen, radius 22 in the world, 42 on screen), and quiet (a last, solid step of Dusk; see HOOK FRAMING). quiet and dusk go off with the camera move in B2."
+      "spec": "The room with the door: Wall, Door, Knob, Child, ChildShadow, LightCut, Camera, Spark, Glow, Sign, Dusk, at level 3. Props as in PIECES.md (v5); in the walk the − sit on bodySlot, radius 42: cam {x, y, zoom}, doorX, light, pose, inLight, spark, plus, minus, signs, dusk; here also start, a named moment: hook (hookStage at frame 0), walk (walkStage), and frame, the walk's frame the shot opens on, and ahead, how many steps short of the door the walk stops. Actions: camera {x, y, zoom} (mixCam), setLight {light} (mixLight, together with a camera move), pose {fields of pose} (each eases to its new value; joy 0..1 widens the smile from cheek to cheek and past the middle shuts the eyes; grip 0..1 closes the hand round a key), flinch (hookPose from its flinch on; the bolt is out in 2 frames, on the fingertip to the end, before the hand changes; in this framing the body and head go back only a little and the arm does the rest, so the back of the hair stays in the frame), walk {cam: {from, to}} (walkStage frame for frame, its own rate of 14 frames a step, four lifts, ending as the child stands at the door; the camera follows the child's x averaged over a step, so the room doesn't jerk with each stride, and only their place in the frame eases from `from` to `to` over the 84 frames, also when the shot joins later, so the wall and rug pass by and the child never slides against them), prints (Footprints pop in one after another), reach {gap} (fingertip or key tip to that many world px from the knob; the arm does it from the elbow and the body leans at most 30, or the back of the hair would leave the frame), spark {on} (3 frames on, 5 off), gather (the four − run down the arm and jam into the pointing finger, small and overlapping, their front edge just behind its tip, so the tip and the gap stay clear), discharge (all leave through the spark into the knob, stand on the brass, two by two, for a moment, then sink along its plate into the door and fade), pulse {part: minus}, appear, exit. New for this: Footprints, the key hand, and hookSlot(pose, i), four places for − that show in the hook framing (bodySlot 0, 1 and 2, and [30, -404] on the sweater's chest instead of the shin, which is out of the frame: about (424, 329), (249, 513), (264, 920), (407, 994) on screen, radius 22 in the world, 42 on screen), and quiet (a last, solid step of Dusk; see HOOK FRAMING). quiet and dusk go off with the camera move in B2."
     },
     {
       "name": "ShoeStage",
       "status": "existing; extended",
-      "spec": "The shoe over the rug, close. Existing props: lift, level. Replacing charges: seats (screen x of six places: 282, 380, 478, 576, 674, 772), rugY 1094, soleY 50 over the sole's bottom, rug and sole (what stands on each place: grain, ring, + , − or nothing; as strings of six, '.' grain, 'o' ring, '+', '-', '_' nothing), signR 42, dx (the shoe's sideways shift), cam {x, y, zoom} (the point at the frame's middle, as in Camera), light (disc: [640, 560], 600 × 700, 16°, so its bottom is near y 1265), wet 0..1 (WetFilm). Also press 0..1 (the shoe 10% flatter and 6% wider, the rug and its shadow 14 px down under it, both springing back in 7 frames), and a contact shadow: standing, it runs right up under the sole; as the shoe lifts it lets go of it. Actions: setFoot {lift} (straight up or down, never sideways; reaching 0 it presses once), slide {dx}, cross {seats, signed} (one after another from heel to toe, evenly over the cue: a grain leaves the rug, stretches a little upward on the way, goes straight up into the place above it in about 10 frames and lands with a small overshoot; its ring appears as it leaves; signed: they land as − and the ring becomes +), goBack {seats} (out of the sole, across the open gap, straight down into the ring, which it fills), tryBack {seats} (the grain comes halfway out of the sole's bottom, stretched toward its ring, hangs for 4 frames and snaps back into its place), pulse {pairs} (a + and the − above it swell together, one pair after the next), sign {side: rug | sole} (rings pop into +, or the sole's grains into −, left to right, 3 frames apart), pulse {seats}, leak {seats, stay} (the − of those places slide one after another along the wet film to the nearest end of the sole and down onto their +; both become one grain; `stay` is a − that starts and goes back when the film dries), wet {on}, camera, appear, exit. The shoe has a rust-brown sole of its own, 96 thick with a toe that turns up, so it reads as a shoe and not a sock; the signs sit inside it."
+      "spec": "The shoe over the rug, close. Existing props: lift, level. Replacing charges: seats (screen x of six places: 282, 380, 478, 576, 674, 772), rugY 1094, soleY 50 over the sole's bottom, rug and sole (what stands on each place: grain, ring, + , − or nothing; as strings of six, '.' grain, 'o' ring, '+', '-', '_' nothing), signR 42, dx (the shoe's sideways shift), cam {x, y, zoom} (the point at the frame's middle, as in Camera), light (disc: [640, 560], 600 × 700, 16°, so its bottom is near y 1265), wet 0..1 (WetFilm). Also press 0..1 (the shoe 10% flatter and 6% wider, the rug and its shadow 14 px down under it, both springing back in 7 frames), and a contact shadow: standing, it runs right up under the sole; as the shoe lifts it lets go of it. Actions: setFoot {lift} (straight up or down, never sideways; reaching 0 it presses once), slide {dx} (told while the shoe is coming down, it starts as the shoe lands), cross {seats, signed} (one after another from heel to toe, evenly over the cue: a grain leaves the rug, stretches a little upward on the way, goes straight up into the place above it in about 10 frames and lands with a small overshoot; its ring appears as it leaves; signed: they land as − and the ring becomes +), goBack {seats} (out of the sole, across the open gap, straight down into the ring, which it fills), tryBack {seats} (the grain comes halfway out of the sole's bottom, stretched toward its ring, hangs for 4 frames and snaps back into its place), pulse {pairs} (a + and the − above it swell together, one pair after the next), sign {side: rug | sole} (rings pop into +, or the sole's grains into −, left to right, 3 frames apart), pulse {seats}, leak {seats, stay} (the − of those places slide one after another along the wet film to the nearest end of the sole and down onto their +; both become one grain; `stay` is a − that starts and goes back when the film dries), wet {on}, camera, appear, exit. The shoe has a rust-brown sole of its own, 96 thick with a toe that turns up, so it reads as a shoe and not a sock; the signs sit inside it."
     },
     {
       "name": "KeyStage",
       "status": "new",
-      "spec": "The payoff close-up: a fist round a key on the left, the knob on the right, dark between them. Drawn in the same line system (Figure, rim 11, line 9). Layout on screen: key tip at tip, the key sloping up 8° to the right, blade about 170 px clear of the fist, four fingers stacked under the thumb, sleeve and cuff coming in from the lower left; Knob at [866, 690], r 140 (its near side x 726), door edge x 758, door shaded 0.45 and ending at y 1240, so the caption stands on flat dark. Light: wedgeLight [[-200, -100], [560, -100], [700, 1190], [-200, 1258]]: the fist is in the light, the gap is in the dark. Props: tip [x, y], grip 0..1 (Hands), spark, minus, cam, signR 30. Actions: squeeze (grip 0 to 1: the fingers close one after another from the little finger to the index), reach {tip}, spark {on}, spread (the − wait on the ball of the thumb by the wrist while the hand closes, and move to one on each finger), discharge (throughKey: the four leave on the same frame, each straight from its own finger to its own place on the metal, side by side, all there on the same frame; only then together along the key, through the spark onto the knob, where they stay two by two). More than four − is an error, appear, exit."
+      "spec": "The payoff close-up: a fist round a key on the left, the knob on the right, dark between them. Drawn in the same line system (Figure, rim 11, line 9). Layout on screen: key tip at tip, the key sloping up 8° to the right, blade about 170 px clear of the fist, four fingers stacked under the thumb, sleeve and cuff coming in from the lower left; Knob at [866, 690], r 140 (its near side x 726), door edge x 758, door shaded 0.45 and ending at y 1240, so the caption stands on flat dark. Light: wedgeLight [[-200, -100], [560, -100], [700, 1190], [-200, 1258]]: the fist is in the light, the gap is in the dark. Props: tip [x, y], grip 0..1 (Hands), spark, minus, cam, signR 30. Actions: squeeze (grip 0 to 1: the fingers close one after another from the little finger to the index), reach {tip}, spark {on}, spread (the − wait on the ball of the thumb by the wrist while the hand closes, and move to one on each finger), discharge (throughKey: the four leave on the same frame, each sinking in at its own finger; they come out together on the blade, clear of the hand, and go along it, through the spark onto the knob, where they stay two by two). More than four − is an error, appear, exit."
     },
     {
       "name": "TouchCompare",
       "status": "new",
-      "spec": "Two hands one above the other in KeyStage's drawing, for the size of the skin the same charge goes through. Top row (y 450): pointHand, bare. Bottom row (y 925): the fist round the key. Same scale 0.9, same tilt -8°, fingertip and key tip both at x 655; in each row a Knob at x 862, r 132; 75 px of dark between tip and knob, no spark, no glow. Four − (r 28) in each row, always the same number in both and always moving at the same time. Light: wedgeLight [[-300, -200], [600, -200], [700, 1190], [-300, 1262]], mid [-300, 600]; the door behind the knobs shaded 0.45 and ending at y 1240; a slanted night bar 38 px thick parts the rows (y 742 at the left, 690 at the right). Props: cam, signR. Actions: gather (in both rows the four − start two by two on the back of the hand; above they run down the finger and jam behind its tip, at (-116, 8), (-90, -10), (-64, 10), (-42, -8) px from it, so the tip stays clear, overlapping but each bar still to be seen; below they part, one to each gripping finger, a stair down to the left, clear of each other), hold (the pose stays; above, the four jostle by 2 or 3 px, below, they rest), pass (above they squeeze out through the one spot, below all four go at once, side by side, each from its finger into the key, and along it; both fours land on their knob on the same frame, two by two), camera, appear, exit."
+      "spec": "Two hands one above the other in KeyStage's drawing, for the size of the skin the same charge goes through. Top row (y 450): pointHand, bare. Bottom row (y 925): the fist round the key. Same scale 0.9, same tilt -8°, fingertip and key tip both at x 655; in each row a Knob at x 862, r 132; 75 px of dark between tip and knob, no spark, no glow. Four − (r 28) in each row, always the same number in both and always moving at the same time. Light: wedgeLight [[-300, -200], [600, -200], [700, 1190], [-300, 1262]], mid [-300, 600]; the door behind the knobs shaded 0.45 and ending at y 1240; a slanted night bar 38 px thick parts the rows (y 742 at the left, 690 at the right). Props: cam, signR. Actions: gather (in both rows the four − start two by two on the back of the hand; above they run down the finger and jam behind its tip, at (-116, 8), (-90, -10), (-64, 10), (-42, -8) px from it, so the tip stays clear, overlapping but each bar still to be seen; below they part, one to each gripping finger, a stair down to the left, clear of each other), hold (the pose stays; above, the four jostle by 2 or 3 px, below, they rest), pass (above they squeeze out through the one spot, below all four go at once, each in at its own finger, out together on the key's blade, and along it; both fours land on their knob on the same frame, two by two), camera, appear, exit."
     },
     {
       "name": "Hands",
@@ -692,7 +692,7 @@
         },
         {
           "at": {
-            "word": "더"
+            "word": "문지르면"
           },
           "target": "shoe",
           "action": "slide",
@@ -702,7 +702,7 @@
           "until": {
             "word": "뿐이에요"
           },
-          "note": "one sweep to the right, 120 px on screen: the only slide in the video"
+          "note": "one sweep to the right, 120 px on screen, from the frame the shoe lands on '문지르면' to '뿐이에요', so that it rubs: the only slide in the video"
         },
         {
           "at": {
@@ -1319,11 +1319,12 @@
               "mouth": 0,
               "eye": 1,
               "brow": 0.3,
-              "rise": 0.1
+              "rise": 0.1,
+              "grip": 0
             },
             "gap": 80
           },
-          "where": "the same framing on another day: four − on the child again, the near hand low with a key in it"
+          "where": "the same framing on another day: four − on the child again, the near hand low, a key held loosely in it, the fingers still open"
         },
         {
           "id": "key",
@@ -1384,7 +1385,7 @@
           "until": {
             "word": "꼭"
           },
-          "note": "the hand with the key comes up into the light and the child looks at it"
+          "note": "the hand with the key comes up into the light, still loose, and the child looks at it"
         },
         {
           "at": {
@@ -1530,14 +1531,33 @@
             },
             "hold": "key",
             "pose": {
+              "at": [
+                30,
+                0
+              ],
+              "footN": {
+                "heel": [
+                  -4,
+                  8
+                ],
+                "deg": 0
+              },
+              "footF": {
+                "heel": [
+                  52,
+                  -14
+                ],
+                "deg": 0
+              },
               "mouth": 0,
+              "joy": 0.5,
               "eye": 1.05,
               "brow": 0.35,
               "rise": 0.1
             },
             "gap": 25
           },
-          "where": "frame 0's framing and light once more: the child already smiling, the key in their fist close to the knob, no −"
+          "where": "frame 0's framing and light once more: the child, half a step closer so the elbow stays bent, already smiling wider than on any day before, the key in their fist close to the knob, no −"
         }
       ],
       "cues": [
@@ -1572,7 +1592,7 @@
           "target": "key",
           "action": "discharge",
           "speed": "base",
-          "note": "while it lasts: all four at once and side by side, each straight from its own finger into the key; only in the metal do they come together, and go through the spark onto the knob"
+          "note": "while it lasts: all four at once, each sinks in at its own finger, and they come out together on the key's blade, go along it and through the spark onto the knob; none crosses another finger"
         },
         {
           "at": {
@@ -1643,7 +1663,7 @@
           "until": {
             "word": "훨씬"
           },
-          "note": "'빠져나가서': both fours go on to the knob, above in single file through the one spot, below all at once, side by side into the key"
+          "note": "'빠져나가서': both fours go on to the knob, above in single file through the one spot, below all at once, each in at its own finger and out together on the key's blade"
         },
         {
           "at": {
@@ -1694,13 +1714,14 @@
                 0
               ],
               "deg": -3
-            }
+            },
+            "joy": 1
           },
-          "speed": "base",
-          "note": "the brows drop and the head comes up; the smile is there from the first frame, for more than a second"
+          "speed": "fast",
+          "note": "as the key touches and nothing happens: the smile goes from cheek to cheek and the eyes squeeze shut with it, the brows drop, the head comes up"
         }
       ],
-      "endFrame": "Frame 0's framing: the child smiling, a fist round the key, its tip on the knob. No spark, no −. The next frame is frame 0: the same place with a bare finger, a spark and a startled face",
+      "endFrame": "Frame 0's framing: the child smiling from cheek to cheek, eyes shut with relief, the arm bent at the elbow, a fist round the key, its tip on the knob. No spark, no −. The next frame is frame 0: the same place with a bare finger, a spark and a startled face",
       "claims": [
         "C14",
         "C15"

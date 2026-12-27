@@ -1,9 +1,9 @@
 {
  "episode": "007-static-electricity",
  "render": "render.mp4",
- "renderSha256": "6c7cc33a868eaa9b95a6c030cf9029ccfb188646a2ec9bd8786a941bc57c73e1",
- "storyboardSha256": "830fbbf960f2abe944300399d3e7f4c05433584263da80a86da4596638e9f4a8",
- "studioSha256": "902cf909088393bd865f3e950b4f558ff6912c1617ebc8a3210d77b228b926f9",
+ "renderSha256": "71c4226a1574118e2a6c661c67e5995a4034b113891e64dafb3623ba3eea4e9e",
+ "storyboardSha256": "72d5b2f830b5281e2097dda6c1dbe94768f3617dd3b70bd653d743ca265258c1",
+ "studioSha256": "08d82b8f5cb21d13eaaac54b0fc1d452e0f973f5cf14fcf1b4b5d2e4130affeb",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -662,13 +662,19 @@
   {
    "id": "cues",
    "status": "warn",
-   "summary": "1 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18",
+   "summary": "2 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18; B6 f493 shoe.slide +20",
    "details": [
     {
      "beat": "B2",
      "frame": 84,
      "what": "hook.prints",
      "latency": 18
+    },
+    {
+     "beat": "B6",
+     "frame": 493,
+     "what": "shoe.slide",
+     "latency": 20
     }
    ],
    "cites": [
@@ -680,6 +686,15 @@
      ],
      "note": "cues: B2 hook.prints at f84",
      "file": "cues-1.png"
+    },
+    {
+     "frame": 493,
+     "pair": [
+      492,
+      498
+     ],
+     "note": "cues: B6 shoe.slide at f493",
+     "file": "cues-2.png"
     }
    ]
   },
