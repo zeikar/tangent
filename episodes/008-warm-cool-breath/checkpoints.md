@@ -27,3 +27,6 @@
   combines this with QA round 1, the drawing review and the cut critique.
 - 2026-12-27 · first look · the redrawn head stays: better than before, by
   the human's word, seen on three stills.
+- 2026-12-28 · final · not yet approved: only the hand still looks slightly
+  awkward to the human, so it is refined from new references before release.
+  No note on the title, thumbnail, playlist or pronunciation.
