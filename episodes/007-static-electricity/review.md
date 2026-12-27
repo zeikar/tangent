@@ -1,5 +1,118 @@
 # Review · 007-static-electricity
 
+## Round 3 · 2026-12-27
+
+**Verdict: ship.** Nothing has to be fixed before upload. The collar no longer
+trembles, nothing else shimmers, and no outline is broken. Three nits follow;
+none is worth a render of its own.
+
+Checked on the render committed in fc24ca4 (studio at 3c742ba): 41.73 s, 1252
+frames, audio identical to round 2. This round covered the places changed since
+round 2, and every shape's outline and steadiness, because the way round ends
+and ellipses are drawn changed.
+
+- **Round 2:** r2#1 to r2#4 are fixed. r2#5 was skipped on purpose.
+- **QA's miss:** the collar trembled in both earlier renders, and rounds 1 and 2
+  didn't see it. They compared stills, not consecutive frames.
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip. Both warns are accepted
+  below.
+
+Evidence is in `review/r3/`. Every tile is labeled with its frame number.
+
+### Shimmer
+
+I followed edges frame by frame, to a fraction of a pixel, through 22 calm
+stretches covering every shot, in this render and in round 2's. The number is
+how far an edge jumps one way and straight back.
+
+| Collar ends, largest jump | Round 2 | Now |
+|---|---|---|
+| B1, spark held (f1–33) | 3.1 px | 0.2 px |
+| B1, startled (f44–69) | 3.0 px | 0.3 px |
+| B9, finger stopped (f874–888) | 3.0 px | 0.3 px |
+| B9, startled (f962–988) | 2.9 px | 0.3 px |
+| B10, key coming up (f1000–1023) | 3.0 px | 0.6 px, one frame |
+| B11, relief (f1232–1251) | 3.1 px | 0.0 px |
+
+`review/r3/collar-r2-r3-f11-17.png` shows the collar's end in both renders.
+
+- **Everything else:** hair, sleeves, hands, shoe, key, knob and the light's
+  edge show only single jumps, nearly all under 1 px and none over about 2 px.
+  The larger ones sit where a flat slope or a settling move exaggerates them,
+  and round 2's render has the same ones there. None repeats like the collar's
+  did.
+- **What still moves back and forth is meant to:** the four − jostling on the
+  fingertip in B11, blinks, pulses, and the head settling once as the child
+  stops in B7 (f642–646).
+
+### Outlines
+
+I compared every frame with round 2's. Outside the shots changed on purpose
+(B6, B10, B11), only the collar's ends and the shoe's toe differ by more than a
+hairline. The toe is about 2 px fuller and rounder, which is fine. I also looked
+at each shot enlarged: no gaps, notches or flipped round ends.
+
+### Round 2's points
+
+- **r2#1, B11: fixed.** Each − sinks in at its own finger, all four at once
+  (f1102–1106, f1181–1186), and they come out together on the key's blade. None
+  crosses another finger. Against the upper row's single file, "넓게" now reads.
+  (`review/r3/b11-key-f1099-1120.png`, `review/r3/b11-compare-f1160-1217.png`)
+- **r2#2, B11: fixed.** The elbow stays bent, so the sleeve reads as an arm. The
+  smile goes from cheek to cheek with the eyes shut, and reads at 270 px.
+  (`review/r3/b11-relief-f1217-1251.png`, `review/r3/phone-270px.png`)
+- **r2#3, B6: fixed.** The slide starts as the shoe lands. The main part of the
+  move now takes 12 frames (f513–525) instead of 8. It is still brisk, but it
+  reads as one rub, and it ends six and six.
+  (`review/r3/b6-slide-f493-545.png`)
+- **r2#4, B10: fixed.** The key lies in an open hand before the cut, and the
+  close-up starts from the same hand. (`review/r3/b10-key-f993-1042.png`)
+
+### Optional nits
+
+#### 1. B11: the eyes shut before the key touches
+
+The relief shot opens with open eyes for one frame (f1218). From f1219 they are
+shut in the smile, but the key reaches the knob only around f1226–1230. The
+child is relieved about a quarter second early. Starting the smile when the key
+arrives would fix both.
+
+#### 2. B11: a dark sliver at the back of the neck
+
+In the last shot a strip of the far sleeve, about 8 px wide and 30 px tall, shows
+between the collar and the back (near x 325, y 775). It is hardly visible at
+phone size. (`review/r3/outline-nits.png`)
+
+#### 3. B1 and B9: the sleeve's upper edge is slightly wavy near the cuff
+
+The edge has shallow bumps of a few pixels at x 365–440, y 890–950 while the
+finger points. It is steady and was there in round 2.
+(`review/r3/outline-nits.png`)
+
+### check-render's warns
+
+- **`cues`:** B2's footprints are accepted as in round 2. B6's slide is new:
+  its cue is on "문지르면" (f493), but the shoe is still coming down and can only
+  rub once it lands, so the wait is right.
+- **`seen`, walk signs leaving the frame early:** accepted, as before.
+
+### Checked and fine
+
+- **Sign counts in the changed shots:** B6 goes from three and three to six and
+  six. B10 has four −. Both rows of B11 have four at every step; for a moment
+  some overlap on the way to the knob.
+- **Facts:** `python3 verify.py` passes. The new B11 picture fits C15 better
+  than before.
+- **Audio:** −14.2 LUFS, true peak −1.2 dBTP, A/V 0 ms.
+- **Not repeated:** narration and captions, which are unchanged since round 2,
+  and the shots that match round 2 apart from the collar.
+
+### What the instructions should have said
+
+- Compare consecutive frames in calm stretches, not only stills. check-render
+  could measure this: an edge that jumps more than about 1 px and straight back,
+  over and over, is a tremble.
+
 ## Round 2 · 2026-12-27
 
 **Verdict: ship.** Nothing has to be fixed before upload. Five optional points
