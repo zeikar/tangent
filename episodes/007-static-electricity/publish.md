@@ -1,5 +1,7 @@
 # 007 · 문만 열려는데 왜 정전기가 생길까?
 
+Published: https://youtube.com/shorts/WXoOzDZPwyE (2026-12-27)
+
 Video: `publish/007-static-electricity.mp4` · Thumbnail: `publish/007-static-electricity.thumb.png`
 
 ## Title
