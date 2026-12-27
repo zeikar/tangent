@@ -15,3 +15,10 @@
 - 2026-12-26 · storyboard · the 3D clay look test (Blender, B1–B5) turned
   down: too foreign beside the channel's other episodes. The picture stays
   2D, made richer; stills of two 2D directions come next.
+- 2026-12-27 · storyboard · look picked from three image-model mockups:
+  "poster" (few flat colors, one huge hard-edged shape of light cutting the
+  dark, off-white rim lines, almost no props), over a storybook and an ink
+  comic version. Matching the published episodes was dropped as a criterion:
+  nothing richer matches them, so 007 starts the new look. The hook shows the
+  child's surprised face, not only the hand. The look is rebuilt in code and
+  seen moving before the storyboard is redone for it.
