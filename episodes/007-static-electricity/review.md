@@ -1,5 +1,124 @@
 # Review · 007-static-electricity
 
+## Round 6 · 2026-12-27
+
+**Verdict: fix then ship.** One thing should change before upload: at "훨씬 덜
+아파요" the child wears the face that meant pain in B9, for most of the line
+(r6#1). Everything else holds: the beats say what the words say, the counts are
+right, and nothing trembles. Two optional points follow.
+
+Checked on render `5bbfba65…`: 41.73 s, 1252 frames, uncommitted on top of
+c613cd7. The drawing and the quality of the animation are the other reviewer's.
+
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip. Both warns are accepted
+  below.
+- **Audio:** identical to round 5, sample for sample.
+
+Evidence is in `review/r6/`. Every tile is labeled with its frame number.
+
+### Must fix
+
+#### 1. B11: a hurt face on "훨씬 덜 아파요"
+
+The last shot opens at f1205 with the eye squeezed to ">" and a round open mouth.
+That is the face of B9's shock (f952–957). It stays until f1226, through "훨씬",
+"덜" and the start of "아파요". (`wince-b9-b11.png`)
+
+| | Face ">" on screen | What is said |
+|---|---|---|
+| B9, bare finger | 6 frames | "튀어요" |
+| B11, key | 22 frames | "훨씬 덜 아…" |
+
+- **Why it matters:** the shot before ends with the charges landing on both knobs.
+  Cutting from there to a wince reads as "and it hurt". The key is still about
+  30 px short of the knob, but at phone size that gap is hard to see.
+- **The relief comes late:** the key touches at f1226, the smile starts at f1232,
+  and the word ends at f1234. So the smile only plays after the claim.
+- **The order is right:** no relief before the touch, and no flinch on it. Only
+  the face and the timing work against the words.
+- **What would fix it:** brace without the pain face, for example one eye open on
+  the key and the lips pressed. Then move the touch to "덜" (f1218), so that the
+  smile is there by "아파요" (f1223). If only one is done, change the face. No
+  script change is needed.
+
+This is my reading as a viewer, not a measurement. The frame counts are measured.
+
+### Optional
+
+#### 2. B2: the shaking hand pulls against the footprints
+
+While "걸어왔으니까요" is said and the prints appear (f97, f109), the raised hand
+shakes five times, about once every 8 frames, until about f117. It is on the
+door side, the prints are on the other, and it is the fastest thing in the
+picture. The look back at the prints still makes the point, so this is not a
+must. Letting the shake die by about f97 would leave the beat to the prints.
+(`b2-hand-f82-125.png`)
+
+#### 3. B10: the hand changes at the cut
+
+At f1023 the key stands up in a closed fist by the face. At f1024 it lies flat in
+an open hand at the knob, and then the fist closes. Round 2's r2#4 was the same
+jump, fixed then. "꼭 쥐고" still reads, because the closing is shown in full.
+(`b10-cut-f1019-1040.png`)
+
+### What the lead asked about
+
+- **Words and picture:** every beat's picture lands on its words. The first
+  footprint shows at f97 and the second at f109, as "걸어왔으니까요" ends. The
+  child looks round just before (f90–98), so the look leads to them.
+- **Counts:** right in every shot and across cuts.
+  - B5 three and three, B6 six and six.
+  - B7 goes one, two, three, four on the lifts: four + on the rug and four − on the
+    body, all whole on screen from f624 to the cut.
+  - B8 goes from four to two on the damp rug, two and two on the dry one, then
+    back to four −. Its first + leaves at the left (f819–830), so the beat ends
+    on three + and four −, as the storyboard says.
+  - B9 has four − at every step to the fingertip, and four on the knob. B10 has
+    four, on the body and on the hand. B11 has four, then four in each row.
+- **Acting:** apart from r6#1 and r6#2 it helps. In B1 the tension grows until
+  the shock on "찌릿". In B9 the hand shies back before it goes on, and the shock
+  follows the spark.
+- **The comparison's last seven frames: enough.** All eight − are on the knobs at
+  full size from about f1198, seven frames before the cut. That is too short for
+  a first count, but the same fours stand still for a second just before
+  (f1146–1178) in the same picture. Here they only confirm it.
+- **270 px with the smaller child:** face, hands, spark, signs and captions read.
+  The ">" and the smile read too. The four − in B9's fingertip are only a blue
+  cluster, as before; B11's upper row shows the same thing large.
+  (`phone-270px.png`)
+- **Frame 0 as the thumbnail: works.** The shocked face, the spark and the red
+  door still read at 120 px wide. The face is smaller than in round 5, but the
+  pose is stronger. One detail: the near shoe's sole is lost in the dark, so the
+  shoe looks cut off at full size. (`frame0-r5-r6.png`)
+- **Captions:** all 29 have the same text and timing as in round 5, on one line,
+  on near-black.
+- **Trembling: none.** I followed edges through 24 calm stretches. What goes back
+  and forth is meant to, like the − jostling in B11's fingertip, or is a jump
+  of under 2 px on a shallow edge during a slow move. The specks behind the neck (r4#2)
+  have not come back.
+
+### check-render's warns
+
+- **`cues`:** accepted, the same two as before, B2's prints and B6's slide.
+- **`seen`, walk signs:** accepted. B7's first + crosses the safe line after 12
+  frames, but stays whole on screen to the end. B8's first + is one of two that
+  were there from the start of the shot.
+- **`seen`, B9's signs:** accepted. The right-hand pair on the knob sits up to
+  19 px past x 940, fully visible, and drains into the door after f958.
+
+### Checked and fine
+
+- **End frames:** all eleven match the storyboard.
+- **Spark:** it still jumps before contact in B1, B9 and B11, between finger or key
+  and knob.
+- **Facts:** `python3 verify.py` passes, and nothing new is claimed.
+- **Sound:** −14.2 LUFS, true peak −1.2 dBTP, A/V 0 ms.
+
+### What the instructions should have said
+
+- When a face or pose comes back, check what it meant the first time. A drawing
+  used once for pain says pain again, whatever the storyboard calls it.
+
 ## Round 5 · 2026-12-27
 
 **Verdict: ship.** r4#1 to r4#3 are fixed, both drawing leftovers are gone, and I

@@ -44,3 +44,6 @@
   Script, take and shot order stay; the child gets the richer movement of a
   test walk made in code (art kept simple, every part of the drawing alive,
   small moments of acting), once that test's hands are fixed.
+- 2026-12-27 · first look · the reworked movement is impressive but a bit too
+  much: keep two peaks (the first zap, the relief at the end), calm the rest so
+  the explanation leads.
