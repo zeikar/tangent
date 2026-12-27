@@ -226,12 +226,19 @@ with tempfile.TemporaryDirectory(dir=ep) as tmp:
         gain = MAX_TRUE_PEAK - peak
         print(f"WARNING: true peak limits the gain; narration will be {lufs + gain:.1f} LUFS, "
               f"not {TARGET_LUFS}", file=sys.stderr)
-    subprocess.run(
-        ["ffmpeg", "-v", "error", "-y", "-i", wav_path, "-af", f"{DUAL_MONO},volume={gain:.2f}dB",
-         "-codec:a", "libmp3lame", "-q:a", "2", os.path.join(tmp, "narration.mp3")],
-        check=True,
-    )
-    os.replace(os.path.join(tmp, "narration.mp3"), os.path.join(ep, "narration.mp3"))
+    mp3_path = os.path.join(tmp, "narration.mp3")
+    while True:
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-i", wav_path, "-af", f"{DUAL_MONO},volume={gain:.2f}dB",
+             "-codec:a", "libmp3lame", "-q:a", "2", mp3_path],
+            check=True,
+        )
+        # The encoder can lift a peak a little: turn the gain down by as much.
+        over = loudness(mp3_path, "anull")[1] - MAX_TRUE_PEAK
+        if over <= 0:
+            break
+        gain -= over + 0.05
+    os.replace(mp3_path, os.path.join(ep, "narration.mp3"))
 
 shifted = [
     {"word": w["word"], "start": round(out_time(w["start"]), 3), "end": round(out_time(w["end"]), 3)}
