@@ -58,6 +58,33 @@ describe("resolveTimeline", () => {
     expect(appear.from).toBe(exit.to);
     expect(appear.to).toBe(30);
   });
+
+  it("cuts from one element to the next with no frame between or shared", () => {
+    const sb: Storyboard = {
+      beats: [
+        {
+          id: "B1",
+          captions: [],
+          elements: [el("old"), el("new")],
+          cues: [
+            { at: { word: "a" }, target: "old", action: "exit", params: { cut: true } },
+            { at: { word: "a" }, target: "new", action: "appear", params: { cut: true } },
+          ],
+        },
+      ],
+    };
+    const at = { word: "a", frame: 10 };
+    const cues: Cues = {
+      fps: 30,
+      durationInFrames: 100,
+      beats: [{ id: "B1", startFrame: 0, endFrame: 99, captions: [], cues: [{ target: "old", action: "exit", ...at }, { target: "new", action: "appear", ...at }] }],
+    };
+    const [old, next] = resolveTimeline(sb, cues);
+    expect(old.end).toBe(10);
+    expect(next.actions[0]).toMatchObject({ from: 10, to: 10 });
+    sb.beats[0].cues[1].action = cues.beats[0].cues[1].action = "pulse";
+    expect(() => resolveTimeline(sb, cues)).toThrow(/can cut/);
+  });
 });
 
 describe("phase", () => {

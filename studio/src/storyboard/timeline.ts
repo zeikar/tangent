@@ -26,6 +26,9 @@ export type StoryboardElement = {
 };
 
 export type Storyboard = {
+  // Its visual style: absent, line drawings on the theme's ground; "poster",
+  // full-frame flat pictures (components/poster).
+  look?: "poster";
   beats: {
     id: string;
     captions: { text: string; until?: Anchor }[];
@@ -142,22 +145,27 @@ export const resolveTimeline = (sb: Storyboard, cues: Cues): ElementTimeline[] =
       }
       const el = elements.get(c.target);
       if (!el) throw new Error(`${beat.id}: cue target ${c.target} is not declared`);
+      // A cut takes no frames: the old shot's last one is followed by the new
+      // shot's first.
+      const cut = c.params?.cut === true;
+      if (cut && !["appear", "exit"].includes(c.action)) throw new Error(`${beat.id}: only an appear or an exit can cut, not ${c.target}.${c.action}`);
       // Exits are short whatever their speed, so an entrance waiting on them
       // (below) follows its word closely.
       const seconds = c.action === "exit" ? duration.exit : duration[(c.speed ?? "base") as keyof typeof duration];
-      const len = t.untilFrame ?? t.frame + Math.round(seconds * cues.fps);
+      const len = cut ? t.frame : (t.untilFrame ?? t.frame + Math.round(seconds * cues.fps));
       if (Number.isNaN(len)) throw new Error(`${beat.id}: bad speed ${c.speed}`);
       return {
         el,
         action: { action: c.action, params: c.params ?? {}, from: t.frame, to: len, ease: easeFor(c, len - t.frame, cues.fps) },
         until: t.untilFrame !== undefined,
+        cut,
       };
     });
     // The one exception to "cues sharing an anchor run in parallel": an
     // entrance waits for the exits on its anchor, so new content never draws
-    // over old content that is still fading out.
-    for (const { action: a, until } of resolved) {
-      if (a.action !== "appear" && a.action !== "reveal") continue;
+    // over old content that is still fading out. A cut doesn't wait.
+    for (const { action: a, until, cut } of resolved) {
+      if (cut || (a.action !== "appear" && a.action !== "reveal")) continue;
       const exitsEnd = Math.max(
         a.from,
         ...resolved.filter((r) => r.action.action === "exit" && r.action.from === a.from).map((r) => r.action.to),
