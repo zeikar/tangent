@@ -5,12 +5,21 @@
 **Verdict: ship.** The new hand holds up in every beat that shows it. One small note
 (r4#1) that need not hold the episode.
 
-Checked on render `f3a9a740…` (commit b63697b): every beat with the hand, both hand
+Checked on the final render, the one with the thinner, fainter palm lines, sha256
+`f3a9a74081df12e64133fed8a04c8df8f8313eed13137833528c1dbdf7083f79`: every beat with the hand, both hand
 moves every 2 frames at the cuff, and every beat end. Evidence is in `review/r4/`.
 
-- **check-render:** 0 fail, 1 warn, 17 pass, 4 skip. My first run failed `freshness`;
-  a second run on the finished file passed. I did not trace the first failure.
-  The render was made again during my review and came out byte for byte the same.
+- **check-render:** 0 fail, 1 warn, 17 pass, 4 skip. `freshness` passes and the
+  hash is the same before and after the check. My first run failed `freshness` because
+  render.mp4 was replaced while it ran: it read the old file's stamps and loop (328
+  pixels), then the new file's hash.
+- **The replaced render** (`bb580fd1…`, thicker palm lines): nothing in this round was
+  measured on it but that first loop count. All 1,302 frames of my first extraction
+  match the final render. I have no copy of the old file and its code was never
+  committed, so I could not compare its pixels. Its check.json differs from the final
+  one only in the three hashes and the loop count.
+- **Looked at again:** the hand at 15 cm (f400, f795) and in B8 (f1060, f1130). The palm
+  lines are thin, taper out and stay behind the warm spot. (`hand-final.png`)
 
 ### Issues
 
@@ -57,12 +66,12 @@ moves every 2 frames at the cuff, and every beat end. Evidence is in `review/r4/
   vitest's 5 s limit twice while the machine was busy. It passes with a longer limit.
 - **007:** not rendered again. In the shared files only the open palm's code, the 1 cm
   bracket and the added color changed, and 007 uses none of them.
-- **Before upload:** `publish/008-warm-cool-breath.mp4` is still the round 3 render, and
-  the thumbnail there dates from the same time.
+- **Upload tray:** `publish/008-warm-cool-breath.mp4` is this render (same sha256).
 
 ### What the instructions should have said
 
-- Don't start a review while a render or its check is still running on the same episode.
+- Record the render's sha256 before and after the review, and start again from the check if
+  it changed.
 
 ## Round 3 · 2026-12-28
 
