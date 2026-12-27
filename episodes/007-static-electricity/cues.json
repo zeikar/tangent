@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "d7d7258b20b814310bf0cae808df999f5af5b5adba314f74bbce31442ac357c2",
+ "storyboardSha256": "b9ec5f9b88e83862e9a81e42d3abcc6edaadb0f7c5799bcf0f004a06ed242530",
  "narrationSource": "take1@1.08.wav",
  "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
  "fps": 30,
@@ -67,12 +67,6 @@
      "action": "pose",
      "word": "걸어왔으니까요",
      "frame": 84
-    },
-    {
-     "target": "hook",
-     "action": "pose",
-     "pause": true,
-     "frame": 113
     }
    ]
   },
@@ -118,12 +112,6 @@
      "word": "신발과",
      "frame": 138,
      "untilFrame": 197
-    },
-    {
-     "target": "shoe",
-     "action": "pulse",
-     "word": "바닥처럼",
-     "frame": 153
     },
     {
      "target": "shoe",
@@ -174,12 +162,6 @@
      "word": "닿을",
      "frame": 279,
      "untilFrame": 366
-    },
-    {
-     "target": "shoe",
-     "action": "pulse",
-     "word": "넘어간",
-     "frame": 292
     },
     {
      "target": "shoe",
@@ -338,12 +320,6 @@
      "action": "walk",
      "word": "걸을",
      "frame": 573
-    },
-    {
-     "target": "walk1",
-     "action": "pulse",
-     "word": "쌓여요",
-     "frame": 662
     }
    ]
   },
@@ -398,12 +374,6 @@
     },
     {
      "target": "shoe2",
-     "action": "pulse",
-     "word": "겨울엔",
-     "frame": 769
-    },
-    {
-     "target": "shoe2",
      "action": "exit",
      "word": "몸에",
      "frame": 787
@@ -419,12 +389,6 @@
      "action": "walk",
      "word": "몸에",
      "frame": 787
-    },
-    {
-     "target": "walk2",
-     "action": "pulse",
-     "pause": true,
-     "frame": 811
     }
    ]
   },
@@ -663,14 +627,16 @@
     {
      "target": "relief",
      "action": "reach",
-     "word": "덜",
-     "frame": 1218
+     "word": "훨씬",
+     "frame": 1205,
+     "untilFrame": 1218
     },
     {
      "target": "relief",
      "action": "pose",
-     "word": "아파요",
-     "frame": 1223
+     "word": "덜",
+     "frame": 1218,
+     "untilFrame": 1223
     }
    ]
   }

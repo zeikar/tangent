@@ -76,9 +76,10 @@ const score = (): Score => {
     grips: { n: grip([[0, SHAPES.ease]]), f: grip([[0, SHAPES.ease]]) }, bow: flat(0),
     shrug: flat(0), twist: flat(0), turn: flat(0),
     rise: flat(0),
+    swing: { much: 0.7 },
     face: {
-      squeeze: flat(0),
-      eye: blinks([22, 64, 97, 128, 168], eye), brow: keys([[-60, 0.1], [92, 0.1], [100, 0.5], [LENGTH, 0.4]]), o: flat(0),
+      press: flat(0),
+      eye: blinks([30, 97], eye), brow: keys([[-60, 0.1], [92, 0.1], [100, 0.5], [LENGTH, 0.4]]), o: flat(0),
       smile: keys([[-60, 0.7], [60, 0.7], [90, 0.2], [LENGTH, 0.2]]), joy: flat(0), look: keys([[-60, 0], [90, 0], [98, 0.8], [120, 0.7], [128, 0], [LENGTH, 0]]),
     },
   };

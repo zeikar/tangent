@@ -78,10 +78,13 @@ describe("a shot told something it can't do", () => {
     expect(() => stageAt(told("walk1", [act("wlak")]), 5)).toThrow(/walk1: unknown action wlak/);
     expect(() => stageAt(told("touch", [act("gahter")]), 5)).toThrow(/touch: unknown action gahter/);
     expect(() => keyAt(told("key", [], { minus: 5 }), 5)).toThrow(/room for 4/);
+    expect(() => stageAt(told("touch", [], { acting: undefined }), 5)).toThrow(/touch: acting "undefined"/);
+    expect(() => stageAt(told("touch", [], { pose: { grip: 0 } }), 5)).toThrow(/no "grip"/);
+    expect(() => stageAt(told("touch", [act("pose", { smile: 1 })]), 5)).toThrow(/no "smile"/);
   });
-  it("moves the camera and swells the signs on either start, and sparks without a spark prop", () => {
+  it("moves the camera on either start, and sparks without a spark prop", () => {
     const cam = { x: 0, y: -300, zoom: 1 };
-    for (const id of ["walk1", "touch"]) expect(stageAt(told(id, [act("camera", cam), act("pulse", { part: "minus" })]), 20)!.cam.zoom).toBeCloseTo(1);
+    for (const id of ["walk1", "touch"]) expect(stageAt(told(id, [act("camera", cam)]), 20)!.cam.zoom).toBeCloseTo(1);
     expect(stageAt(told("touch", [act("spark", { on: true })], { spark: undefined }), 5)!.spark!.power).toBe(1);
   });
 });
@@ -165,7 +168,7 @@ describe("the child", () => {
       }
   });
 
-  it("never bends an elbow or a knee backwards, nor jerks a joint", () => {
+  it("never bends an elbow or a knee backwards", () => {
     const ang = (a: readonly [number, number], b: readonly [number, number]) => Math.atan2(b[0] - a[0], a[1] - b[1]);
     for (const body of [theWalk().body, ...door()])
       for (const side of ["n", "f"] as const) {
@@ -197,12 +200,12 @@ describe("the child", () => {
   it("keeps hold of a key when startled, and else lets the hand fly open", () => {
     const flinch = { action: "flinch", params: {}, from: 0, to: 20, ease: (t: number) => t };
     for (const [id, key] of [["relief", true], ["touch", false]] as const) {
-      const told = { ...shot(id), spec: { ...shot(id).spec, visibleAtStart: true }, start: 0, actions: [flinch] };
+      const told = { ...shot(id), spec: { ...shot(id).spec, visibleAtStart: true, props: { ...shot(id).spec.props, acting: "zap" } }, start: 0, actions: [flinch] };
       const seen = Array.from({ length: 90 }, (_, f) => stageAt(told, f)!);
       const closed = seen.map((v) => Math.min(...v.pose.grip.f.curl.flat()));
       if (key) expect(Math.min(...closed)).toBeGreaterThan(0.9);
       else expect(Math.min(...closed)).toBeLessThan(0.6);
-      for (const v of seen) expect(v.look.key).toBe(key ? "held" : undefined);
+      for (const v of seen) expect(v.look.key).toBe(key);
       expect(seen[0].spark!.power).toBe(0); // no spark was told
     }
   });

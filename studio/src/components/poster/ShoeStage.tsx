@@ -122,17 +122,15 @@ export const shoeAt = (el: ElementTimeline, frame: number): ShoeView | null => {
         else [q.sole, q.soleS] = ["-", 0.35 + 0.65 * pop(at + 0.02)];
       });
     },
-    // seats: whatever stands there swells, the sole's before the rug's;
-    // pairs: a + with the - right above it.
+    // A + and the - right above it swell together, one pair after another.
     pulse: (a) => {
-      const ids = (a.params.pairs ?? a.params.seats) as number[];
+      const ids = a.params.pairs as number[];
       ids.forEach((i, n) => {
         const d = Math.max(8, (a.to - a.from) * 0.5);
         const from = a.from + ((a.to - a.from) * 0.9 * n) / Math.max(1, ids.length);
         const k = 1 + 0.26 * bump({ ...a, from, to: from + d }, frame);
-        const above = places[i].sole !== "_";
-        if (above) places[i].soleS *= k;
-        if (!above || a.params.pairs) places[i].rugS *= k;
+        places[i].soleS *= k;
+        places[i].rugS *= k;
       });
     },
     // Down the wet film: out to the nearest end of the sole and round it, onto
@@ -205,10 +203,11 @@ const ShoePicture: React.FC<ShoeView> = ({ cam, light, places, flyers, signR, we
   // The shadow falls away from the light. Standing, it runs right up under the
   // sole; the moment the shoe lifts it lets go of it and slips off.
   const sx = dx - 0.16 * lift;
+  const from = sx - dx; // where it was rubbed the rug stays dark, under the first +
   const top = lerp(SHOE_AT[1] - 14, 1050, ss(ramp(lift, 0, 34)));
-  const shadow = `M${256 + sx} ${top}H${766 + sx}C${880 + sx} ${top} ${880 + sx} 1138 ${756 + sx} 1138H${236 + sx}C${150 + sx} 1138 ${160 + sx} ${top} ${256 + sx} ${top}Z`;
-  const give = 14 * Math.max(0, press); // the rug gives under it
-  const flat = `translate(${at[0] + 300} ${at[1] + give}) scale(${1 + 0.06 * press} ${1 - 0.1 * press}) translate(${-at[0] - 300} ${-at[1]})`;
+  const shadow = `M${256 + from} ${top}H${766 + sx}C${880 + sx} ${top} ${880 + sx} 1138 ${756 + sx} 1138H${236 + from}C${150 + from} 1138 ${160 + from} ${top} ${256 + from} ${top}Z`;
+  const give = 7 * Math.max(0, press); // the rug gives under it
+  const flat = `translate(${at[0] + 300} ${at[1] + give}) scale(${1 + 0.03 * press} ${1 - 0.05 * press}) translate(${-at[0] - 300} ${-at[1]})`;
   return (
     <svg width={VIDEO.width} height={VIDEO.height} style={{ position: "absolute" }}>
       <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />

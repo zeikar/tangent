@@ -19,10 +19,9 @@ import {
 } from "./motion";
 import { clamp, P } from "./kit";
 
-// The child's body in motion, ported from the test walk (studio/out/
-// walk-simple). A Score is what somebody decided: where the feet stand and
-// when, and how hips, back, head, arms and face go. `perform` adds what weight
-// does: the legs reach for the feet, the back gives and springs, the head,
+// The child's body in motion. A Score is what somebody decided: where the feet
+// stand and when, and how hips, back, head, arms and face go. `perform` adds what
+// weight does: the legs reach for the feet, the back gives and springs, the head,
 // forearms and hands are dragged, and every lock, the collar, the hem and the
 // cuffs hang on springs of their own.
 //
@@ -76,9 +75,12 @@ export type Score = {
   twist: Track; // the near shoulder goes back
   turn: Track; // the head: 0 facing the door .. 1 facing back
   rise: Track; // the hair standing up
+  // how far hair, collar and hem swing (1: as they would); `once`: back past
+  // their place a single time, instead of ringing out
+  swing: { much: number; once?: boolean };
   face: {
     eye: Track;
-    squeeze: Track; // squeezed shut, 0..1
+    press: Track; // the closed lips pressed together, 0..1
     brow: Track;
     o: Track;
     smile: Track;
@@ -480,9 +482,11 @@ export const perform = (s: Score): Performance => {
   const squash = push.map((v) => soft((v / 9000) * 0.06, 0.075));
 
   // ---- cloth
-  const [lateCy, lateCx] = [spring(cy, 3.4, 0.3), spring(cx, 2.6, 0.35)];
-  const [lateHx, lateHy] = [spring(px, 2.4, 0.3), spring(py, 2.8, 0.28)];
-  const swayHem = spring(speed(lean), 2.6, 0.35);
+  const { much } = s.swing;
+  const calm = (z: number) => (s.swing.once ? 1.7 * z : z);
+  const [lateCy, lateCx] = [spring(cy, 3.4, calm(0.3)), spring(cx, 2.6, calm(0.35))];
+  const [lateHx, lateHy] = [spring(px, 2.4, calm(0.3)), spring(py, 2.8, calm(0.28))];
+  const swayHem = spring(speed(lean), 2.6, calm(0.35));
   // on the move the hem would trail by the walking speed itself: only changes of speed swing it
   const drift = blur(
     make(n, (_, i) => lateHx[i] - px[i]),
@@ -501,7 +505,7 @@ export const perform = (s: Score): Performance => {
       const [c, q] = [Math.cos(deg * RAD), Math.sin(deg * RAD)];
       const side = make(n, (_, i) => -(gx[i] * -q + gy[i] * c) / len);
       const swing = (h: number, z: number, z2: number) => {
-        const [thrown, trail] = [spring(side, h, z), spring(nod, h, z2)];
+        const [thrown, trail] = [spring(side, h, calm(z)), spring(nod, h, calm(z2))];
         return thrown.map(
           (v, i) => v / (2 * Math.PI * h) ** 2 + (trail[i] - nod[i]) * 0.9,
         );
@@ -509,15 +513,15 @@ export const perform = (s: Score): Performance => {
       const pull = spring(
         make(n, (_, i) => gx[i] * c + gy[i] * q),
         hz[0],
-        0.4,
+        calm(0.4),
       );
       return [
         name,
         {
-          a: swing(hz[0], 0.34, 0.4).map((v) => soft(v, 0.42)),
-          b: swing(hz[1], 0.3, 0.35).map((v) => soft(v, 0.62)),
+          a: swing(hz[0], 0.34, 0.4).map((v) => much * soft(v, 0.42)),
+          b: swing(hz[1], 0.3, 0.35).map((v) => much * soft(v, 0.62)),
           long: pull.map((v) =>
-            soft((-v / (2 * Math.PI * hz[0]) ** 2 / len) * 0.5, 0.16),
+              much * soft((-v / (2 * Math.PI * hz[0]) ** 2 / len) * 0.5, 0.16),
           ),
         },
       ];
@@ -554,16 +558,16 @@ export const perform = (s: Score): Performance => {
     cuffUp: both((q) => leg[q].cuffUp),
     hem: [
       make(n, (_, i) =>
-        soft((lateHx[i] - px[i] - drift[i]) * 0.55 - swayHem[i] * 5, 16),
+        much * soft((lateHx[i] - px[i] - drift[i]) * 0.55 - swayHem[i] * 5, 16),
       ),
-      make(n, (_, i) => soft((lateHy[i] - py[i]) * 0.48, 22)),
-      al(4.5).map((v) => 3.5 * v),
+      make(n, (_, i) => much * soft((lateHy[i] - py[i]) * 0.48, 22)),
+      al(4.5).map((v) => much * 3.5 * v),
     ],
     collar: [
-      make(n, (_, i) => soft((lateCx[i] - cx[i] - drift[i] * 0.9) * 0.35, 7)),
+      make(n, (_, i) => much * soft((lateCx[i] - cx[i] - drift[i] * 0.9) * 0.35, 7)),
       make(
         n,
-        (_, i) => soft((lateCy[i] - cy[i]) * 0.42, 11) + 0.3 * s.shrug[i],
+        (_, i) => much * soft((lateCy[i] - cy[i]) * 0.42, 11) + 0.3 * s.shrug[i],
       ),
       spring(
         make(
@@ -573,7 +577,7 @@ export const perform = (s: Score): Performance => {
             nod[i] * 0.45 * Math.cos(Math.PI * s.turn[i]),
         ),
         3.6,
-        0.4,
+        calm(0.4),
       ),
     ],
     locks,
@@ -639,7 +643,7 @@ export const poseAt = (p: Performance, t: number) => {
     rise: read(p.rise, t),
     face: {
       eye: read(f.eye, t),
-      squeeze: read(f.squeeze, t),
+      press: read(f.press, t),
       brow: read(f.brow, t),
       o: read(f.o, t),
       smile: read(f.smile, t),
@@ -696,20 +700,20 @@ export const scoreKit = (frames: number) => {
 export const idle = (n: number, on: Track) => ({
   hipX: make(
     n,
-    (t, i) => on[i] * (2.2 * Math.sin(t / 19 + 0.6) + 0.9 * Math.sin(t / 7.7)),
+    (t, i) => on[i] * (1.5 * Math.sin(t / 19 + 0.6) + 0.6 * Math.sin(t / 7.7)),
   ),
   hipY: make(
     n,
     (t, i) =>
-      on[i] * (1.3 * Math.sin(t / 9.5) - 0.5 * Math.sin(t / 19 + 0.6) ** 2),
+      on[i] * (0.9 * Math.sin(t / 9.5) - 0.35 * Math.sin(t / 19 + 0.6) ** 2),
   ),
   lean: make(
     n,
-    (t, i) => on[i] * (0.7 * Math.sin(t / 9.5 - 0.8) + 0.5 * Math.sin(t / 23)),
+    (t, i) => on[i] * (0.5 * Math.sin(t / 9.5 - 0.8) + 0.35 * Math.sin(t / 23)),
   ),
   nod: make(
     n,
     (t, i) =>
-      on[i] * (1.1 * Math.sin(t / 13.5 - 1.2) - 0.6 * Math.sin(t / 9.5 - 1.2)),
+      on[i] * (0.8 * Math.sin(t / 13.5 - 1.2) - 0.4 * Math.sin(t / 9.5 - 1.2)),
   ),
 });

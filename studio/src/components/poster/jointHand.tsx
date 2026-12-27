@@ -20,9 +20,8 @@ import {
 // space seen flat, so whatever lies between two poses is a hand too. Hand
 // space: x to the thumb's side, y down the fingers, z the way the palm faces.
 // Near is the right hand, its back to us; far the left, its palm to us; both
-// have the thumb forward when they hang. Ported from the test walk (studio/out/
-// walk-simple); the shapes follow studio/out/007-keys/10-hands.png. Close-ups
-// keep the large drawings (hands.tsx).
+// have the thumb forward when they hang. Close-ups keep the large drawings
+// (hands.tsx).
 
 const { color: c } = poster;
 const SIZE = 1.12; // to the test's hand
@@ -201,10 +200,9 @@ export const handShapes = (p: Pose, side: Side) => {
 
 // ---------------------------------------------------------------- the key
 
-// Between thumb and index, in line with the fingers: hand space. "held" its
-// ring is inside the fist; "shown" it stands on it, to be looked at.
+// Its tip, in hand space: in line with the fingers, its ring inside the fist,
+// under the thumb.
 const KEY_TIP: P = [16.5, 100];
-const SHOWN = 27; // how much further out
 
 // ---------------------------------------------------------------- drawing
 
@@ -223,7 +221,7 @@ export const JointHand: React.FC<{
   pose: Pose;
   side: Side;
   cuff: Cuff;
-  withKey?: "held" | "shown";
+  withKey?: boolean;
   edge?: P; // a spark's light on it: a blue edge this far out
   under?: string[];
   across?: string[];
@@ -395,7 +393,7 @@ export const JointHand: React.FC<{
                 d={keyPath(([a, b]) =>
                   flat(
                     KEY_TIP[0] - b,
-                    KEY_TIP[1] + a + (withKey === "shown" ? SHOWN : 0),
+                    KEY_TIP[1] + a,
                   ),
                 )}
                 data-see="key"

@@ -74,7 +74,7 @@ const gripPieces = (tf: Tf, grip: number): Piece[] => {
   // round until it lies back over the palm.
   const fingers = [3, 2, 1, 0].map((i) => {
     const { knuckle: k, tip, r } = FINGERS[i];
-    const u = ss(clamp(grip * 2.4 - (3 - i) * 0.35));
+    const u = ss(clamp(grip * 1.6 - (3 - i) * 0.2));
     const cos = Math.cos(Math.PI * u);
     const j = add(k, [(82 - 6 * i) * Math.cos((Math.PI / 2) * u), 2 - 10 * (1 - u)]);
     const long = cos > 0 ? 72 - 6 * i : k[0] - tip[0];

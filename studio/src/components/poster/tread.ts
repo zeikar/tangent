@@ -87,11 +87,11 @@ const solve = (el: ElementTimeline): Moves => {
       return sum + (u < 2 ? smooth01((u + 1) / 3) : Math.exp(-(u - 2) / 3.6) * Math.cos((u - 2) * 0.62));
     }, 0),
   );
-  const behind = (x: Track, hz: number, z: number, most: number) => mapT((a, b) => soft(a - b, most), spring(x, hz, z), x);
+  const behind = (x: Track, hz: number, z: number, most: number) => mapT((a, b) => soft((a - b) / 2, most), spring(x, hz, z), x);
   const sway = make(n, (t) => 2.2 * Math.sin(t * 0.075 + 1));
   const pair = (hz: number, z: number, most: number): [Track, Track] => [behind(dx, hz, z, most), behind(lift, hz, z, most).map((v) => -v)];
-  const hem = pair(3.1, 0.32, 13);
-  const knee = pair(1.9, 0.5, 60);
+  const hem = pair(3.1, 0.55, 7);
+  const knee = pair(1.9, 0.6, 30);
   return {
     opens,
     lift,
@@ -101,7 +101,7 @@ const solve = (el: ElementTimeline): Moves => {
     press,
     hem: [mapT((a, b) => a + b, hem[0], sway), hem[1]],
     knee: [mapT((a, b) => a + 3 * b, knee[0], sway), knee[1]],
-    ride: pair(4.5, 0.4, 5),
+    ride: pair(4.5, 0.55, 3),
   };
 };
 

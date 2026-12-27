@@ -39,11 +39,14 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   plans the walk step by step; `hook` holds what the child does at the door, one
   table per `acting` (`zap`, `again`, `idea`, `brace`), keyed to a cue of the
   shot; `tread` moves the close-up's shoe. The storyboard says what happens and
-  when it lands, these files how it gets there.
-  The reusable layer is `kit`, `motion`, `body` (with `child`, `jointHand`,
-  `walk`, `hook`), `light`, `figure`, the close-ups' `hands`, `shoe` and `key`,
-  `signs` and the set pieces in `set`; the four whole shots belong to episode
-  007, so a new episode writes its own shots from that layer.
+  when it lands, these files how it gets there. How far hair, collar and hem
+  swing after the child is the score's `swing`: half and once in a shot that
+  explains, in full only for a peak.
+  The reusable layer is `kit`, `motion`, `body` (with `child`, `jointHand`),
+  `light`, `figure`, the close-ups' `hands`, `shoe` and `key`, `signs` and the
+  set pieces in `set`. The four whole shots belong to episode 007, and so do
+  `walk`, `hook` and `tread`, which act in them: a new episode writes its own
+  from that layer.
 - `src/probe/`: with the `probe` prop, a composition logs what every frame
   draws (lines, fills, text ink, glyph heights) for `check-render` and
   `measure-tex`; the player marks elements `data-el`, text items `data-text`.

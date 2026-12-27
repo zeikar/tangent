@@ -67,11 +67,7 @@ export const keyAt = (el: ElementTimeline, frame: number): KeyView | null => {
       deg -= 2.6 * tight;
       s *= 1 - 0.022 * tight;
     },
-    // It draws back a little before it goes.
-    reach: (a) => {
-      const u = ramp(frame, a.from, a.to);
-      tip = mixP(tip, a.params.tip, phase(a, frame) - 0.34 * hill(u, 0, 0.22, 0.24, 0.6));
-    },
+    reach: (a) => void (tip = mixP(tip, a.params.tip, phase(a, frame))),
     ...Object.fromEntries(["spread", "spark", "discharge"].map((k) => [k, () => {}])),
   });
   const kick = el.actions.reduce((k, a) => (a.action === "spark" ? k + KICK(frame - a.from) : k), 0);

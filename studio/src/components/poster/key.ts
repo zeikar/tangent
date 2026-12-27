@@ -1,9 +1,8 @@
 import { cutOut, P } from "./kit";
 
-// The key, one design for the wide shots and the close-ups, after studio/out/
-// 007-keys/07-key-idea.png: a ring, a straight barrel, two teeth. Its tip is the
-// origin, it lies back along -x, and the teeth are on +y, the little finger's
-// side of the hand that holds it.
+// The key, one design for the wide shots and the close-ups: a ring, a straight
+// barrel, two teeth. Its tip is the origin, it lies back along -x, and the teeth
+// are on +y, the little finger's side of the hand that holds it.
 
 const RING = { x: -59, r: 15, hole: 8 };
 const BAR = 4.4; // half the barrel's width

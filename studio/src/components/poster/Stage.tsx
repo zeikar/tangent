@@ -1,12 +1,12 @@
 import React from "react";
-import { Action, bump, ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
+import { Action, ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
 import { poster, VIDEO } from "../../style/theme";
 import { Performance, Pose, poseAt, Side, world } from "./body";
 import { BODY_CHARGE_R, bodySlot, Child, ChildShadow, headPoint, HOOK_CHARGE_R, hookSlot, Look, soleOf } from "./child";
 import { tipAt } from "./jointHand";
 import { atDoor, DOOR, DOOR_FACE as face, DOOR_KNOB as knob } from "./hook";
 import { add, along, blob, clamp, ellipse, mixP, P, poly, pop, ramp, ss, useSafeId } from "./kit";
-import { Cam, Dusk, duskOff, Light, LightCut, lightOf, mixCam, mixLight, View } from "./light";
+import { Cam, Light, LightCut, lightOf, mixCam, mixLight, Night, View } from "./light";
 import { soft } from "./motion";
 import { Door, Glow, Knob, KNOB, knobRest, Spark, SparkSpec, Wall } from "./set";
 import { Charge, inTurn, opensAt, play, pushed } from "./shot";
@@ -24,8 +24,8 @@ export type StageView = {
   cam: Cam;
   doorX: number;
   light: Light;
-  dusk: number;
-  quiet: number;
+  night?: number; // the floor under this height is flat night...
+  solid: number; // ...so much, 0..1
   pose: Pose;
   look: Look;
   inLight: boolean; // the child stands in the light, so any part outside it is shaded; else they are lit everywhere
@@ -43,25 +43,23 @@ export const stageAt = (el: ElementTimeline, frame: number): StageView | null =>
   const common = {
     cam: p.cam as Cam,
     light: lightOf(p.light),
-    dusk: (p.dusk as number | undefined) ?? VIDEO.height + 100,
-    quiet: p.quiet ? 1 : 0,
+    night: p.night as number | undefined,
+    solid: 1,
     inLight: p.inLight as boolean,
   };
   if (p.start === "walk") return walkView(el, frame, common);
   if (p.start === "hook") return hookView(el, frame, opens, common);
   throw new Error(`Stage ${el.spec.id}: unknown start ${p.start}`);
 };
-// What either start can be told to do. `pulse` is worked out apart (pulses).
-type Room = Pick<StageView, "cam" | "light" | "dusk" | "quiet" | "prints">;
+// What either start can be told to do.
+type Room = Pick<StageView, "cam" | "light" | "solid" | "prints">;
 const roomActions = (v: Room, el: ElementTimeline, frame: number): Record<string, (a: Action) => void> => ({
   camera: (a) => void (v.cam = mixCam(v.cam, a.params as Cam, phase(a, frame))),
   push: (a) => void (v.cam = pushed(v.cam, a, el, frame)),
   setLight: (a) => {
     const e = phase(a, frame);
     v.light = mixLight(v.light, lightOf(a.params.light), e);
-    if (a.params.dusk === "off") v.dusk = duskOff(v.dusk, e);
-    // The solid step stays under the caption until the floor has come up past it.
-    if (a.params.quiet === false) v.quiet *= 1 - ss(ramp(e, 0.86, 1));
+    if (a.params.night === false) v.solid *= 1 - e;
   },
   prints: (a) => {
     (a.params.at as number[]).forEach((x, i, all) => {
@@ -69,16 +67,15 @@ const roomActions = (v: Room, el: ElementTimeline, frame: number): Record<string
       v.prints.push({ left: i % 2 === 1, at: [x, i % 2 ? -8 : 12], s: pop((frame - at) / VIDEO.fps) });
     });
   },
-  pulse: () => {},
 });
 // A place on the child's body for a charge, which has mass: it swings out a
 // little where the body changes its speed.
 const carried = (body: Performance, t: number, slot: (pose: Pose) => P): P => {
   const [now, before, first] = [0, 3, 6].map((d) => slot(poseAt(body, t - d)));
-  const out = (k: 0 | 1) => soft(-1.1 * (now[k] - 2 * before[k] + first[k]), 7);
+  const out = (k: 0 | 1) => soft(-0.6 * (now[k] - 2 * before[k] + first[k]), 7);
   return add(now, [out(0), out(1)]);
 };
-type Common = Pick<StageView, "cam" | "light" | "dusk" | "quiet" | "inLight">;
+type Common = Pick<StageView, "cam" | "light" | "night" | "solid" | "inLight">;
 
 // ---------------------------------------------------------------- the walk
 
@@ -100,7 +97,6 @@ const walkView = (el: ElementTimeline, frame: number, common: Common): StageView
   play(el, frame, { ...roomActions(room, el, frame), walk: () => {} });
   const pose = poseAt(theWalk().body, i);
 
-  const swell = pulses(el, frame);
   const all = lifts(i);
   // Pairs made before the shot opened have long landed.
   const age = (l: (typeof all)[number]) => (l.t <= from ? 9 : (i - l.t) / VIDEO.fps);
@@ -114,7 +110,7 @@ const walkView = (el: ElementTimeline, frame: number, common: Common): StageView
     // Both signs of a pair start at the lift: + where the foot stood, - from
     // the sole up through the body. The camera travels, so an old + leaves.
     plus: all.map((l) => ({ at: l.at, s: pop(age(l)), r: BODY_CHARGE_R, passing: true })),
-    minus: all.map((l, n) => ({ at: climb(pose, l.side, carried(theWalk().body, i, (q) => bodySlot(q, n)), n, ss(ramp(age(l), 0.02, 0.25))), s: pop(age(l)) * swell(n), r: BODY_CHARGE_R })),
+    minus: all.map((l, n) => ({ at: climb(pose, l.side, carried(theWalk().body, i, (q) => bodySlot(q, n)), n, ss(ramp(age(l), 0.02, 0.25))), s: pop(age(l)), r: BODY_CHARGE_R })),
   };
 };
 // A new - on its way up from the sole: through the body and into the hair by
@@ -142,7 +138,7 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
   const act = atDoor(el);
   const t = frame - opens;
   const pose = poseAt(act.body, t);
-  const look: Look = { key: act.hold !== "key" ? undefined : p.acting === "idea" ? "shown" : "held", flash: act.flash(t) };
+  const look: Look = { key: act.hold === "key", flash: act.flash(t) };
   const tip = tipAt(act.hold, pose.wrist.f, pose.grip.f);
 
   const spark: SparkSpec = { a: tip, b: face, seed: 3, power: 0 };
@@ -202,20 +198,7 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
     spark.a = tip;
     spark.sway = age;
   }
-  const swell = pulses(el, frame);
-  minus.forEach((m, i) => (m.s *= swell(i)));
   return { ...common, ...room, doorX: DOOR, pose, look, spark, build: act.build(t), plus: [], minus };
-};
-
-// pulse {part: minus}: the signs swell one after another.
-const pulses = (el: ElementTimeline, frame: number) => {
-  const all: Action[] = el.actions.filter((a) => a.action === "pulse");
-  return (i: number) =>
-    all.reduce((s, a) => {
-      const d = (a.to - a.from) * 0.55;
-      const from = a.from + ((a.to - a.from - d) * i) / 3;
-      return s * (1 + 0.24 * bump({ ...a, from, to: from + d }, frame));
-    }, 1);
 };
 
 // ---------------------------------------------------------------- drawing
@@ -233,7 +216,7 @@ export const Stage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, sce
   return v ? <StagePicture {...v} /> : null;
 };
 
-const StagePicture: React.FC<StageView> = ({ cam, doorX, light, dusk, quiet, pose, look, inLight, spark, build, plus, minus, prints }) => {
+const StagePicture: React.FC<StageView> = ({ cam, doorX, light, night, solid, pose, look, inLight, spark, build, plus, minus, prints }) => {
   const id = useSafeId();
   const knob: P = [doorX + KNOB.dx, KNOB.y];
   const knobAt = (shade?: number) => (
@@ -266,6 +249,7 @@ const StagePicture: React.FC<StageView> = ({ cam, doorX, light, dusk, quiet, pos
           {inLight ? knobAt() : null}
           {inLight ? <Child pose={pose} look={look} /> : null}
         </LightCut>
+        {night === undefined ? null : <Night y={night} solid={solid} />}
         {/* the zap's light on the door, close round the knob */}
         {look.flash ? (
           <>
@@ -280,13 +264,12 @@ const StagePicture: React.FC<StageView> = ({ cam, doorX, light, dusk, quiet, pos
         {plus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="+" flat={0.86} passing={q.passing ? i : undefined} />
         ))}
-        {inLight ? null : <Child pose={pose} look={look} dim={dusk < VIDEO.height - 400} light={poly(light)} />}
+        {inLight ? null : <Child pose={pose} look={look} dim={night !== undefined && solid === 1} light={poly(light)} />}
         {minus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="-" passing={q.passing ? i : undefined} />
         ))}
         {spark ? <Spark {...spark} w={5.5 + 2 * build} /> : null}
       </View>
-      <Dusk y={dusk} quiet={quiet} />
     </svg>
   );
 };

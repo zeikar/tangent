@@ -7,10 +7,10 @@
     "SHOTS. Each element is one full-frame shot (background, light, child and signs drawn together, since LightCut needs all of them). Between shots: clean cuts, always on a word; from the key idea to the fist the camera pushes in across the cut (B10). Not from B2 to the shoe: the prints and the knob, which must both stay in sight, already fill the width. Inside a shot: camera moves. No light wipes, no crossfades.",
     "CLEAN CUTS: params {cut: true} on an exit or an appear takes 0 frames, and that appear does not wait for the exit. The old shot's last frame is followed by the new shot's first.",
     "LIGHT. One hard-edged amber shape per shot over near-black navy, and it falls on where the answer is: the wall behind the hair, its lower edge sloping down to a point above the spark (B1, B9, the ends of B10 and B11); the rug the child came over (B2); the shoe and the rug under it (B3–B6); the path of the walk (B7); a tight pool on the wet, then dry, shoe (B8); the fist round the key (B10–B11), and both hands in the comparison. The child stays inside it; parts that fall outside go to a darker tone of their own color. No light reaches below y 1290, so every caption stands on the dark in off-white and the channel mark's corner stays dark.",
-    "SAFE AREA. The picture bleeds to the frame's edges, but what must be seen (face, finger, spark, the front of the knob, key, fist, sole, every sign) stays inside x 140–940 and y 240–1250. In the hook framing the hair may pass the box: its back comes to about x 25 when the child is startled and its top lock to about y 200, both still in the frame; the knob's wall plate runs on past x 940, its ball's near side does not.",
-    "HOOK FRAMING (B1, B9, offer in B10, relief in B11): cam {x: 67, y: -367, zoom: 1.3} instead of the kit's 2.8, so that the whole pose reads, down to the shoes, the door's edge 330 from the child's spot, so the whole outline of the hair is in the frame, dark on the amber wall with its off-white rim, and the whole reaching hand, its cuff and some of the forearm show past the chest. For that the wall's light runs on behind the head: wedge [[-1500, -708], [1030, -1600], [1030, 40], [328, 40]], mid [328, -483], its lower edge high enough to leave no chip of light between the back hair and the dark; the sweater, the finger and the spark's gap stay on the dark. dusk 1250, and quiet: below a line from y 1240 at the left to y 1300 at the right everything is one flat night navy, so nothing shows behind the caption.",
+    "SAFE AREA. The picture bleeds to the frame's edges, but what must be seen (face, finger, spark, the front of the knob, key, fist, sole, every sign) stays inside x 140–940 and y 240–1250. In the hook framing the hair may pass the box: its back comes to about x 25 when the child is startled and its top lock to about y 230, both still in the frame; the knob's wall plate runs on past x 940, its ball's near side does not.",
+    "HOOK FRAMING (B1, B9, offer in B10, relief in B11): cam {x: 67, y: -367, zoom: 1.3} instead of the kit's 2.8, so that the whole pose reads, down to the shoes, the door's edge 330 from the child's spot, so the whole outline of the hair is in the frame, dark on the amber wall with its off-white rim, and the whole reaching hand, its cuff and some of the forearm show past the chest. For that the wall's light runs on behind the head: wedge [[-1500, -708], [1030, -1600], [1030, 40], [328, 40]], mid [328, -483], its lower edge high enough to leave no chip of light between the back hair and the dark; the sweater, the finger and the spark's gap stay on the dark. night 17: below a line on the floor just under the shoes, on screen from about y 1285 at the left to y 1335 at the right, everything is one flat night navy, so nothing shows behind the caption. It belongs to the floor and moves with the camera.",
     "HANDS AND ARMS. The child faces right, so the arm nearest us is the right one and the far one the left. The reaching hand is always the left, on the far arm: its palm's side faces us with the thumb on top, its sleeve comes out from behind the chest in the darker tone, the hand itself in the light skin color. The right arm hangs at the side, its hand closed and seen from the back, the thumb showing only past its front edge. The close-ups (KeyStage, TouchCompare) show the same left hand in the same darker sleeve. In the walk each arm swings against its own leg.",
-    "ROOM FRAMING (end of B2, B7, B8): zoom 0.9 in B2, in B7 1.1 easing out to 0.83 by the fourth lift, so the child is large while walking and all four pairs are in view when they are named, 0.86 in B8, the child about 650 to 700 px tall, and 860 as B7 opens. In B7 and B8 the camera travels with the child, each with its own way: B7 from the child near the middle to the child at the right with all four + behind them; B8 from the child at the right, so that the two + already there are seen for a while, to the child, the whole knob and the last three +. B2 ends on nearly the same picture, cam {x: -88, y: -330} in the hook's coordinates, where the child stands at x 0. In B7 the door is two steps further on, out of the frame, so the child arrives only in B8. Light for all three: disc 1180 × 560, -5°, its middle 680 left of the door's edge and 420 up.",
+    "ROOM FRAMING (end of B2, B7, B8): zoom 0.9 in B2, in B7 1.1 easing out to 0.83 by the fourth lift, so the child is large while walking and all four pairs are in view when they are named, 0.86 in B8, the child about 630 to 700 px tall, and 820 as B7 opens. In B7 and B8 the camera travels with the child, each with its own way: B7 from the child near the middle to the child at the right with all four + behind them; B8 from the child at the right, so that the two + already there are seen for a while, to the child, the whole knob and the last three +. B2 ends on nearly the same picture, cam {x: -88, y: -330} in the hook's coordinates, where the child stands at x 0. In B7 the door is two steps further on, out of the frame, so the child arrives only in B8. Light for all three: disc 1180 × 560, -5°, its middle 680 left of the door's edge and 420 up.",
     "SIGNS. Red + and blue − discs only. Before B5 the charges are grains: plain light-brass discs with no sign, the same on shoe and rug, never called electrons (C5). A place on the rug whose grain has left shows a dashed off-white ring.",
     "COUNTS, the close-up (B3–B6). Six places, 0–5, on the rug and right above them on the sole. B3: grains 0–4 cross to the shoe, 5 stays. B4: 1 and 3 go back, 0, 2, 4 stay on the shoe. B5: + on places 0, 2, 4 of the rug, − on 0, 2, 4 of the sole: 3 and 3, with the plain grains 1, 3, 5 between the +. B6: 1, 3, 5 cross during the one slide: 6 and 6.",
     "COUNTS, the child (B7–B11). The child carries at most four −, one per foot lift, and each lift leaves one + where that foot stood, at the same moment. B7 starts from nothing: the child has no sign and the rug no + until their own first lift, and it ends at 4 and 4. The camera travels, so the older + leave at the left; the + of a lift is always in the frame when it appears, and at the end of B7 all four are there with all four −, at the end of B8 the last three. B8 opens on the shoe with those four pairs; two − go back along the wet film, each onto a + of the rug, and both become a plain grain: 2 and 2 are left. The walk to the door starts with 2 and 2 and adds two lifts: 4 and 4. B9: the four − cross the spark, stand on the knob for a moment and sink into the door. B10 is another day: the child comes with four − again. B11: the four − go one to each finger, then through the key and the spark onto the knob, and stay there. The comparison has four − in each row at every moment: in the hand, in the held pose, on the knob. Every − that leaves the body is seen arriving somewhere.",
@@ -21,7 +21,8 @@
     "LOOP. The last shot has frame 0's camera, light, door and knob, with a calm face and a key where the startled face, the finger and the spark are. The jump back is a clean cut like the others, so loop is false: true would hold check-render to 500 differing pixels.",
     "CAPTIONS. $+$ and $-$ in B5 are drawn as the picture's own discs (Captions, extended). The TeX minus reads as a dash next to Korean.",
     "PACING. Pauses: the script's holds, except B5 0.5 (script 0.8: the picture is still there), plus B6 0.3 and B8 0.4, which lets the child reach the door. B4 must stay 0: the take breathes there and has no 0.15 s silence. No picture stands still for more than about a second. Length about 41.7 s.",
-    "TOOLS. \"look\": \"poster\" gives the night ground, the captions' sign discs and check-render's rules for full-frame pictures (studio/README.md): the parts that must be seen stay in the safe area, instead of ink bounds and centering."
+    "TOOLS. \"look\": \"poster\" gives the night ground, the captions' sign discs and check-render's rules for full-frame pictures (studio/README.md): the parts that must be seen stay in the safe area, instead of ink bounds and centering.",
+    "MOVEMENT. Two peaks: the first zap (B1) and the relief (B11). Everything between them is quiet, so that at each moment one thing moves that matters: the charge, the sign, the shoe or the key. While prints appear, charges travel or a sign is named, the child is still. One blink a hold; the only signs that swell in place are the pairs at the end of B5."
   ],
   "colors": {
     "yellow": "빛: 답이 있는 곳",
@@ -35,17 +36,17 @@
     {
       "name": "Stage",
       "status": "existing; extended",
-      "spec": "The room with the door: Wall, Door, Knob, Child, ChildShadow, LightCut, Camera, Spark, Glow, Sign, Dusk, at level 3. Props as in PIECES.md (v5); in the walk the − sit on bodySlot, radius 42: cam {x, y, zoom}, doorX, light, pose, inLight, spark, plus, minus, signs, dusk; here also start, a named moment: hook (hookStage at frame 0), walk (walkStage), and frame, the walk's frame the shot opens on, ahead, how many steps short of the door the walk stops, and acting, what the child does at the door (zap, again, idea or brace: hook.ts, keyed to the shot's flinch, pose or reach cue). The child is one body solved ahead of time for the whole shot (body.ts, motion.ts): weight, springs in hair, arms and clothes, and feet that never slide; its hands are jointed (jointHand.tsx). The charges it carries swing out a little where the body changes its speed. Actions: camera {x, y, zoom} (mixCam), push {x, y, zoom} (gathers speed up to the shot's last frame; the close-up after it, told how far out it opens, carries the movement on and slows down), setLight {light} (mixLight, together with a camera move), pose {fields of pose} (each eases to its new value; joy 0..1 widens the smile from cheek to cheek and past three quarters shuts the eyes; grip 0..1 closes the hand round a key), flinch (the zap of zap and again: one backward curve through the whole body, both hands flung open; the bolt is out in 2 frames, on the fingertip to the end; for 4 frames a narrow blue edge on what faces it and a thin ring round the knob), walk {cam: {from, to, out}} (`out`: the frames its zoom takes, the whole walk if not given; planned step by step, no two alike, about 14 frames each, four lifts, ending as the child stands at the door; the camera follows the child's x averaged over a step, so the room doesn't jerk with each stride, and only their place in the frame eases from `from` to `to` over the 84 frames, also when the shot joins later, so the wall and rug pass by and the child never slides against them), prints (Footprints pop in one after another), reach {gap} (fingertip or key tip to that many world px from the knob), spark {on} (3 frames on, 5 off), gather (the four − run through the far shoulder and down that arm, and jam into the pointing finger, small and overlapping, their front edge just behind its tip, so the tip and the gap stay clear), discharge (all leave through the spark into the knob, stand on the brass, two by two, for a moment, then sink along its plate into the door and fade), pulse {part: minus}, appear, exit. New for this: Footprints, the key hand, and hookSlot(pose, i), four places for − that show in the hook framing (bodySlot 0, 1 and 2, and one on the sweater's chest instead of the shin, which is out of the frame: about (364, 380), (213, 541), (212, 894), (399, 901) on screen, radius 25 in the world, 41 on screen), and quiet (a last, solid step of Dusk; see HOOK FRAMING). quiet and dusk go off with the camera move in B2."
+      "spec": "The room with the door: Wall, Door, Knob, Child, ChildShadow, LightCut, Camera, Spark, Glow, Sign, Night, at level 3. Props as in PIECES.md (v5); in the walk the − sit on bodySlot, radius 42: cam {x, y, zoom}, doorX, light, pose, inLight, spark, plus, minus, signs; here also night, the height over the ground (world y, where the child stands) under which the floor is flat night, so that it stays under the shoes whatever the camera does; start, a named moment: hook (hookStage at frame 0), walk (walkStage), and frame, the walk's frame the shot opens on, ahead, how many steps short of the door the walk stops, and acting, what the child does at the door (zap, again, idea or brace: hook.ts, keyed to the shot's flinch, pose or reach cue; there is no default). The child is one body solved ahead of time for the whole shot (body.ts, motion.ts): weight, springs in hair, arms and clothes, and feet that never slide; its hands are jointed (jointHand.tsx). The charges it carries swing out a little where the body changes its speed. Actions: camera {x, y, zoom} (mixCam), push {x, y, zoom} (gathers speed up to the shot's last frame; the close-up after it, told how far out it opens, carries the movement on and slows down), setLight {light, night: false} (mixLight, together with a camera move; the flat night goes with it), pose {eye, brow, mouth, rise, joy, nod, turn} (each eases to its new value, any other name is an error; joy 0..1 widens the smile from cheek to cheek and past three quarters shuts the eyes; turn 0.68 is three quarters round, as far as a head goes), flinch (the zap, in full in zap: one backward curve through the whole body, both hands flung open; half of it, from elbow and head, in again; the bolt is out in 2 frames, on the fingertip to the end; for 4 frames a narrow blue edge on what faces it and a thin ring round the knob), walk {cam: {from, to, out}} (`out`: the frames its zoom takes, the whole walk if not given; planned step by step, no two alike, about 14 frames each, four lifts, ending as the child stands at the door; the camera follows the child's x averaged over a step, so the room doesn't jerk with each stride, and only their place in the frame eases from `from` to `to` over the 84 frames, also when the shot joins later, so the wall and rug pass by and the child never slides against them), prints (Footprints pop in one after another), reach {gap} (fingertip or key tip to that many world px from the knob), spark {on} (3 frames on, 5 off), gather (the four − run through the far shoulder and down that arm, and jam into the pointing finger, small and overlapping, their front edge just behind its tip, so the tip and the gap stay clear), discharge (all leave through the spark into the knob, stand on the brass, two by two, for a moment, then sink along its plate into the door and fade), appear, exit. New for this: Footprints, the key hand, and hookSlot(pose, i), four places for − that show in the hook framing (bodySlot 0, 1 and 2, and one on the sweater's chest instead of the shin, which is out of the frame: about (455, 442), (335, 564), (425, 820), (524, 863) on screen as B9 opens, radius 25 in the world, 33 on screen)."
     },
     {
       "name": "ShoeStage",
       "status": "existing; extended",
-      "spec": "The shoe over the rug, close. Existing props: lift, level. Replacing charges: opens (how far out the camera starts, a share of its zoom; it closes in over 14 frames), seats (screen x of six places: 282, 380, 478, 576, 674, 772), rugY 1094, soleY 50 over the sole's bottom, rug and sole (what stands on each place: grain, ring, + , − or nothing; as strings of six, '.' grain, 'o' ring, '+', '-', '_' nothing), signR 42, dx (the shoe's sideways shift), cam {x, y, zoom} (the point at the frame's middle, as in Camera), light (disc: [640, 560], 600 × 700, 16°, so its bottom is near y 1265), wet 0..1 (WetFilm). Also press 0..1 (the shoe 10% flatter and 6% wider, the rug and its shadow 14 px down under it, both springing back past it once and settling), and a contact shadow: standing, it runs right up under the sole; as the shoe lifts it lets go of it. Actions: setFoot {lift} (straight up or down, never sideways, and down exactly at the end of its cue: it falls faster and faster, heel first, the toes slap after it and it presses once; up it peels off heel first over the ball and swings a little past its height. The trouser leg, soft, and the charges in the sole come after it in their own time: tread.ts), slide {dx} (told while the shoe is coming down, it starts as the shoe lands), cross {seats, signed} (one after another from heel to toe, evenly over the cue: a grain leaves the rug, stretches a little upward on the way, goes straight up into the place above it in about 10 frames and lands with a small overshoot; its ring appears as it leaves; signed: they land as − and the ring becomes +), goBack {seats} (out of the sole, across the open gap, straight down into the ring, which it fills), tryBack {seats} (the grain comes halfway out of the sole's bottom, stretched toward its ring, hangs for 4 frames and snaps back into its place), pulse {pairs} (a + and the − above it swell together, one pair after the next), sign {side: rug | sole} (rings pop into +, or the sole's grains into −, left to right, 3 frames apart), pulse {seats}, leak {seats, stay} (the − of those places slide one after another along the wet film to the nearest end of the sole and down onto their +; both become one grain; `stay` is a − that starts and goes back when the film dries), wet {on}, camera, appear, exit. The shoe has a rust-brown sole of its own, 96 thick with a toe that turns up, so it reads as a shoe and not a sock; the signs sit inside it."
+      "spec": "The shoe over the rug, close. Existing props: lift, level. Replacing charges: opens (how far out the camera starts, a share of its zoom; it closes in over 14 frames), seats (screen x of six places: 282, 380, 478, 576, 674, 772), rugY 1094, soleY 50 over the sole's bottom, rug and sole (what stands on each place: grain, ring, + , − or nothing; as strings of six, '.' grain, 'o' ring, '+', '-', '_' nothing), signR 42, dx (the shoe's sideways shift), cam {x, y, zoom} (the point at the frame's middle, as in Camera), light (disc: [640, 560], 600 × 700, 16°, so its bottom is near y 1265), wet 0..1 (WetFilm). Also press 0..1 (the shoe 5% flatter and 3% wider, the rug and its shadow 7 px down under it, both springing back past it once and settling), and a contact shadow: standing, it runs right up under the sole; as the shoe lifts it lets go of it; slid along, it leaves the rug dark where it rubbed, under all six places. Actions: setFoot {lift} (straight up or down, never sideways, and down exactly at the end of its cue: it falls faster and faster, heel first, the toes slap after it and it presses once; up it peels off heel first over the ball and swings a little past its height. The trouser leg, soft, and the charges in the sole come after it in their own time: tread.ts), slide {dx} (told while the shoe is coming down, it starts as the shoe lands), cross {seats, signed} (one after another from heel to toe, evenly over the cue: a grain leaves the rug, stretches a little upward on the way, goes straight up into the place above it in about 10 frames and lands with a small overshoot; its ring appears as it leaves; signed: they land as − and the ring becomes +), goBack {seats} (out of the sole, across the open gap, straight down into the ring, which it fills), tryBack {seats} (the grain comes halfway out of the sole's bottom, stretched toward its ring, hangs for 4 frames and snaps back into its place), pulse {pairs} (a + and the − above it swell together, one pair after the next), sign {side: rug | sole} (rings pop into +, or the sole's grains into −, left to right, 3 frames apart), leak {seats, stay} (the − of those places slide one after another along the wet film to the nearest end of the sole and down onto their +; both become one grain; `stay` is a − that starts and goes back when the film dries), wet {on}, camera, appear, exit. The shoe has a rust-brown sole of its own, 96 thick with a toe that turns up, so it reads as a shoe and not a sock; the signs sit inside it."
     },
     {
       "name": "KeyStage",
       "status": "new",
-      "spec": "The payoff close-up: a fist round a key on the left, the knob on the right, dark between them. Drawn in the same line system (Figure, rim 11, line 9). Layout on screen: key tip at tip, the key sloping up 8° to the right, barrel and teeth about 170 px clear of the fist; one key everywhere (key.ts, after 007-keys/07): a ring, a straight barrel, two teeth on the little finger's side, four fingers stacked under the thumb, sleeve and cuff coming in from the lower left; Knob at [866, 690], r 140 (its near side x 726), behind it the wide shots' own door at the knob's scale (DoorClose: same red, same lines, edge x 733), ending at y 1240, so the caption stands on flat dark. Light: wedgeLight [[-200, -100], [560, -100], [700, 1190], [-200, 1258]]: the fist is in the light, the gap is in the dark. Props: tip [x, y], grip 0..1 (Hands), spark, minus, opens (as in ShoeStage), signR 30. Actions: squeeze (grip 0 to 1: the fingers close one after another from the little finger to the index, then the fist tightens once), reach {tip} (it draws back a little first; held out, the hand is never quite still), spark {on} (it kicks the hand back a few px), spread (the − wait on the ball of the thumb by the wrist while the hand closes, and move to one on each finger), discharge (throughKey: the four leave on the same frame, each sinking in at its own finger; they come out together on the blade, clear of the hand, and go along it, through the spark onto the knob, where they stay two by two). More than four − is an error, appear, exit."
+      "spec": "The payoff close-up: a fist round a key on the left, the knob on the right, dark between them. Drawn in the same line system (Figure, rim 11, line 9). Layout on screen: key tip at tip, the key sloping up 8° to the right, barrel and teeth about 170 px clear of the fist; one key everywhere (key.ts, after 007-keys/07): a ring, a straight barrel, two teeth on the little finger's side, four fingers stacked under the thumb, sleeve and cuff coming in from the lower left; Knob at [866, 690], r 140 (its near side x 726), behind it the wide shots' own door at the knob's scale (DoorClose: same red, same lines, edge x 733), ending at y 1240, so the caption stands on flat dark. Light: wedgeLight [[-200, -100], [560, -100], [700, 1190], [-200, 1258]]: the fist is in the light, the gap is in the dark. Props: tip [x, y], grip 0..1 (Hands), spark, minus, opens (as in ShoeStage), signR 30. Actions: squeeze (grip 0 to 1: the fingers close one after another from the little finger to the index, then the fist tightens once), reach {tip} (held out, the hand is never quite still), spark {on} (it kicks the hand back a few px), spread (the − wait on the ball of the thumb by the wrist while the hand closes, and move to one on each finger), discharge (throughKey: the four leave on the same frame, each sinking in at its own finger; they come out together on the blade, clear of the hand, and go along it, through the spark onto the knob, where they stay two by two). More than four − is an error, appear, exit."
     },
     {
       "name": "TouchCompare",
@@ -128,16 +129,15 @@
                 -483
               ]
             },
-            "dusk": 1250,
-            "quiet": true,
             "inLight": false,
             "spark": {
               "on": true,
               "every": 12
             },
-            "acting": "zap"
+            "acting": "zap",
+            "night": 17
           },
-          "where": "full frame: the child from the hair to the thighs, the hair's whole outline dark on the amber wall (x 60–670, its top lock at y 215); the startled face in the middle (eye about (505, 590), mouth about (520, 705)); the far arm out past the chest, fingertip (738, 846), spark x 738–854, the knob's ball x 855–987; the near arm hanging at the side; the light's lower edge ends on the door above the spark; flat dark under y 1240–1300"
+          "where": "full frame: the whole child, both shoes on the floor, the hair's whole outline dark on the amber wall (x 200–690, its top lock at y 320); the startled face in the middle (eye about (560, 625), mouth about (570, 720)); the far arm out past the chest, fingertip (787, 761), spark x 787–878, the knob's ball x 879–983; the near arm hanging at the side, the near sole at about y 1285; the light's lower edge ends on the door above the spark; flat dark from about y 1290 down, under the shoes"
         }
       ],
       "cues": [
@@ -164,7 +164,7 @@
           },
           "target": "hook",
           "action": "flinch",
-          "note": "'찌릿할까요': it lets go in one backward curve through the whole body, both hands flung open; the spark dies as the gap opens"
+          "note": "'찌릿할까요': it lets go in one backward curve through the whole body, both hands flung open; the spark dies as the gap opens; within 20 frames they stand again, and shake the hand twice"
         }
       ],
       "endFrame": "The child, eyes and mouth wide, hair up, the reaching hand open, up and back from the knob but clear of the chest; no spark. Caption '문만 열려는데 왜 찌릿할까요?'",
@@ -199,8 +199,8 @@
             "y": -330,
             "zoom": 0.9
           },
-          "speed": "slow",
-          "note": "one move out to the whole child at the door, about 700 px tall, and the rug behind them"
+          "speed": "base",
+          "note": "once the hand is shaken, one move out to the whole child at the door, about 700 px tall, and the rug behind them"
         },
         {
           "at": {
@@ -220,10 +220,9 @@
                 -5
               ]
             },
-            "dusk": "off",
-            "quiet": false
+            "night": false
           },
-          "speed": "slow",
+          "speed": "base",
           "note": "the light opens with the camera into one wide pool on the rug the child came over"
         },
         {
@@ -239,7 +238,7 @@
             ]
           },
           "speed": "slow",
-          "note": "'걸어왔으니까요': two prints pop in one after another from the left, the last one just behind the shoes"
+          "note": "'걸어왔으니까요': two prints pop in one after another from the left, the last one just behind the shoes; the child is still by then"
         },
         {
           "at": {
@@ -248,28 +247,16 @@
           "target": "hook",
           "action": "pose",
           "params": {
-            "turn": 1,
-            "nod": -16
-          },
-          "speed": "base",
-          "note": "the child looks back over the shoulder, in clear profile, down at the prints as they come; the eyes are shut while the head comes round, quickly"
-        },
-        {
-          "at": {
-            "pause": true
-          },
-          "target": "hook",
-          "action": "pose",
-          "params": {
+            "turn": 0.68,
+            "nod": -12,
             "mouth": 0,
-            "eye": 1,
-            "nod": -14
+            "eye": 1
           },
           "speed": "fast",
-          "note": "the mouth closes: they have seen where it comes from"
+          "note": "once the camera has come to rest the child looks back over the shoulder, as far as a head goes, down at where the prints will be; the mouth closes; then nothing moves but the prints"
         }
       ],
-      "endFrame": "The child standing at the red door at the right, whole and in the light, both arms down, looking back over the shoulder at the two off-white shoe prints that lead up to them from the left. No signs, no spark",
+      "endFrame": "The child standing at the red door at the right, whole and in the light, both arms down, the head turned three quarters back toward the two off-white shoe prints that lead up to them from the left. No signs, no spark",
       "claims": [
         "C7"
       ]
@@ -372,25 +359,6 @@
         },
         {
           "at": {
-            "word": "바닥처럼"
-          },
-          "target": "shoe",
-          "action": "pulse",
-          "params": {
-            "seats": [
-              0,
-              1,
-              2,
-              3,
-              4,
-              5
-            ]
-          },
-          "speed": "fast",
-          "note": "'바닥': the grains on the rug"
-        },
-        {
-          "at": {
             "word": "닿았다"
           },
           "target": "shoe",
@@ -488,24 +456,6 @@
             "word": "못하거든요"
           },
           "note": "one slow push toward the gap through the whole sentence"
-        },
-        {
-          "at": {
-            "word": "넘어간"
-          },
-          "target": "shoe",
-          "action": "pulse",
-          "params": {
-            "seats": [
-              0,
-              1,
-              2,
-              3,
-              4
-            ]
-          },
-          "speed": "base",
-          "note": "'넘어간 전하': the five that crossed swell from heel to toe, in the order they came"
         },
         {
           "at": {
@@ -802,7 +752,7 @@
             },
             "ahead": 2
           },
-          "where": "full frame: the walk, starting close (zoom 1.1, the child about 860 px tall) near the middle and easing out to 0.83 as the signs add up; the camera travels with them; no sign anywhere at the start; the child stops at about x 824, two steps short of the door, which is still out of the frame, so that they arrive only once, in B8; all four + in a row behind them"
+          "where": "full frame: the walk, starting close (zoom 1.1, the child about 820 px tall) near the middle and easing out to 0.83 as the signs add up; the camera travels with them; no sign anywhere at the start; the child stops at about x 840, two steps short of the door, which is still out of the frame, so that they arrive only once, in B8; all four + in a row behind them"
         }
       ],
       "cues": [
@@ -850,18 +800,6 @@
             }
           },
           "note": "the count starts here with the child's own first lift: four lifts, at about 0.2, 0.6, 1.1 and 1.6 s into the shot; each leaves a + and sends a − up into the body. All four are there on '몸에', then the child stands. The camera travels along and backs off until the fourth lift; the − are 92 px discs at first, 70 at the end"
-        },
-        {
-          "at": {
-            "word": "쌓여요"
-          },
-          "target": "walk1",
-          "action": "pulse",
-          "params": {
-            "part": "minus"
-          },
-          "speed": "base",
-          "note": "'쌓여요': the four − on the body"
         }
       ],
       "endFrame": "The child standing upright in the light, not yet at the door, with four − spread over hair, arm and leg; all four + in a row on the rug behind them",
@@ -1020,21 +958,6 @@
         },
         {
           "at": {
-            "word": "겨울엔"
-          },
-          "target": "shoe2",
-          "action": "pulse",
-          "params": {
-            "seats": [
-              2,
-              3
-            ]
-          },
-          "speed": "base",
-          "note": "the two that stayed"
-        },
-        {
-          "at": {
             "word": "몸에"
           },
           "target": "shoe2",
@@ -1076,18 +999,6 @@
             }
           },
           "note": "the last two steps to the door, at about 0.4 and 0.9 s, each one pair; none leaves. The child arrives at the door"
-        },
-        {
-          "at": {
-            "pause": true
-          },
-          "target": "walk2",
-          "action": "pulse",
-          "params": {
-            "part": "minus"
-          },
-          "speed": "base",
-          "note": "'남아요': all of them, still there"
         }
       ],
       "endFrame": "The child just stopped at the door with four − on them, the last three + on the rug behind, the red door and its whole knob at the right; no film, no beads",
@@ -1158,8 +1069,6 @@
                 -483
               ]
             },
-            "dusk": 1250,
-            "quiet": true,
             "inLight": false,
             "spark": {
               "on": false,
@@ -1173,9 +1082,10 @@
               "rise": 0.1
             },
             "gap": 112,
-            "acting": "again"
+            "acting": "again",
+            "night": 17
           },
-          "where": "frame 0's framing and light; hips and head held back, the far arm out past the chest and creeping on, four − in the hair and on the sweater, the finger 112 world px from the knob"
+          "where": "frame 0's framing and light; hips and head held back, lips pressed, the far arm out past the chest, four − in the hair and on the sweater, the finger 112 world px from the knob"
         }
       ],
       "cues": [
@@ -1213,7 +1123,7 @@
           "until": {
             "word": "직전"
           },
-          "note": "the hand creeps on, shies back a little, goes on; the finger straightens and stops where it is on frame 0"
+          "note": "one slow reach; the finger stops where it is on frame 0, and from then on the child is still"
         },
         {
           "at": {
@@ -1255,10 +1165,10 @@
           },
           "target": "touch",
           "action": "flinch",
-          "note": "and there is the start of the video, a little different: this time the child hops back out of it and nurses the hand"
+          "note": "the start of the video, half as large: the elbow pulls the hand off, the head goes with it, the feet stay; then the hand is held still"
         }
       ],
-      "endFrame": "As at the end of B1: the child startled, pulled back, no spark, and now no − left on them",
+      "endFrame": "As at the end of B1, but calmer: the child startled, the hand held off the knob, no spark, and now no − left on them",
       "claims": [
         "C11",
         "C12"
@@ -1318,8 +1228,6 @@
                 -483
               ]
             },
-            "dusk": 1250,
-            "quiet": true,
             "inLight": false,
             "spark": {
               "on": false,
@@ -1330,15 +1238,15 @@
             "pose": {
               "mouth": 0,
               "eye": 1,
-              "brow": 0.3,
+              "brow": 0.4,
               "rise": 0.1,
-              "grip": 0,
               "nod": 0
             },
             "gap": 80,
-            "acting": "idea"
+            "acting": "idea",
+            "night": 17
           },
-          "where": "the same framing on another day: the child upright, four − on them again, a key held loosely in the far hand at the waist"
+          "where": "the same framing on another day: the child upright, four − on them again, a key gripped in the far hand at the waist, the thumb over its ring"
         },
         {
           "id": "key",
@@ -1348,12 +1256,12 @@
               640,
               700
             ],
-            "grip": 0,
+            "grip": 0.5,
             "signR": 30,
             "minus": 4,
-            "opens": 0.9
+            "opens": 0.95
           },
-          "where": "full frame: the hand and key in the light at the left, x 150–640, the knob's near side at x 726, dark between them; four − on the ball of the thumb, clear of the closing fingers"
+          "where": "full frame: the hand and key in the light at the left, x 150–640, the knob's near side at x 726, dark between them; four − on the ball of the thumb, clear of the closing fingers; the fingers half closed as it opens"
         }
       ],
       "cues": [
@@ -1386,17 +1294,12 @@
           "target": "offer",
           "action": "pose",
           "params": {
-            "hand": {
-              "raise": 60
-            },
-            "nod": 0,
-            "brow": 0.75,
-            "eye": 1.2
+            "nod": -3
           },
           "until": {
             "word": "꼭"
           },
-          "note": "the key comes up before the eyes and it dawns on them: brows, a smile, up on the toes for a moment"
+          "note": "the key comes up in front of them, and they look at it"
         },
         {
           "at": {
@@ -1405,9 +1308,9 @@
           "target": "offer",
           "action": "push",
           "params": {
-            "x": 95,
-            "y": -385,
-            "zoom": 1.55
+            "x": 84,
+            "y": -364,
+            "zoom": 1.42
           },
           "until": {
             "word": "꼭"
@@ -1445,7 +1348,7 @@
           "until": {
             "word": "손잡이에"
           },
-          "note": "'꼭 쥐고': the four fingers curl in round the key one after another, little finger to index, and the thumb presses"
+          "note": "'꼭 쥐고': the four fingers, already half round the key, close on it one after another, little finger to index, and the thumb presses"
         },
         {
           "at": {
@@ -1549,8 +1452,6 @@
                 -483
               ]
             },
-            "dusk": 1250,
-            "quiet": true,
             "inLight": false,
             "spark": {
               "on": false,
@@ -1560,14 +1461,15 @@
             "pose": {
               "mouth": 0,
               "joy": 0,
-              "eye": 1.1,
+              "eye": 1.15,
               "brow": 0,
               "rise": 0.1
             },
             "gap": 25,
-            "acting": "brace"
+            "acting": "brace",
+            "night": 17
           },
-          "where": "frame 0's framing and light once more: the child leaning far back with the arm at full stretch, eyes squeezed shut, the key in their fist close to the knob, no −"
+          "where": "frame 0's framing and light once more: the child leaning far back with the arm at full stretch, wary: an eye open on the key, lips pressed; the key in their fist close to the knob, no −"
         }
       ],
       "cues": [
@@ -1702,19 +1604,21 @@
         },
         {
           "at": {
-            "word": "덜"
+            "word": "훨씬"
           },
           "target": "relief",
           "action": "reach",
           "params": {
             "gap": 0
           },
-          "speed": "fast",
-          "note": "'덜': braced since the cut, they let the key simply touch the knob; nothing sparks"
+          "note": "the key goes the last bit and touches the knob on '덜'; nothing sparks",
+          "until": {
+            "word": "덜"
+          }
         },
         {
           "at": {
-            "word": "아파요"
+            "word": "덜"
           },
           "target": "relief",
           "action": "pose",
@@ -1724,8 +1628,10 @@
             "joy": 1,
             "nod": 3
           },
-          "speed": "fast",
-          "note": "'아파요': an eye opens on the key at the knob: nothing. Then everything lets go toward the door, smiling from cheek to cheek, eyes shut with relief"
+          "note": "the smile is there on '아파요', from cheek to cheek, eyes shut with relief, as everything lets go toward the door and settles once",
+          "until": {
+            "word": "아파요"
+          }
         }
       ],
       "endFrame": "Frame 0's framing: the child leaning toward the door, chin up, smiling from cheek to cheek, eyes shut with relief, the far arm reaching past the chest, a fist round the key, its tip on the knob. No spark, no −. The next frame is frame 0: the same place with a bare finger, a spark and a startled face",

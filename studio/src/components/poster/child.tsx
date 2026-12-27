@@ -25,7 +25,6 @@ import {
   P,
   unit,
   useSafeId,
-  poly,
 } from "./kit";
 
 // The channel's recurring child: messy dark mop, mustard sweater, blue jeans,
@@ -38,7 +37,7 @@ const { color: c } = poster;
 export const GROUND = { n: 7, f: -8 } as const; // the floor line each foot stands on, world px
 // What the pose doesn't hold: which hands are drawn, and the light on the child.
 export type Look = {
-  key?: "held" | "shown"; // in the far hand
+  key?: boolean; // in the far hand
   flash?: number; // 0..1 a spark's light on whatever faces the door
 };
 
@@ -570,7 +569,7 @@ const headCoats = (
   front: boolean;
 } => {
   const { face, X } = headMap(p);
-  const { eye: e, squeeze, brow, o, smile, joy, look } = p.face;
+  const { eye: e, press, brow, o, smile, joy, look } = p.face;
   const front = Math.abs(face) < 0.72;
   const shape = (pts: P[], k?: number) =>
     flow(
@@ -588,41 +587,26 @@ const headCoats = (
     fill: c.night,
   });
   const eyeAt = (x: number, y: number): Coat =>
-    squeeze > 0.4
-      ? // shut tight: two folds that meet toward the nose
-        {
-          d: poly(
-            (
-              [
-                [-18, 13],
-                [11, 1],
-                [-15, -11],
-                [-11, -19],
-                [21, -3],
-                [22, 4],
-                [-14, 21],
-              ] as P[]
-            ).map(([a, b]) => X([x + a, y + b])),
+    joy > 0.75
+      ? ink(arch(x, y - 5, 13, 11, 6))
+      : ink(
+          disc(
+            x,
+            y + 5 * brow,
+            (6.8 + 1.2 * (1 - clamp(e))) * (0.6 + 0.4 * Math.max(1, e)),
+            Math.max(13.5 * e, 1.9),
+            -0.16,
           ),
-          fill: c.night,
-        }
-      : joy > 0.75
-        ? ink(arch(x, y - 5, 13, 11, 6))
-        : ink(
-            disc(
-              x,
-              y + 5 * brow,
-              (6.8 + 1.2 * (1 - clamp(e))) * (0.6 + 0.4 * Math.max(1, e)),
-              Math.max(13.5 * e, 1.9),
-              -0.16,
-            ),
-          );
+        );
   const mouthAt = (x: number, y: number, k = 1): Coat => {
     if (o > 0.05)
       return ink(
         disc(x + 2 * k, y + 4, (3.5 + 6 * o) * k, 3 + 10 * o, -0.1 * k),
       );
-    const [w, d] = [(13 + 1.5 * smile + 9 * joy) * k, 6 + 5 * smile + 9 * joy];
+    const [w, d] = [
+      (13 + 1.5 * smile + 9 * joy) * k,
+      (6 + 5 * smile + 9 * joy) * (1 - 0.8 * press),
+    ];
     const m = x - 5 * joy * k;
     return ink([
       [m - w - 3 * joy * k, y + 3 * smile + 5 * joy],
@@ -639,7 +623,7 @@ const headCoats = (
     const turned = Math.asin(face);
     const C = 24 + 20 * face;
     const on = (round: number) => C + 78 * Math.sin(turned + round);
-    const down = p.nod * 12; // looking down, the face slides down it
+    const down = p.nod * 34; // looking down, the face slides down it
     const seen = (round: number) => Math.cos(turned + round);
     const F = (pts: P[], k?: number) =>
       flow(
@@ -693,12 +677,12 @@ const headCoats = (
           return o > 0.05
             ? line(disc(m, -31 + down, (3.5 + 6 * o) * k, 3 + 10 * o, 0))
             : line([
-                [m - 12 * k, -31 + down],
+                [m - 15 * k, -31 + down],
                 [m, -34 + down],
-                [m + 12 * k, -31 + down],
-                [m + 7 * k, -39 - 2 * smile + down],
+                [m + 15 * k, -31 + down],
+                [m + 9 * k, -39 - 2 * smile + down],
                 [m, -42 - 4 * smile + down],
-                [m - 7 * k, -39 - 2 * smile + down],
+                [m - 9 * k, -39 - 2 * smile + down],
               ]);
         }),
       ],

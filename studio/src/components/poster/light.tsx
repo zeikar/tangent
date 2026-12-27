@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { lerp } from "../../storyboard/timeline";
 import { poster, VIDEO } from "../../style/theme";
-import { add, mixP, P, poly, ss, ramp, turn, useSafeId } from "./kit";
+import { add, mixP, P, poly, turn, useSafeId } from "./kit";
 
 // The poster look's light: one huge hard-edged shape a shot, the lit picture
 // inside it and the dark one outside. It may morph during a camera move; it
@@ -82,25 +82,8 @@ export const mixCam = (a: Cam, b: Cam, t: number): Cam => {
   return { zoom, x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) };
 };
 
-// The bottom of a close-up falling into shadow in flat steps, in screen units:
-// what is there keeps a dark tone of its own color. `y` is where the first
-// step meets the left side; `quiet` 0..1 the last, solid step, under which the
-// caption stands on flat night.
-export const Dusk: React.FC<{ y: number; quiet: number }> = ({ y, quiet }) => {
-  const step = (dy: number) => `M-10 ${y + dy}L1090 ${y + dy + 112}V1940H-10Z`;
-  return (
-    <g fill={c.night}>
-      {y > VIDEO.height ? null : (
-        <>
-          <path d={step(0)} opacity={0.55} />
-          <path d={step(110)} opacity={0.58} />
-          <path d={step(230)} opacity={0.5} />
-        </>
-      )}
-      {quiet > 0 ? <path d="M-10 1240L1090 1300V1940H-10Z" opacity={quiet} /> : null}
-    </g>
-  );
-};
-// Its steps sinking out of the frame as a camera moves out, before the lit rug
-// comes up behind them.
-export const duskOff = (y: number, t: number) => y + 900 * ss(ramp(t, 0, 0.12));
+// The floor ends in flat night, under which the caption stands: below `y`, a
+// height over the ground where the child stands, drawn inside the View so that
+// it keeps its place under the feet whatever the camera does. `solid` 0..1.
+export const Night: React.FC<{ y: number; solid: number }> = ({ y, solid }) =>
+  solid > 0 ? <path d={`M-4000 ${y - 160}L4000 ${y + 160}V3000H-4000Z`} fill={c.night} opacity={solid} /> : null;

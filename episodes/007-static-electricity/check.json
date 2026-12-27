@@ -1,9 +1,9 @@
 {
  "episode": "007-static-electricity",
  "render": "render.mp4",
- "renderSha256": "6713e8ec4ed2d429a07ad5787cd2a30208d890baae43610a9446d98d76c3d314",
- "storyboardSha256": "d7d7258b20b814310bf0cae808df999f5af5b5adba314f74bbce31442ac357c2",
- "studioSha256": "47a3ea75cfe9492c226245d884bb33ff45c3b73a27787a39c285d2344437094b",
+ "renderSha256": "48cd6335aae186ce6062c875b2a0e66f1dd551dab8d5f8d0f673b85fcb5b2483",
+ "storyboardSha256": "b9ec5f9b88e83862e9a81e42d3abcc6edaadb0f7c5799bcf0f004a06ed242530",
+ "studioSha256": "ccafebc33e14cd193233612ce284edc573e7f00bfddc7a68fa415b42a6cab1c4",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -738,7 +738,7 @@
   {
    "id": "tiles",
    "status": "pass",
-   "summary": "44 frames match their single stills in every 16 px block (within 12 levels; limit 24)",
+   "summary": "44 frames match their single stills in every 16 px block (within 13 levels; limit 24)",
    "cites": []
   },
   {
