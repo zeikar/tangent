@@ -26,6 +26,10 @@ import { NumberRow, numberRowState } from "../components/NumberRow";
 import { OrbitPath } from "../components/OrbitPath";
 import { PaperRect, paperState } from "../components/PaperRect";
 import { Person, personState } from "../components/Person";
+import { KeyStage } from "../components/poster/KeyStage";
+import { ShoeStage } from "../components/poster/ShoeStage";
+import { Stage } from "../components/poster/Stage";
+import { TouchCompare } from "../components/poster/TouchCompare";
 import { RimTrace } from "../components/RimTrace";
 import { Ring } from "../components/Ring";
 import { RoomArrows } from "../components/RoomArrows";
@@ -36,7 +40,7 @@ import { Spectrum } from "../components/Spectrum";
 import { SpinArrow } from "../components/SpinArrow";
 import { StarField } from "../components/StarField";
 import { Tether, tetherState } from "../components/Tether";
-import { cameraInset, color, content, VIDEO, zone } from "../style/theme";
+import { cameraInset, color, content, poster, VIDEO, zone } from "../style/theme";
 import { Cues, ElementTimeline, Params, resolveCaptions, resolveTimeline, Scene, Storyboard } from "./timeline";
 
 type Component = {
@@ -45,6 +49,9 @@ type Component = {
   state?: (el: ElementTimeline, scene: Scene) => unknown;
   // The elements it is drawn beneath; otherwise it draws in declaration order.
   beneath?: (props: Params) => string[];
+  // It fills the frame with a picture that bleeds off its edges (data-full):
+  // the probe reports the parts it marks as must-see instead of its shapes.
+  full?: true;
 };
 
 const components: Record<string, Component> = {
@@ -82,6 +89,10 @@ const components: Record<string, Component> = {
   BaseCounter: { draw: BaseCounter, state: counterState },
   Funnel: { draw: Funnel },
   ScanBar: { draw: ScanBar },
+  Stage: { draw: Stage, full: true },
+  ShoeStage: { draw: ShoeStage, full: true },
+  KeyStage: { draw: KeyStage, full: true },
+  TouchCompare: { draw: TouchCompare, full: true },
 };
 
 // Draw order is declaration order, except that an element drawn beneath
@@ -143,10 +154,10 @@ export const StoryboardPlayer: React.FC<{ storyboard: Storyboard; cues: Cues }> 
   const drawn = order
     .filter((e) => frame >= e.start && frame < e.end)
     .map((e) => {
-      const C = components[e.spec.component].draw;
+      const { draw: C, full } = components[e.spec.component];
       // data-el: the element a frame's pixels belong to, for the probe.
       return (
-        <div key={e.spec.id} data-el={e.spec.id} style={{ position: "absolute", inset: 0 }}>
+        <div key={e.spec.id} data-el={e.spec.id} data-full={full} style={{ position: "absolute", inset: 0 }}>
           <C el={e} scene={scene} />
         </div>
       );
@@ -157,7 +168,7 @@ export const StoryboardPlayer: React.FC<{ storyboard: Storyboard; cues: Cues }> 
   const clip = [content.left + cameraInset, zone.visual.top + cameraInset, content.right - cameraInset, zone.visual.bottom - cameraInset];
 
   return (
-    <AbsoluteFill style={{ background: color.bg }}>
+    <AbsoluteFill style={{ background: storyboard.look === "poster" ? poster.color.night : color.bg }}>
       {camera ? (
         <div
           data-clip={clip.join(" ")}
@@ -182,7 +193,7 @@ export const StoryboardPlayer: React.FC<{ storyboard: Storyboard; cues: Cues }> 
         drawn
       )}
       <div data-el="captions" style={{ position: "absolute", inset: 0 }}>
-        <Captions captions={captions} frame={frame} />
+        <Captions captions={captions} frame={frame} signs={storyboard.look === "poster"} />
       </div>
     </AbsoluteFill>
   );

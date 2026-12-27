@@ -261,6 +261,55 @@ export const counter = {
   scanPulse: 1.3, // a pulsed dot's scale
 } as const;
 
+// The poster look (components/poster, from episode 007): near-black navy, one
+// huge hard-edged shape of light, few flat colors, off-white rims. An episode
+// takes it with "look": "poster" in its storyboard. Lengths are px at the
+// child's own scale (a Stage's world units) unless noted.
+export const poster = {
+  color: {
+    night: "#07071A", // outlines, hair and the dark itself
+    nightFloor: "#170B2E", // the rug outside the light
+    light: "#E9A03A", // the lit wall
+    white: "#FFF2D2", // rims, highlights, shoes, keys
+    skin: "#FFC992",
+    skinDeep: "#E9A070", // the far hand
+    amber: "#F29A12", // sweater
+    sleeve: "#BC640B", // collar and near arm: told from the body by tone alone
+    sleeveFar: "#86420A",
+    denim: "#2C5C9E",
+    denimDeep: "#14264F",
+    shoeFar: "#C9A877",
+    sole: "#A34A2A",
+    soleFar: "#6E2F22",
+    red: "#B42025", // door
+    redDeep: "#4A0A17",
+    redLit: "#E63A2E",
+    rug: "#7A2F66",
+    rugShade: "#2A1136",
+    brass: "#C98412",
+    brassDeep: "#5E3409",
+    brassLit: "#FFC24A", // a charge without a sign
+    plus: "#E3242B",
+    minus: "#1D63DC",
+    signInk: "#FFFFFF",
+    spark: "#2F7BFF", // a spark's edge
+    glow: ["#F2FAFF", "#A9D4FF", "#3F8DFF"], // its light, from the middle out
+    water: "#7FD6D2", // the wet film
+    haze: ["#2A6F7A", "#184450"], // damp air on the dark wall, near and far
+  },
+  toward: [0.66, -0.75], // the light is up and to the right
+  rim: 5, // off-white edge on the lit side
+  line: 4.2, // dark edge on the other
+  shade: 0.62, // how far a thing outside the light goes to the night
+  closeRim: 14, // the same two on the shoe close-up...
+  closeLine: 11,
+  handRim: 11, // ...and on the hand close-ups
+  handLine: 9,
+  sparkEvery: 12, // frames a spark holds one shape: at most 3 changes a second
+  captionSign: 56, // px: a + or - in a caption, across
+  captionSignGap: 10, // px: to the text after it
+} as const;
+
 // Default animation lengths. These are durations, not start times; start times
 // always come from beat cues.
 export const duration = {
@@ -332,5 +381,16 @@ export const checks = {
   readableFrames: 30, // names and labels fully visible at least this long (warn under)
   cueFrames: 5, // a cue after a beat's first word to the first visible change (warn over)
   blankFrames: 3, // frames in a row with an empty visual zone (warn over)
+  // Full-frame pictures (components/poster), which bleed off the frame's edges
+  // by design: they are held to these instead of ink bounds and centering.
+  full: {
+    seenFrames: 30, // a sign a travelling camera leaves behind stays in sight this long first
+    captionRing: 24, // px round a caption's ink...
+    captionGround: 45, // ...where nothing may be lighter than this gray level
+    stillFrames: 36, // the picture stands without a visible change at most this long (warn over)
+    sparkShapes: 3, // a spark's new shapes, itself coming on included, in any one second
+    block: 16, // px: the render against single stills, block by block...
+    blockDiff: 24, // ...whose mean color may differ by at most this many levels
+  },
   delivery: { pixFmt: "yuv420p", colorSpace: "bt709", colorRange: "tv", audioRate: 48000 },
 } as const;

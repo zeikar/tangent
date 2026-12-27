@@ -63,6 +63,8 @@ export const makeEpisode = (slug: string, defaults: { storyboard: Storyboard; cu
   };
   const calculateMetadata: CalculateMetadataFunction<Props> = ({ props }) => ({
     durationInFrames: ((props.cues ?? defaults.cues) as Cues).durationInFrames,
+    // Large flat areas with hard edges show JPEG's ringing in the render.
+    ...(((props.storyboard ?? defaults.storyboard) as Storyboard).look === "poster" ? { defaultVideoImageFormat: "png" as const } : {}),
   });
   return { Component, calculateMetadata };
 };

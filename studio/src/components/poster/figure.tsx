@@ -1,0 +1,82 @@
+import React from "react";
+import { poster } from "../../style/theme";
+import { P, useSafeId } from "./kit";
+
+// The poster look's line system: a figure is a stack of flat pieces.
+
+const { color: c } = poster;
+
+export type Tf = { at: P; deg?: number; s?: number };
+export const tfOf = (t?: Tf) =>
+  t ? `translate(${t.at[0].toFixed(2)} ${t.at[1].toFixed(2)}) rotate(${(t.deg ?? 0).toFixed(2)}) scale(${t.s ?? 1})` : undefined;
+
+export type Piece = {
+  d: string;
+  fill: string;
+  tf?: Tf;
+  in?: React.ReactNode; // drawn inside it, clipped
+  over?: React.ReactNode; // drawn on it, not clipped
+  edge?: number; // a thin line all round, where it lies on its own color (share of `line`)
+  stroke?: number; // `d` is a line drawn inside the figure, this wide (share of twice `line`), not a shape
+  noRim?: boolean;
+  see?: string; // data-see: a part the viewer must be able to see (check-render)
+};
+
+// The whole silhouette shifted toward the light shows as an off-white rim;
+// shifted away from it, as a dark line. Both swell and taper with the contour.
+// `outline`: the dark line runs round the whole figure only; otherwise every
+// piece has its own. `shade` 0..1 is how far it is out of the light: every
+// color goes that far to the night, none to black.
+export const Figure: React.FC<{
+  pieces: Piece[];
+  rim: number;
+  line: number;
+  toward?: P;
+  outline?: boolean;
+  shade?: number;
+}> = ({ pieces, rim, line, toward = poster.toward, outline, shade = 0 }) => {
+  const id = useSafeId();
+  const shift = (k: number) => `translate(${(toward[0] * k).toFixed(2)} ${(toward[1] * k).toFixed(2)})`;
+  const flat = (fill: string, rims = false) =>
+    pieces.map((p, i) => (p.stroke || (rims && p.noRim) ? null : <path key={i} d={p.d} transform={tfOf(p.tf)} fill={fill} />));
+  return (
+    <g>
+      <g transform={shift(rim)}>{flat(c.white, true)}</g>
+      {outline ? <g transform={shift(-line)}>{flat(c.night)}</g> : null}
+      {pieces.map((p, i) => (
+        <g key={i}>
+          {outline || p.stroke ? null : (
+            <g transform={shift(-line)}>
+              <path d={p.d} transform={tfOf(p.tf)} fill={c.night} />
+            </g>
+          )}
+          <g transform={tfOf(p.tf)}>
+            {p.edge ? (
+              <path d={p.d} fill="none" stroke={c.night} strokeWidth={(p.edge * line * 2) / (p.tf?.s ?? 1)} strokeLinejoin="round" />
+            ) : null}
+            {p.stroke ? (
+              <path d={p.d} fill="none" stroke={c.night} strokeWidth={(p.stroke * line * 2) / (p.tf?.s ?? 1)} strokeLinecap="round" />
+            ) : (
+              <path d={p.d} fill={p.fill} data-see={p.see} />
+            )}
+            {p.in ? (
+              <>
+                <clipPath id={`${id}-${i}`}>
+                  <path d={p.d} />
+                </clipPath>
+                <g clipPath={`url(#${id}-${i})`}>{p.in}</g>
+              </>
+            ) : null}
+            {p.over}
+          </g>
+        </g>
+      ))}
+      {shade > 0 ? (
+        <g opacity={shade}>
+          <g transform={shift(rim)}>{flat(c.night, true)}</g>
+          {flat(c.night)}
+        </g>
+      ) : null}
+    </g>
+  );
+};

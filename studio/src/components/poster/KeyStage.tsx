@@ -1,0 +1,101 @@
+import React from "react";
+import { ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
+import { poster, VIDEO } from "../../style/theme";
+import { Figure, Tf } from "./figure";
+import { GRIP_WRIST, gripPieces, gripSeat, onHand, sleevePieces } from "./hands";
+import { along, clamp, mixP, P, ramp, ss } from "./kit";
+import { Cam, LightCut, lightOf, LightSpec, View } from "./light";
+import { DoorClose, Glow, Knob, knobFace, knobRest, Spark, SparkSpec } from "./set";
+import { Charge, inTurn, opensAt, play } from "./shot";
+import { Sign } from "./signs";
+
+// Close on the hand with the key: the fist in the light at the left, the knob
+// at the right, dark between them. Spec: storyboard.json → components →
+// KeyStage.
+
+const { color: c } = poster;
+const KNOB: P = [866, 690];
+const KNOB_R = 140;
+const TILT = -8;
+const S = 1.04; // the hand drawing's scale
+const LIGHT: LightSpec = { wedge: [[-200, -100], [560, -100], [700, 1190], [-200, 1258]], mid: [-200, 600] };
+const HOME: Cam = { x: 540, y: 800, zoom: 1 };
+// The four - two by two on the back of the hand, before they part.
+export const BACK: P[] = [[-388, -8], [-308, -26], [-372, 72], [-290, 56]];
+// A charge's way from its finger: into the key, along it, to the tip.
+export const throughKey = (tf: Tf, i: number): P[] => {
+  const seat = gripSeat(i);
+  return [onHand(tf, seat), onHand(tf, [seat[0] + 36, 0]), onHand(tf, [-70, 0]), onHand(tf, [-8, 0])];
+};
+
+type KeyView = { tf: Tf; grip: number; minus: Charge[]; spark: SparkSpec };
+
+export const keyAt = (el: ElementTimeline, frame: number): KeyView | null => {
+  if (opensAt(el, frame) === null) return null;
+  const p = el.spec.props;
+  let tip = p.tip as P;
+  let grip = p.grip as number;
+  const spark: SparkSpec = { a: tip, b: knobFace(KNOB, KNOB_R), seed: 3, power: 0 };
+  play(el, frame, {
+    squeeze: (a) => void (grip = lerp(grip, 1, phase(a, frame))),
+    reach: (a) => void (tip = mixP(tip, a.params.tip, phase(a, frame))),
+    ...Object.fromEntries(["spread", "spark", "discharge"].map((k) => [k, () => {}])),
+  });
+  const tf: Tf = { at: tip, deg: TILT, s: S };
+  const minus: Charge[] = Array.from({ length: p.minus as number }, (_, i) => ({ at: onHand(tf, BACK[3 - i]), s: 1, r: p.signR }));
+  play(el, frame, {
+    ...Object.fromEntries(["squeeze", "reach"].map((k) => [k, () => {}])),
+    spread: (a) =>
+      minus.forEach((m, i) => {
+        m.at = mixP(m.at, onHand(tf, gripSeat(i)), ss(inTurn(a, frame, i, 4, 14)));
+      }),
+    // One short spark: on in 3 frames, off over the last 5, one shape a `sparkEvery`.
+    spark: (a) => {
+      spark.a = tip;
+      spark.seed = 3 + Math.floor((frame - a.from) / poster.sparkEvery);
+      spark.power = Math.min(clamp((frame - a.from + 1) / 3), 1 - ss(ramp(frame, a.to - 5, a.to)));
+    },
+    discharge: (a) =>
+      minus.forEach((m, i) => {
+        const e = ss(inTurn(a, frame, i, 4, 15));
+        m.at = along([...throughKey(tf, i), spark.b, knobRest(KNOB, KNOB_R, i)], e, false);
+        m.r = lerp(p.signR, 34, e);
+      }),
+  });
+  return { tf, grip, minus, spark };
+};
+
+export const KeyStage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, scene }) => {
+  const v = keyAt(el, scene.frame);
+  if (!v) return null;
+  const { tf, grip, minus, spark } = v;
+  const w = (p: P) => onHand(tf, p);
+  return (
+    <svg width={VIDEO.width} height={VIDEO.height} style={{ position: "absolute" }}>
+      <View cam={HOME}>
+        <LightCut
+          light={lightOf(LIGHT)}
+          dark={
+            <>
+              <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />
+              <DoorClose />
+            </>
+          }
+        >
+          <rect width={VIDEO.width} height={VIDEO.height} fill={c.light} />
+        </LightCut>
+        <Glow at={mixP(spark.a, spark.b, 0.5)} r={230} power={spark.power} />
+        <Knob at={KNOB} r={KNOB_R} rim={poster.handRim} line={poster.handLine} spark={spark.power} />
+        <Figure
+          pieces={[...gripPieces(tf, grip), ...sleevePieces(tf, GRIP_WRIST + 40, [w([-800, 90]), [-300, 1160]])]}
+          rim={poster.handRim}
+          line={poster.handLine}
+        />
+        {minus.map((m, i) => (
+          <Sign key={i} at={m.at} r={m.r} s={m.s} sign="-" />
+        ))}
+        <Spark {...spark} w={18} />
+      </View>
+    </svg>
+  );
+};
