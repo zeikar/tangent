@@ -1,0 +1,1223 @@
+{
+  "slug": "008-warm-cool-breath",
+  "look": "poster",
+  "loop": true,
+  "notes": [
+    "Written against script.md (variant b) and take4@1.08.words.json. Look: 007's poster look and child (studio/README.md → components/poster). The framings below were checked on rough scratch stills made with 007's own child code, a stand-in hand and stand-in air (2026-12-27); the numbers are starting points production may retune.",
+    "SHOTS. Three full-frame shots and one two-row comparison, joined by three clean cuts, each on a beat's first word: blow (B1) | both (B2) | lane (B3–B6, one unbroken shot) | try (B7–B9, one unbroken shot). Inside a shot only the camera moves. All but B2 are the same component, BreathStage: same child, same hand, same stream; only the mouth, the hand's distance and the camera change.",
+    "UNITS. World units are the child rig's (007). The origin is the front of the pursed lips, x to the right, toward the hand, y down. cam {x, y, zoom} puts that world point at screen (540, 800). 1 cm in the picture is 9 world units: pursed lips open 1 cm (9), the wide mouth 3.5 cm (31.5), the hand stands at 15 cm (135) or 1 cm (9). `hand` is in cm, from the front of the lips to the edge of the hand that faces them (the thumb's side), not to the palm's middle.",
+    "FRAMINGS on screen. hook (B1, end of B9): lips (410, 760), eye about (288, 598), hand x 720–870, the hair's back bleeds off the left, its top lock at about y 55. lane (B3, B5, B6): lips (350, 730), eye about (175, 498), hand from x 795, its back edge may pass x 940. B4: lips (219, 740), hand from x 745. near (B7): lips (440, 770), hand from x 471 to about 720. gap (B8): lips (470, 780), eye about (195, 415), hand from x 517 to about 900.",
+    "SAFE AREA. The picture bleeds to the frame's edges; what must be seen (lips, eye, the stream, the hand's palm and four fingertips, the label) stays inside x 140–940, y 240–1250. Only in B4 the eye leaves the frame. The hair, the back of the hand and the sleeves may pass the box.",
+    "NIGHT. Flat night below a line at screen y 1235 (slanted as in 007, up to about y 1262 at the right). Here the line belongs to the screen, not to the floor: it does not move with the camera, so the captions always stand on the dark. No grain and no light below it.",
+    "LIGHT. 007's amber (#E9A03A), one hard-edged shape, always behind the head and above the stream: the breath and the hand's palm are seen against the dark. Amber is the light and never means warm air; the breath is a redder orange (below), told apart from light, sweater and skin on the stills. Lane shot: the light shrinks to a wedge behind the head, so the whole lane is dark.",
+    "THE TWO AIRS. Two flat colors and no blend between them: breath orange #FF6A1F, room blue #2F7BFF (new tokens in theme.ts → poster, e.g. breath and room). Mixing is shown by counting grains, never by tinting them: an orange grain stays orange, a blue one stays blue, all the way (the breath is thinned, not turned into room air). There is only one blue in the video, so the air at the hand cannot be bluer than the room (C11): it is the room's blue plus the orange still left in it.",
+    "ROOM AIR. Blue grains, r 3 world, about 520 in the world window x -300..420, y -330..260, spread evenly without clumps, drifting 1–2 world px, never raining or rising. Drawn behind the child, and only in the dark: none on the amber light, where they looked like a pattern.",
+    "THE STREAM is one fixed steady jet per mouth, and the hand only cuts it sooner or later: moving the hand never changes the stream in front of it. That is the whole explanation, so B4, B8 and B9 must come from the same function. Hoo (C3, C4, C7): 9 wide at the lips, edges opening 11.8 degrees a side, a solid orange core that tapers to a point at 2.5 cm; from there on orange grains among blue ones, orange share on the axis about 6 in 10 at 7 cm, 3 in 10 at 15 cm, less toward the edges. At the hand (15 cm) 7 or 8 grains of every 10 are blue, the orange ones scattered, also in the middle. Haa (C5): 31.5 wide at the lips, its solid orange core tapering to a point at about 9 cm, then grains, 8 in 10 orange on the axis at 15 cm; blue only comes in from the edges and is mostly there at the hand, so the middle arrives orange.",
+    "WHERE THE BLUE COMES FROM. From both long sides of the stream, over its whole length: grains within about 40 world px of the edge curve in, are caught and carried along. Not from behind the mouth, not from the hand. They are taken along, not sucked in as by a vacuum.",
+    "SPEED is slowed down for the eye: a hoo grain crosses the 15 cm in about 20 frames, stretched along its way; a haa grain in about 55, round and lazy. No strobing: the pattern must not seem to stand still or run backward.",
+    "AT THE HAND the air lands on the palm and goes off along it, up past the fingertips and down past the wrist, thinning out into the room. It never passes through the hand and never piles up. At 1 cm it runs over the thumb's base onto the palm, all orange, and meets the blue only past the hand's edges.",
+    "NO COLOR YET. In B1 and B7 `color` is 0: no grains at all, the breath is a few off-white streaks at about 0.5 (hoo: thin, straight, fast; haa: broad, soft, slow, three or four short curved bands as wide as the mouth). The colors are the answer: orange first shows in B2, blue in B3, and in the try-it only after the viewer has blown.",
+    "WARMTH. The hand's own heat is a thin flat orange layer (breath orange) lying along the side of the hand that faces the mouth, inside its outline; `warmth` 0..1 is its thickness, 0.6 at rest, about 5 world px. The skin itself never changes color. What the wind takes off it are short curled flakes, not discs, so that heat is not mistaken for breath grains. With color 0 the layer is not drawn.",
+    "HANDS. One hand pose in the whole video, `palm`: the child's far, left hand, held up, fingers up and together, leaning back about 9 degrees from the face so that the nose clears the fingertips; its palm turned to the mouth and about a third toward us, so all four fingers, the crease and the ball of the thumb can be seen; the thumb tucked along the palm on the side of the mouth. Sleeve in the far arm's darker tone, coming from behind the chest, elbow low. The hand is only moved toward and away from the lips and never changes shape. The near arm hangs out of sight; no second hand anywhere. Production draws a reference for it first (seen edge-on it read as a foot on the first still), and the drawing reviewer checks it.",
+    "MOUTHS. Three, drawn on the outline of the profile, not as 007's disc on the cheek: `shut`; `hoo`, lips pushed forward as far as the nose's tip into a small ring; `haa`, the jaw dropped, a dark opening 31.5 high cut into the profile. Both blowing mouths need a reference drawing. The breath leaves from the opening itself.",
+    "MOVEMENT. Two strong moments: the mixing in B3 and the warm surprise in B8. Otherwise one thing moves at a time, the air, and the child holds still with a blink a hold; hair and collar at half swing. The child breathes in before each breath: mouth shut, chest and shoulders up a little.",
+    "LENGTH OF A BREATH. B3–B5 is one stream of about 10 s, longer than a real breath: it is the drawing explained, and the script wants it unbroken.",
+    "B7 SAFETY OF THE TRY-IT. Viewers copy this: the gap between lips and hand is visible at every frame (31 px on screen in B7, 47 px in B8), and nothing ever touches or covers the mouth (C7).",
+    "LOOP. The last frame is the first one: same camera, light, hand at 15 cm, hoo, face, color 0, and the streaks and the idle movement at frame 0's phase (count the try shot's phase back from its last frame). Loop is true, so check-render holds it to 500 differing pixels.",
+    "PACING. Pauses as in the script, except B9 0.5 (script 0.4) so that the color can fade and the first picture stands for a few frames. About 43 s. The take already breathes 0.7 s after B7, so there the viewer gets about 2.2 s to blow.",
+    "TOOLS. \"look\": \"poster\" gives the night ground and check-render's rules for full-frame pictures: the parts that must be seen stay in the safe area, instead of ink bounds and centering."
+  ],
+  "colors": {
+    "yellow": "따뜻한 숨과 손의 온기 (주황)",
+    "blue": "주변 공기",
+    "text": "아직 색 없는 입김, 빛의 테두리 선"
+  },
+  "components": [
+    {
+      "name": "BreathStage",
+      "status": "new",
+      "spec": "One full-frame shot (registered `full`): the child from the chest up in profile, facing right, at the left; the hand held up before the mouth at the right; light, room air, stream and hand drawn together. Built from the poster layer that exists (kit, motion, body, child, light, figure). Draw order: dark, light, room grains, far sleeve, child, stream, warmth and hand; the stream passes in front of the thumb and ends on the palm. Line widths stay about the same on screen while the camera closes in (rim 5 world at zoom 2.3, 2.6 at 5.2). Props: cam, light, hand (cm), mouth: shut | hoo | haa, blowing, color 0..1, room (grains there), warmth 0..1, pose {eye, brow, rise, joy, nod} as in 007's Stage. Actions: camera {x, y, zoom}; pose {...}; blow {mouth, front} (the mouth takes its shape in 4 frames and the stream sets out; `front` in cm: its front moves out that far by the cue's end and waits there, still flowing up to it; without `front` it is at the hand within 6 frames for hoo, 14 for haa); advance {front} (the front goes on to there); stop {lead} (`lead`: that many frames before its word; the mouth shuts, the stream's tail leaves the lips and runs out past the hand, the child breathes in); drawIn (the grains along both sides curve in more strongly and more of them, most at the cue's end; the steady jet then goes on); room {} (the room's grains swell once, 1.5 times, and settle); atHand {} (the blue grains in front of the palm swell once, 1.4 times); wind {on} (the air leaving along the palm is drawn as longer streaks of the same grains, blue and orange as they are); peel (flakes come off the warmth layer one after another, ride the flow up and down along the palm and away, while the layer thins to 0.15); warm {to}; hand {to} (cm; the whole hand with its sleeve, one smooth way, never past `to`); setColor {to} (streaks cross over to grains and back, the room, the warmth layer with them); label {text, on}; appear, exit."
+    },
+    {
+      "name": "BreathCompare",
+      "status": "new",
+      "spec": "B2's picture, registered `full`: two rows of the same child close up, eye to chin, drawn as in BreathStage, parted by a slanted night bar as in 007's TouchCompare (y 750 at the middle). Top row the mouth is hoo, bottom row haa, from the first frame on. No hand; the right half is empty dark. Props: zoom 3.3, lips [[500, 555], [500, 1070]], light: in each row an amber wedge behind the head, clear of the breath. Actions: blow (both at once: off-white streaks from the lips, fading out within 3 cm), setColor {to} (in both rows on the same frame the 3 cm before the lips turn solid breath orange, the same flat color and the same length, as wide as each mouth, with a soft-moving front edge), camera {zoom}, pose, appear, exit."
+    },
+    {
+      "name": "Child",
+      "status": "existing; extended",
+      "spec": "poster/child.tsx. New: `mouth` shut | hoo | haa on the profile's outline (see notes, MOUTHS), morphing in about 4 frames, the jaw and cheek going with it; the 007 disc is not used here. New: a far arm for close-ups, longer than the wide shots' rig (from the shoulder behind the chest to a low elbow and up to the wrist), since the rig's own arm reaches only about half way to 15 cm. Face as in 007: eye 0.15 is a closed straight line (cool), joy above 0.75 a closed arch (warm), eye 1.5 with brow 1 the surprise."
+    },
+    {
+      "name": "PalmHand",
+      "status": "new",
+      "spec": "The one hand pose `palm` (see notes, HANDS), drawn after a reference, in hands.tsx beside the other close-up hands, about 175 world px from wrist to fingertip, 50 wide. Its left contour is where distances are measured from. Carries the warmth layer."
+    },
+    {
+      "name": "Air",
+      "status": "new",
+      "spec": "The room's grains and the stream for one mouth, a pure function of the frame, the mouth, the front and the hand's distance (see notes, THE STREAM). A test can count the grains: orange share at the hand for hoo at 15 cm 0.2–0.3, hoo at 1 cm 1, haa at 15 cm at least 0.75 on the axis; and only the two colors."
+    },
+    {
+      "name": "GapLabel",
+      "status": "new",
+      "spec": "B7's label, drawn in BreathStage: '약 1 cm' in off-white, Pretendard at type.label (56 px, x-height at the 30 px floor: use 60 if check-render reads less), centred at about (825, 785), right of the hand and on the dark, about at the gap's height, inside x 730–920 (width estimated, to be measured). Right above it a small caliper, two upright ticks with a short double arrow between them; the same two ticks, 40 px tall, stand at the gap itself just above the breath, at the lips and at the hand's edge. That repeats the sign instead of running a line across the hand."
+    },
+    {
+      "name": "Captions",
+      "status": "existing",
+      "spec": "As they are."
+    }
+  ],
+  "beats": [
+    {
+      "id": "B1",
+      "name": "훅",
+      "readAloud": "후우 불면 왜 시원할까요? 하아 불면 따뜻하잖아요.",
+      "captions": [
+        {
+          "text": "후— 불면 왜 시원할까요?",
+          "at": {
+            "word": "후우"
+          }
+        },
+        {
+          "text": "하— 불면 따뜻하잖아요.",
+          "at": {
+            "word": "하아"
+          }
+        }
+      ],
+      "pauseAfter": 0.3,
+      "elements": [
+        {
+          "id": "blow",
+          "component": "BreathStage",
+          "visibleAtStart": true,
+          "props": {
+            "cam": {
+              "x": 56.5,
+              "y": 17.4,
+              "zoom": 2.3
+            },
+            "light": {
+              "wedge": [
+                [
+                  -900,
+                  -900
+                ],
+                [
+                  500,
+                  -900
+                ],
+                [
+                  500,
+                  -50
+                ],
+                [
+                  -900,
+                  -250
+                ]
+              ],
+              "mid": [
+                -900,
+                -600
+              ]
+            },
+            "hand": 15,
+            "mouth": "hoo",
+            "blowing": true,
+            "color": 0,
+            "room": false,
+            "warmth": 0.6,
+            "pose": {
+              "eye": 1.1,
+              "brow": 0.6,
+              "rise": 0.1,
+              "joy": 0,
+              "nod": 0
+            }
+          },
+          "where": "full frame: the child's head large at the left on the amber light, lips pushed out at (410, 760); the raised palm at the right from x 720; thin off-white streaks from the lips to the palm, already there on frame 0"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "시원할까요"
+          },
+          "target": "blow",
+          "action": "pose",
+          "params": {
+            "eye": 0.15,
+            "brow": 0.6,
+            "rise": 0.3,
+            "joy": 0
+          },
+          "speed": "fast",
+          "note": "'시원할까요': the eye closes to a line, the brow and the hair go up, one small shiver: cool"
+        },
+        {
+          "at": {
+            "word": "하아"
+          },
+          "target": "blow",
+          "action": "stop",
+          "params": {
+            "lead": 12
+          },
+          "speed": "fast",
+          "note": "in the breath before '하': the thin stream ends, the mouth shuts, a short breath in"
+        },
+        {
+          "at": {
+            "word": "하아"
+          },
+          "target": "blow",
+          "action": "blow",
+          "params": {
+            "mouth": "haa"
+          },
+          "speed": "fast",
+          "note": "'하아': only the mouth changes, wide open; same place, same hand; the breath is broad and slow, still without color"
+        },
+        {
+          "at": {
+            "word": "따뜻하잖아요"
+          },
+          "target": "blow",
+          "action": "pose",
+          "params": {
+            "eye": 1,
+            "brow": 0.2,
+            "rise": 0,
+            "joy": 1
+          },
+          "speed": "base",
+          "note": "'따뜻하잖아요': the eye becomes a soft arch, the shoulders sink"
+        }
+      ],
+      "endFrame": "Same framing as frame 0, the hand where it was. The mouth wide open, a broad, soft off-white breath reaching the palm, the eye a contented arch. No orange, no blue",
+      "claims": [
+        "C2",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "첫 답: 둘 다 따뜻하다",
+      "readAloud": "사실 입에서 나오는 숨은, 둘 다 따뜻해요.",
+      "captions": [
+        {
+          "text": "사실 입에서 나오는 숨은,",
+          "at": {
+            "word": "사실"
+          }
+        },
+        {
+          "text": "둘 다 따뜻해요.",
+          "at": {
+            "word": "둘"
+          }
+        }
+      ],
+      "pauseAfter": 0.4,
+      "elements": [
+        {
+          "id": "both",
+          "component": "BreathCompare",
+          "props": {
+            "zoom": 3.3,
+            "lips": [
+              [
+                500,
+                555
+              ],
+              [
+                500,
+                1070
+              ]
+            ],
+            "color": 0,
+            "pose": {
+              "eye": 1,
+              "brow": 0.3,
+              "rise": 0,
+              "joy": 0
+            }
+          },
+          "where": "full frame, two rows: above the pursed mouth, below the open one, lips at x 500 in both; the right half dark and empty, no hand"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "사실"
+          },
+          "target": "blow",
+          "action": "exit",
+          "params": {
+            "cut": true
+          },
+          "note": "clean cut"
+        },
+        {
+          "at": {
+            "word": "사실"
+          },
+          "target": "both",
+          "action": "appear",
+          "params": {
+            "cut": true
+          },
+          "note": "'사실': clean cut to the two mouths, one above the other, already pursed and wide open, no breath yet"
+        },
+        {
+          "at": {
+            "word": "입에서"
+          },
+          "target": "both",
+          "action": "blow",
+          "speed": "fast",
+          "note": "'입에서 나오는 숨': both begin at once, thin above, broad below, off-white and only just past the lips"
+        },
+        {
+          "at": {
+            "word": "입에서"
+          },
+          "target": "both",
+          "action": "camera",
+          "params": {
+            "zoom": 3.4
+          },
+          "until": {
+            "pause": true
+          },
+          "note": "a very slow push, so the picture never freezes"
+        },
+        {
+          "at": {
+            "word": "둘"
+          },
+          "target": "both",
+          "action": "setColor",
+          "params": {
+            "to": 1
+          },
+          "speed": "fast",
+          "note": "'둘 다': the breath before both mouths turns the same orange on the same frame, the first color of the video"
+        },
+        {
+          "at": {
+            "word": "따뜻해요"
+          },
+          "target": "both",
+          "action": "pose",
+          "params": {
+            "brow": 0.7
+          },
+          "speed": "fast",
+          "note": "a small lift of both brows: who would have thought"
+        }
+      ],
+      "endFrame": "Two rows: pursed mouth above, open mouth below, in front of each about 3 cm of breath in exactly the same flat orange, thin above and broad below. Nothing further right, no blue",
+      "claims": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "가늘어서 섞인다",
+      "readAloud": "그런데 후우 불면 숨이 가늘게 나가서, 주변 공기가 금방 섞여요.",
+      "captions": [
+        {
+          "text": "그런데 후— 불면",
+          "at": {
+            "word": "그런데"
+          }
+        },
+        {
+          "text": "숨이 가늘게 나가서,",
+          "at": {
+            "word": "숨이"
+          }
+        },
+        {
+          "text": "주변 공기가 금방 섞여요.",
+          "at": {
+            "word": "주변"
+          }
+        }
+      ],
+      "pauseAfter": 0,
+      "elements": [
+        {
+          "id": "lane",
+          "component": "BreathStage",
+          "props": {
+            "cam": {
+              "x": 57.6,
+              "y": 21.2,
+              "zoom": 3.3
+            },
+            "light": {
+              "wedge": [
+                [
+                  -900,
+                  -900
+                ],
+                [
+                  130,
+                  -900
+                ],
+                [
+                  20,
+                  -130
+                ],
+                [
+                  -900,
+                  -40
+                ]
+              ],
+              "mid": [
+                -900,
+                -600
+              ]
+            },
+            "hand": 15,
+            "mouth": "shut",
+            "blowing": false,
+            "color": 1,
+            "room": true,
+            "warmth": 0.6,
+            "pose": {
+              "eye": 1,
+              "brow": 0.3,
+              "rise": 0,
+              "joy": 0,
+              "nod": 0
+            }
+          },
+          "where": "full frame: face at the left, lips (350, 730), the palm at the right from x 795, 445 px of dark between them, filled with blue grains"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "그런데"
+          },
+          "target": "both",
+          "action": "exit",
+          "params": {
+            "cut": true
+          },
+          "note": "clean cut"
+        },
+        {
+          "at": {
+            "word": "그런데"
+          },
+          "target": "lane",
+          "action": "appear",
+          "params": {
+            "cut": true
+          },
+          "note": "'그런데': clean cut to the main picture: blue room air everywhere, mouth shut, breathing in"
+        },
+        {
+          "at": {
+            "word": "후우"
+          },
+          "target": "lane",
+          "action": "blow",
+          "params": {
+            "mouth": "hoo",
+            "front": 4
+          },
+          "until": {
+            "word": "주변"
+          },
+          "note": "'후우 … 가늘게 나가서': in slow motion a thin orange stream comes out and only gets 4 cm far. It must not reach the hand unmixed, which would be false: up to here it really is still orange (C7)"
+        },
+        {
+          "at": {
+            "word": "주변"
+          },
+          "target": "lane",
+          "action": "room",
+          "speed": "fast",
+          "note": "'주변 공기': all the blue grains swell once, so the word has its picture"
+        },
+        {
+          "at": {
+            "word": "주변"
+          },
+          "target": "lane",
+          "action": "advance",
+          "params": {
+            "front": 15
+          },
+          "until": {
+            "pause": true
+          },
+          "note": "the stream goes on to the hand, and from here blue comes in along both sides; it opens into a narrow cone"
+        },
+        {
+          "at": {
+            "word": "금방"
+          },
+          "target": "lane",
+          "action": "drawIn",
+          "until": {
+            "pause": true
+          },
+          "note": "'금방 섞여요': the first strong moment. The blue is drawn in along the whole length, most on '섞여요'; the orange grains spread out between the blue ones and none disappears"
+        }
+      ],
+      "endFrame": "A narrow cone from the lips to the palm: solid orange only in the first 2.5 cm, then orange grains ever farther apart among blue ones, blue also on the middle line. The front has just reached the palm. No orange grain has turned blue, no blend colors",
+      "claims": [
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "손에 닿는 건",
+      "readAloud": "그래서 손에 닿는 건, 대부분 주변 공기예요.",
+      "captions": [
+        {
+          "text": "그래서 손에 닿는 건,",
+          "at": {
+            "word": "그래서"
+          }
+        },
+        {
+          "text": "대부분 주변 공기예요.",
+          "at": {
+            "word": "대부분"
+          }
+        }
+      ],
+      "pauseAfter": 0.5,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "그래서"
+          },
+          "target": "lane",
+          "action": "camera",
+          "params": {
+            "x": 82.4,
+            "y": 15.4,
+            "zoom": 3.9
+          },
+          "until": {
+            "word": "대부분"
+          },
+          "note": "the eye follows the same stream to the hand; the lips stay in the frame at the left, so it is seen where it came from"
+        },
+        {
+          "at": {
+            "word": "대부분"
+          },
+          "target": "lane",
+          "action": "atHand",
+          "speed": "base",
+          "note": "'대부분 주변 공기': the blue grains in front of the palm swell once, seven or eight of every ten; the few orange ones between them stay as they are"
+        }
+      ],
+      "endFrame": "The palm large at the right, the air in front of it mostly blue with single orange grains, also in the middle. Its blue is exactly the blue of the room around it, not deeper. The lips at the left edge still send out solid orange",
+      "claims": [
+        "C3",
+        "C11"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "바람이 되어",
+      "readAloud": "그 바람이 손의 열을 가져가서, 시원한 거예요.",
+      "captions": [
+        {
+          "text": "그 바람이",
+          "at": {
+            "word": "그"
+          }
+        },
+        {
+          "text": "손의 열을 가져가서,",
+          "at": {
+            "word": "손의"
+          }
+        },
+        {
+          "text": "시원한 거예요.",
+          "at": {
+            "word": "시원한"
+          }
+        }
+      ],
+      "pauseAfter": 0.3,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "바람이"
+          },
+          "target": "lane",
+          "action": "wind",
+          "params": {
+            "on": true
+          },
+          "speed": "fast",
+          "note": "'그 바람이': the very same air that has just landed is now seen running off along the palm, up and down, in longer streaks; nothing restarts"
+        },
+        {
+          "at": {
+            "word": "손의"
+          },
+          "target": "lane",
+          "action": "warm",
+          "params": {
+            "to": 0.8
+          },
+          "speed": "fast",
+          "note": "'손의': the hand's warm orange layer swells once against the blue: the hand is the warmer one (C10)"
+        },
+        {
+          "at": {
+            "word": "열을"
+          },
+          "target": "lane",
+          "action": "peel",
+          "until": {
+            "pause": true
+          },
+          "note": "'열을 가져가서': flake after flake comes off the layer, only where the air runs past, and is carried away with it; the layer gets thin"
+        },
+        {
+          "at": {
+            "word": "가져가서"
+          },
+          "target": "lane",
+          "action": "camera",
+          "params": {
+            "x": 57.6,
+            "y": 21.2,
+            "zoom": 3.3
+          },
+          "until": {
+            "word": "시원한"
+          },
+          "note": "back to the whole lane, so the face is there for the last words"
+        },
+        {
+          "at": {
+            "word": "시원한"
+          },
+          "target": "lane",
+          "action": "pose",
+          "params": {
+            "eye": 0.15,
+            "brow": 0.6,
+            "rise": 0.3,
+            "joy": 0
+          },
+          "speed": "base",
+          "note": "'시원한': the eye closes to a line, brow and hair up, as in B1; the lips keep blowing"
+        }
+      ],
+      "endFrame": "The whole lane: hoo still blowing, the stream mostly blue at the palm, the air running off along the hand with a few orange flakes in it, the hand's warm layer now thin. The child looks refreshed",
+      "claims": [
+        "C6",
+        "C10"
+      ]
+    },
+    {
+      "id": "B6",
+      "name": "하는 굵어서",
+      "readAloud": "반대로 하아 불면 숨이 굵게 나가서, 주변 공기가 덜 섞여요. 그래서 따뜻하죠.",
+      "captions": [
+        {
+          "text": "반대로 하— 불면",
+          "at": {
+            "word": "반대로"
+          }
+        },
+        {
+          "text": "숨이 굵게 나가서,",
+          "at": {
+            "word": "숨이"
+          }
+        },
+        {
+          "text": "주변 공기가 덜 섞여요.",
+          "at": {
+            "word": "주변"
+          }
+        },
+        {
+          "text": "그래서 따뜻하죠.",
+          "at": {
+            "word": "그래서"
+          }
+        }
+      ],
+      "pauseAfter": 0.3,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "반대로"
+          },
+          "target": "lane",
+          "action": "stop",
+          "speed": "fast",
+          "note": "the thin stream ends and its last grains run off past the hand; only the blue room is left; mouth shut, breathing in"
+        },
+        {
+          "at": {
+            "word": "반대로"
+          },
+          "target": "lane",
+          "action": "pose",
+          "params": {
+            "eye": 1,
+            "brow": 0.3,
+            "rise": 0,
+            "joy": 0
+          },
+          "speed": "fast",
+          "note": "the eye opens again"
+        },
+        {
+          "at": {
+            "word": "반대로"
+          },
+          "target": "lane",
+          "action": "warm",
+          "params": {
+            "to": 0.6
+          },
+          "speed": "base",
+          "note": "the hand is back at its own warmth before the second breath"
+        },
+        {
+          "at": {
+            "word": "하아"
+          },
+          "target": "lane",
+          "action": "blow",
+          "params": {
+            "mouth": "haa",
+            "front": 9
+          },
+          "until": {
+            "word": "주변"
+          },
+          "note": "'하아 … 굵게': same camera, same hand; the wide mouth sends out a thick, slow orange body, solid as far as 9 cm"
+        },
+        {
+          "at": {
+            "word": "주변"
+          },
+          "target": "lane",
+          "action": "advance",
+          "params": {
+            "front": 15
+          },
+          "until": {
+            "word": "섞여요"
+          },
+          "note": "'주변 공기가 덜 섞여요': it reaches the palm; blue nibbles at both edges and stays there"
+        },
+        {
+          "at": {
+            "word": "따뜻하죠"
+          },
+          "target": "lane",
+          "action": "warm",
+          "params": {
+            "to": 1
+          },
+          "speed": "base",
+          "note": "'따뜻하죠': the layer on the palm grows thick and glows softly"
+        },
+        {
+          "at": {
+            "word": "따뜻하죠"
+          },
+          "target": "lane",
+          "action": "pose",
+          "params": {
+            "eye": 1,
+            "brow": 0.2,
+            "rise": 0,
+            "joy": 1
+          },
+          "speed": "base",
+          "note": "the soft arch of B1"
+        }
+      ],
+      "endFrame": "B3's framing with the mouth wide open: a thick orange body, blue only along its edges, its middle arriving orange (about 8 grains in 10) at the same hand where the thin stream arrived blue; the palm's warm layer thick",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "B7",
+      "name": "해 보기",
+      "readAloud": "진짜인지 해 볼까요? 손바닥을 입술에 거의 닿게 대고, 후우 불어 보세요.",
+      "captions": [
+        {
+          "text": "진짜인지 해 볼까요?",
+          "at": {
+            "word": "진짜인지"
+          }
+        },
+        {
+          "text": "손바닥을 입술에",
+          "at": {
+            "word": "손바닥을"
+          }
+        },
+        {
+          "text": "거의 닿게 대고,",
+          "at": {
+            "word": "거의"
+          }
+        },
+        {
+          "text": "후— 불어 보세요.",
+          "at": {
+            "word": "후우"
+          }
+        }
+      ],
+      "pauseAfter": 1.5,
+      "elements": [
+        {
+          "id": "try",
+          "component": "BreathStage",
+          "props": {
+            "cam": {
+              "x": 56.5,
+              "y": 17.4,
+              "zoom": 2.3
+            },
+            "light": {
+              "wedge": [
+                [
+                  -900,
+                  -900
+                ],
+                [
+                  500,
+                  -900
+                ],
+                [
+                  500,
+                  -50
+                ],
+                [
+                  -900,
+                  -250
+                ]
+              ],
+              "mid": [
+                -900,
+                -600
+              ]
+            },
+            "hand": 15,
+            "mouth": "shut",
+            "blowing": false,
+            "color": 0,
+            "room": false,
+            "warmth": 0.6,
+            "pose": {
+              "eye": 1.1,
+              "brow": 0.6,
+              "rise": 0.1,
+              "joy": 0,
+              "nod": 0
+            }
+          },
+          "where": "full frame, frame 0's framing: mouth shut, the palm up at 15 cm, no air drawn"
+        }
+      ],
+      "cues": [
+        {
+          "at": {
+            "word": "진짜인지"
+          },
+          "target": "lane",
+          "action": "exit",
+          "params": {
+            "cut": true
+          },
+          "note": "clean cut"
+        },
+        {
+          "at": {
+            "word": "진짜인지"
+          },
+          "target": "try",
+          "action": "appear",
+          "params": {
+            "cut": true
+          },
+          "note": "'진짜인지': clean cut back to the first picture, without color and without breath"
+        },
+        {
+          "at": {
+            "word": "해"
+          },
+          "target": "try",
+          "action": "pose",
+          "params": {
+            "brow": 0.9,
+            "nod": -3
+          },
+          "speed": "base",
+          "note": "'해 볼까요?': a look at the own hand, the brow up"
+        },
+        {
+          "at": {
+            "word": "손바닥을"
+          },
+          "target": "try",
+          "action": "hand",
+          "params": {
+            "to": 1
+          },
+          "until": {
+            "word": "닿게"
+          },
+          "note": "'손바닥을 입술에': the hand comes slowly to the lips and stops on '닿게', a finger's breadth short; it never touches and never covers the mouth"
+        },
+        {
+          "at": {
+            "word": "손바닥을"
+          },
+          "target": "try",
+          "action": "camera",
+          "params": {
+            "x": 29.4,
+            "y": 8.8,
+            "zoom": 3.4
+          },
+          "until": {
+            "word": "닿게"
+          },
+          "note": "the camera comes along, so that the gap can be seen: about 31 px"
+        },
+        {
+          "at": {
+            "word": "닿게"
+          },
+          "target": "try",
+          "action": "label",
+          "params": {
+            "text": "약 1 cm",
+            "on": true
+          },
+          "speed": "fast",
+          "note": "'거의 닿게': the gap gets its ticks and '약 1 cm' stands right of the hand"
+        },
+        {
+          "at": {
+            "word": "후우"
+          },
+          "target": "try",
+          "action": "blow",
+          "params": {
+            "mouth": "hoo"
+          },
+          "speed": "fast",
+          "note": "'후우': the pursed mouth of frame 0, off-white streaks only. It blows on through the pause, about 3 s, so that the viewer can blow along; the answer is not shown yet"
+        }
+      ],
+      "endFrame": "Lips pursed, the palm about 1 cm in front of them with dark clearly visible in the gap, '약 1 cm' at the right, colorless streaks crossing the gap onto the palm. No orange, no blue",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "B8",
+      "name": "이번엔 따뜻하다",
+      "readAloud": "이번엔 따뜻하죠? 주변 공기가 섞일 틈이 없었거든요.",
+      "captions": [
+        {
+          "text": "이번엔 따뜻하죠?",
+          "at": {
+            "word": "이번엔"
+          }
+        },
+        {
+          "text": "주변 공기가",
+          "at": {
+            "word": "주변"
+          }
+        },
+        {
+          "text": "섞일 틈이 없었거든요.",
+          "at": {
+            "word": "섞일"
+          }
+        }
+      ],
+      "pauseAfter": 0.4,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "이번엔"
+          },
+          "target": "try",
+          "action": "label",
+          "params": {
+            "on": false
+          },
+          "speed": "fast",
+          "note": "the label makes room"
+        },
+        {
+          "at": {
+            "word": "이번엔"
+          },
+          "target": "try",
+          "action": "camera",
+          "params": {
+            "x": 13.5,
+            "y": 3.8,
+            "zoom": 5.2
+          },
+          "speed": "base",
+          "note": "'이번엔': close to the gap, lips, eye and palm in one picture; the breath runs on"
+        },
+        {
+          "at": {
+            "word": "따뜻하죠"
+          },
+          "target": "try",
+          "action": "setColor",
+          "params": {
+            "to": 1
+          },
+          "speed": "fast",
+          "note": "'따뜻하죠?': the second strong moment. The same thin, fast stream turns out orange all the way onto the palm; around the hand the blue room appears"
+        },
+        {
+          "at": {
+            "word": "따뜻하죠"
+          },
+          "target": "try",
+          "action": "pose",
+          "params": {
+            "eye": 1.5,
+            "brow": 1,
+            "rise": 0.45,
+            "joy": 0,
+            "nod": 0
+          },
+          "speed": "fast",
+          "note": "the eye goes wide, the hair jumps once"
+        },
+        {
+          "at": {
+            "word": "따뜻하죠"
+          },
+          "target": "try",
+          "action": "warm",
+          "params": {
+            "to": 1
+          },
+          "speed": "base",
+          "note": "the layer on the palm grows thick"
+        },
+        {
+          "at": {
+            "word": "주변"
+          },
+          "target": "try",
+          "action": "room",
+          "speed": "fast",
+          "note": "'주변 공기가': the blue grains swell once, all of them outside the gap"
+        },
+        {
+          "at": {
+            "word": "틈이"
+          },
+          "target": "try",
+          "action": "drawIn",
+          "until": {
+            "pause": true
+          },
+          "note": "'틈이 없었거든요': blue from above and below bends toward the stream and comes too late: the air is already on the palm, orange, and blue joins only past the hand's edges"
+        }
+      ],
+      "endFrame": "The gap large: pursed lips, about 47 px of gap, solid orange from the lips onto the palm, not one blue grain in the gap; blue all around outside; the palm's warm layer thick, the eye wide. The lips are free",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "B9",
+      "name": "손을 떼면",
+      "readAloud": "다시 후우 불면서, 손을 천천히 떼 보세요. 점점 시원해져요.",
+      "captions": [
+        {
+          "text": "다시 후— 불면서,",
+          "at": {
+            "word": "다시"
+          }
+        },
+        {
+          "text": "손을 천천히 떼 보세요.",
+          "at": {
+            "word": "손을"
+          }
+        },
+        {
+          "text": "점점 시원해져요.",
+          "at": {
+            "word": "점점"
+          }
+        }
+      ],
+      "pauseAfter": 0.5,
+      "elements": [],
+      "cues": [
+        {
+          "at": {
+            "word": "다시"
+          },
+          "target": "try",
+          "action": "stop",
+          "speed": "fast",
+          "note": "'다시': the breath ends, the mouth shuts, the child breathes in; the hand stays at 1 cm"
+        },
+        {
+          "at": {
+            "word": "다시"
+          },
+          "target": "try",
+          "action": "camera",
+          "params": {
+            "x": 56.5,
+            "y": 17.4,
+            "zoom": 2.3
+          },
+          "speed": "base",
+          "note": "back to frame 0's camera"
+        },
+        {
+          "at": {
+            "word": "다시"
+          },
+          "target": "try",
+          "action": "pose",
+          "params": {
+            "eye": 1.1,
+            "brow": 0.6,
+            "rise": 0.1,
+            "joy": 0,
+            "nod": 0
+          },
+          "speed": "base",
+          "note": "frame 0's face"
+        },
+        {
+          "at": {
+            "word": "후우"
+          },
+          "target": "try",
+          "action": "blow",
+          "params": {
+            "mouth": "hoo"
+          },
+          "speed": "fast",
+          "note": "'후우': a second breath, onto the close hand, orange"
+        },
+        {
+          "at": {
+            "word": "천천히"
+          },
+          "target": "try",
+          "action": "hand",
+          "params": {
+            "to": 15
+          },
+          "until": {
+            "word": "시원해져요"
+          },
+          "note": "'천천히 떼 보세요': only the hand moves, about 2 s; the stream stays the same and is uncovered bit by bit, so what lands on the palm goes from orange to mostly blue"
+        },
+        {
+          "at": {
+            "word": "점점"
+          },
+          "target": "try",
+          "action": "warm",
+          "params": {
+            "to": 0.15
+          },
+          "until": {
+            "pause": true
+          },
+          "note": "'점점 시원해져요': the palm's warm layer thins as the blue arrives"
+        },
+        {
+          "at": {
+            "word": "시원해져요"
+          },
+          "target": "try",
+          "action": "pose",
+          "params": {
+            "brow": 0.75
+          },
+          "speed": "fast",
+          "note": "a small lift of the brow at the cool air; the eye stays open, as on frame 0"
+        },
+        {
+          "at": {
+            "pause": true
+          },
+          "target": "try",
+          "action": "setColor",
+          "params": {
+            "to": 0
+          },
+          "speed": "fast",
+          "note": "the mixed stream has stood at the hand through '시원해져요'; now the colors fade and the streaks of frame 0 are there"
+        },
+        {
+          "at": {
+            "pause": true
+          },
+          "target": "try",
+          "action": "pose",
+          "params": {
+            "eye": 1.1,
+            "brow": 0.6,
+            "rise": 0.1,
+            "joy": 0,
+            "nod": 0
+          },
+          "speed": "fast",
+          "note": "exactly frame 0's face"
+        }
+      ],
+      "endFrame": "Frame 0: same camera, light, face, pursed mouth, the hand at 15 cm, thin off-white streaks, no orange, no blue. Just before the pause: the stream orange at the lips and mostly blue at the palm",
+      "claims": [
+        "C3",
+        "C4",
+        "C6",
+        "C7"
+      ]
+    }
+  ]
+}
