@@ -1,0 +1,664 @@
+{
+ "storyboardSha256": "fda389f1d6619e314bdada10e6f08841f2eeae9dd68873b1f47b487ea48085ea",
+ "narrationSource": "take1@1.08.wav",
+ "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
+ "fps": 30,
+ "durationInFrames": 1252,
+ "beats": [
+  {
+   "id": "B1",
+   "startFrame": 0,
+   "endFrame": 69,
+   "pauseFrame": 56,
+   "captions": [
+    {
+     "word": "문만",
+     "frame": 1
+    }
+   ],
+   "cues": [
+    {
+     "target": "hook",
+     "action": "pose",
+     "word": "문만",
+     "frame": 1,
+     "untilFrame": 34
+    },
+    {
+     "target": "hook",
+     "action": "flinch",
+     "word": "찌릿할까요",
+     "frame": 34
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "startFrame": 70,
+   "endFrame": 137,
+   "pauseFrame": 113,
+   "captions": [
+    {
+     "word": "문까지",
+     "frame": 70
+    }
+   ],
+   "cues": [
+    {
+     "target": "hook",
+     "action": "camera",
+     "word": "문까지",
+     "frame": 70
+    },
+    {
+     "target": "hook",
+     "action": "setLight",
+     "word": "문까지",
+     "frame": 70
+    },
+    {
+     "target": "hook",
+     "action": "prints",
+     "word": "걸어왔으니까요",
+     "frame": 84
+    },
+    {
+     "target": "hook",
+     "action": "pose",
+     "pause": true,
+     "frame": 113
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "startFrame": 138,
+   "endFrame": 278,
+   "pauseFrame": 264,
+   "captions": [
+    {
+     "word": "신발과",
+     "frame": 138
+    },
+    {
+     "word": "두",
+     "frame": 175
+    },
+    {
+     "word": "떨어지기만",
+     "frame": 210
+    },
+    {
+     "word": "정전기가",
+     "frame": 236
+    }
+   ],
+   "cues": [
+    {
+     "target": "hook",
+     "action": "exit",
+     "word": "신발과",
+     "frame": 138
+    },
+    {
+     "target": "shoe",
+     "action": "appear",
+     "word": "신발과",
+     "frame": 138
+    },
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "신발과",
+     "frame": 138,
+     "untilFrame": 197
+    },
+    {
+     "target": "shoe",
+     "action": "pulse",
+     "word": "바닥처럼",
+     "frame": 153
+    },
+    {
+     "target": "shoe",
+     "action": "cross",
+     "word": "닿았다",
+     "frame": 197,
+     "untilFrame": 228
+    },
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "해도",
+     "frame": 228,
+     "untilFrame": 264
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "startFrame": 279,
+   "endFrame": 398,
+   "pauseFrame": 399,
+   "captions": [
+    {
+     "word": "닿을",
+     "frame": 279
+    },
+    {
+     "word": "떨어질",
+     "frame": 325
+    },
+    {
+     "word": "다",
+     "frame": 342
+    }
+   ],
+   "cues": [
+    {
+     "target": "shoe",
+     "action": "camera",
+     "word": "닿을",
+     "frame": 279,
+     "untilFrame": 366
+    },
+    {
+     "target": "shoe",
+     "action": "pulse",
+     "word": "넘어간",
+     "frame": 292
+    },
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "떨어질",
+     "frame": 325,
+     "untilFrame": 366
+    },
+    {
+     "target": "shoe",
+     "action": "goBack",
+     "word": "다",
+     "frame": 342
+    },
+    {
+     "target": "shoe",
+     "action": "goBack",
+     "word": "돌아오지는",
+     "frame": 350
+    },
+    {
+     "target": "shoe",
+     "action": "tryBack",
+     "word": "못하거든요",
+     "frame": 366
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "startFrame": 399,
+   "endFrame": 492,
+   "pauseFrame": 465,
+   "captions": [
+    {
+     "word": "그래서",
+     "frame": 399
+    },
+    {
+     "word": "한쪽은",
+     "frame": 433
+    }
+   ],
+   "cues": [
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "그래서",
+     "frame": 399,
+     "untilFrame": 465
+    },
+    {
+     "target": "shoe",
+     "action": "sign",
+     "word": "플러스",
+     "frame": 419
+    },
+    {
+     "target": "shoe",
+     "action": "sign",
+     "word": "마이너스가",
+     "frame": 446
+    },
+    {
+     "target": "shoe",
+     "action": "pulse",
+     "pause": true,
+     "frame": 465
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "startFrame": 493,
+   "endFrame": 572,
+   "pauseFrame": 546,
+   "captions": [
+    {
+     "word": "문지르면",
+     "frame": 493
+    },
+    {
+     "word": "생길",
+     "frame": 525
+    }
+   ],
+   "cues": [
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "문지르면",
+     "frame": 493
+    },
+    {
+     "target": "shoe",
+     "action": "camera",
+     "word": "문지르면",
+     "frame": 493
+    },
+    {
+     "target": "shoe",
+     "action": "slide",
+     "word": "더",
+     "frame": 515,
+     "untilFrame": 533
+    },
+    {
+     "target": "shoe",
+     "action": "cross",
+     "word": "더",
+     "frame": 515,
+     "untilFrame": 525
+    },
+    {
+     "target": "shoe",
+     "action": "setFoot",
+     "word": "뿐이에요",
+     "frame": 533
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "startFrame": 573,
+   "endFrame": 693,
+   "pauseFrame": 672,
+   "captions": [
+    {
+     "word": "걸을",
+     "frame": 573
+    },
+    {
+     "word": "신발이",
+     "frame": 592
+    },
+    {
+     "word": "몸에",
+     "frame": 641
+    }
+   ],
+   "cues": [
+    {
+     "target": "shoe",
+     "action": "exit",
+     "word": "걸을",
+     "frame": 573
+    },
+    {
+     "target": "walk1",
+     "action": "appear",
+     "word": "걸을",
+     "frame": 573
+    },
+    {
+     "target": "walk1",
+     "action": "walk",
+     "word": "걸을",
+     "frame": 573
+    },
+    {
+     "target": "walk1",
+     "action": "pulse",
+     "word": "쌓여요",
+     "frame": 662
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "startFrame": 694,
+   "endFrame": 837,
+   "pauseFrame": 811,
+   "captions": [
+    {
+     "word": "습한",
+     "frame": 694
+    },
+    {
+     "word": "전하가",
+     "frame": 713
+    },
+    {
+     "word": "건조한",
+     "frame": 755
+    },
+    {
+     "word": "몸에",
+     "frame": 787
+    }
+   ],
+   "cues": [
+    {
+     "target": "walk1",
+     "action": "exit",
+     "word": "습한",
+     "frame": 694
+    },
+    {
+     "target": "shoe2",
+     "action": "appear",
+     "word": "습한",
+     "frame": 694
+    },
+    {
+     "target": "shoe2",
+     "action": "leak",
+     "word": "전하가",
+     "frame": 713,
+     "untilFrame": 755
+    },
+    {
+     "target": "shoe2",
+     "action": "air",
+     "word": "건조한",
+     "frame": 755
+    },
+    {
+     "target": "shoe2",
+     "action": "wet",
+     "word": "건조한",
+     "frame": 755
+    },
+    {
+     "target": "shoe2",
+     "action": "pulse",
+     "word": "겨울엔",
+     "frame": 769
+    },
+    {
+     "target": "shoe2",
+     "action": "exit",
+     "word": "몸에",
+     "frame": 787
+    },
+    {
+     "target": "walk2",
+     "action": "appear",
+     "word": "몸에",
+     "frame": 787
+    },
+    {
+     "target": "walk2",
+     "action": "walk",
+     "word": "몸에",
+     "frame": 787
+    },
+    {
+     "target": "walk2",
+     "action": "pulse",
+     "pause": true,
+     "frame": 811
+    }
+   ]
+  },
+  {
+   "id": "B9",
+   "startFrame": 838,
+   "endFrame": 992,
+   "pauseFrame": 959,
+   "captions": [
+    {
+     "word": "손끝이",
+     "frame": 838
+    },
+    {
+     "word": "전하가",
+     "frame": 888
+    },
+    {
+     "word": "불꽃이",
+     "frame": 934
+    }
+   ],
+   "cues": [
+    {
+     "target": "walk2",
+     "action": "exit",
+     "word": "손끝이",
+     "frame": 838
+    },
+    {
+     "target": "touch",
+     "action": "appear",
+     "word": "손끝이",
+     "frame": 838
+    },
+    {
+     "target": "touch",
+     "action": "reach",
+     "word": "손끝이",
+     "frame": 838,
+     "untilFrame": 872
+    },
+    {
+     "target": "touch",
+     "action": "gather",
+     "word": "전하가",
+     "frame": 888,
+     "untilFrame": 934
+    },
+    {
+     "target": "touch",
+     "action": "spark",
+     "word": "불꽃이",
+     "frame": 934
+    },
+    {
+     "target": "touch",
+     "action": "discharge",
+     "word": "불꽃이",
+     "frame": 934,
+     "untilFrame": 949
+    },
+    {
+     "target": "touch",
+     "action": "flinch",
+     "word": "튀어요",
+     "frame": 949
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "startFrame": 993,
+   "endFrame": 1080,
+   "pauseFrame": 1070,
+   "captions": [
+    {
+     "word": "다음엔",
+     "frame": 993
+    },
+    {
+     "word": "손잡이에",
+     "frame": 1042
+    }
+   ],
+   "cues": [
+    {
+     "target": "touch",
+     "action": "exit",
+     "word": "다음엔",
+     "frame": 993
+    },
+    {
+     "target": "offer",
+     "action": "appear",
+     "word": "다음엔",
+     "frame": 993
+    },
+    {
+     "target": "offer",
+     "action": "pose",
+     "word": "다음엔",
+     "frame": 993,
+     "untilFrame": 1024
+    },
+    {
+     "target": "offer",
+     "action": "exit",
+     "word": "꼭",
+     "frame": 1024
+    },
+    {
+     "target": "key",
+     "action": "appear",
+     "word": "꼭",
+     "frame": 1024
+    },
+    {
+     "target": "key",
+     "action": "squeeze",
+     "word": "꼭",
+     "frame": 1024,
+     "untilFrame": 1042
+    },
+    {
+     "target": "key",
+     "action": "reach",
+     "word": "손잡이에",
+     "frame": 1042,
+     "untilFrame": 1060
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "startFrame": 1081,
+   "endFrame": 1251,
+   "pauseFrame": 1234,
+   "captions": [
+    {
+     "word": "불꽃은",
+     "frame": 1081
+    },
+    {
+     "word": "전하는",
+     "frame": 1132
+    },
+    {
+     "word": "넓게",
+     "frame": 1167
+    },
+    {
+     "word": "훨씬",
+     "frame": 1205
+    }
+   ],
+   "cues": [
+    {
+     "target": "key",
+     "action": "spread",
+     "word": "불꽃은",
+     "frame": 1081,
+     "untilFrame": 1100
+    },
+    {
+     "target": "key",
+     "action": "spark",
+     "word": "열쇠에서",
+     "frame": 1100
+    },
+    {
+     "target": "key",
+     "action": "discharge",
+     "word": "열쇠에서",
+     "frame": 1100
+    },
+    {
+     "target": "key",
+     "action": "exit",
+     "word": "전하는",
+     "frame": 1132
+    },
+    {
+     "target": "compare",
+     "action": "appear",
+     "word": "전하는",
+     "frame": 1132
+    },
+    {
+     "target": "compare",
+     "action": "camera",
+     "word": "전하는",
+     "frame": 1132,
+     "untilFrame": 1218
+    },
+    {
+     "target": "compare",
+     "action": "gather",
+     "word": "전하는",
+     "frame": 1132,
+     "untilFrame": 1146
+    },
+    {
+     "target": "compare",
+     "action": "hold",
+     "word": "쥔",
+     "frame": 1146,
+     "untilFrame": 1179
+    },
+    {
+     "target": "compare",
+     "action": "pass",
+     "word": "빠져나가서",
+     "frame": 1179,
+     "untilFrame": 1205
+    },
+    {
+     "target": "compare",
+     "action": "exit",
+     "word": "덜",
+     "frame": 1218
+    },
+    {
+     "target": "relief",
+     "action": "appear",
+     "word": "덜",
+     "frame": 1218
+    },
+    {
+     "target": "relief",
+     "action": "reach",
+     "word": "덜",
+     "frame": 1218
+    },
+    {
+     "target": "relief",
+     "action": "pose",
+     "word": "덜",
+     "frame": 1218
+    }
+   ]
+  }
+ ]
+}

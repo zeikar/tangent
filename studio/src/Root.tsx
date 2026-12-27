@@ -11,6 +11,7 @@ import { mirrorCues, mirrorLeftRight } from "./episodes/003-mirror-left-right";
 import { magentaCues, magentaRainbow } from "./episodes/004-magenta-rainbow";
 import { hilbertCues, hilbertHotel } from "./episodes/005-hilbert-hotel";
 import { zerosAndOnes, zerosCues } from "./episodes/006-zeros-and-ones";
+import { staticCues, staticElectricity } from "./episodes/007-static-electricity";
 import { MeasureTex, measureTexSchema } from "./probe/MeasureTex";
 import { episodeSchema } from "./storyboard/Episode";
 import { VIDEO } from "./style/theme";
@@ -78,6 +79,15 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={zerosAndOnes.calculateMetadata}
         defaultProps={{ showSafeArea: false }}
         durationInFrames={zerosCues.durationInFrames}
+        {...VIDEO}
+      />
+      <Composition
+        id="007-static-electricity"
+        component={staticElectricity.Component}
+        schema={episodeSchema}
+        calculateMetadata={staticElectricity.calculateMetadata}
+        defaultProps={{ showSafeArea: false }}
+        durationInFrames={staticCues.durationInFrames}
         {...VIDEO}
       />
       <Folder name="tools">

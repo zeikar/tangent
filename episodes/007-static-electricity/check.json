@@ -1,0 +1,814 @@
+{
+ "episode": "007-static-electricity",
+ "render": "render.mp4",
+ "renderSha256": "88695e575d51ccb661582294ea6721311e0f941bf2d5d35fc2a8547432395147",
+ "storyboardSha256": "fda389f1d6619e314bdada10e6f08841f2eeae9dd68873b1f47b487ea48085ea",
+ "studioSha256": "db6abdc97ab53558be80eb28506b6d7fc0ed802c13dfd3451afdf2145c3eab6e",
+ "verdict": "pass",
+ "counts": {
+  "fail": 0,
+  "warn": 1,
+  "pass": 17,
+  "skip": 4
+ },
+ "contactSheet": "check/sheet.png",
+ "checks": [
+  {
+   "id": "freshness",
+   "status": "pass",
+   "summary": "render.mp4, cues.json and the studio code all match this storyboard.json",
+   "cites": []
+  },
+  {
+   "id": "technical",
+   "status": "pass",
+   "summary": "1080×1920 yuv420p bt709 tv, 30 fps, 1252 frames (41.73 s); audio 48000 Hz, last 100 ms at -120 dBFS",
+   "cites": []
+  },
+  {
+   "id": "bounds",
+   "status": "skip",
+   "summary": "every frame is a full-frame picture that bleeds off the edges on purpose: see `seen`",
+   "cites": []
+  },
+  {
+   "id": "centering",
+   "status": "skip",
+   "summary": "B1 —, B2 —, B3 —, B4 —, B5 —, B6 —, B7 —, B8 —, B9 —, B10 —, B11 — (px off x 540: all ink / picture without edge labels; tolerance ±25; full-frame pictures are composed off center on purpose)",
+   "details": [
+    {
+     "beat": "B1",
+     "frame": 69,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B2",
+     "frame": 137,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B3",
+     "frame": 278,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B4",
+     "frame": 398,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B5",
+     "frame": 492,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B6",
+     "frame": 572,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B7",
+     "frame": 693,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B8",
+     "frame": 837,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B9",
+     "frame": 992,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B10",
+     "frame": 1080,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B11",
+     "frame": 1251,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "legibility",
+   "status": "pass",
+   "summary": "smallest glyph \"그\" 41.4 px in captions \"그래서 한쪽은 ,\" (floor 30 px, 29 text items)",
+   "details": [
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "그래서 한쪽은 ,",
+     "char": "그",
+     "height": 41.4,
+     "frame": 399
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "다음엔 열쇠를 꼭 쥐고,",
+     "char": "고",
+     "height": 42.2,
+     "frame": 993
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "불꽃은 열쇠에서 튀고,",
+     "char": "고",
+     "height": 42.2,
+     "frame": 1081
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "건조한 겨울엔",
+     "char": "조",
+     "height": 43.1,
+     "frame": 755
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "떨어지기만 해도",
+     "char": "도",
+     "height": 43.5,
+     "frame": 210
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "문지르면 더 많이",
+     "char": "르",
+     "height": 43.7,
+     "frame": 493
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "손잡이에 먼저 대 보세요.",
+     "char": "보",
+     "height": 43.7,
+     "frame": 1042
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "전하는 쥔 손으로",
+     "char": "로",
+     "height": 43.9,
+     "frame": 1132
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "문까지 걸어왔으니까요.",
+     "char": "으",
+     "height": 44.1,
+     "frame": 70
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "다 돌아오지는 못하거든요.",
+     "char": "오",
+     "height": 44.4,
+     "frame": 342
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "문만 열려는데 왜 찌릿할까요?",
+     "char": "요",
+     "height": 44.5,
+     "frame": 0
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "정전기가 생겨요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 236
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "한쪽은 가 돼요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 433
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "생길 뿐이에요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 525
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "몸에 전하가 쌓여요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 641
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "몸에 남아요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 787
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "불꽃이 튀어요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 934
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "훨씬 덜 아파요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 1205
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "두 물체가 닿았다",
+     "char": "두",
+     "height": 50.4,
+     "frame": 175
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "손끝이 손잡이에 닿기 직전,",
+     "char": "손",
+     "height": 50.9,
+     "frame": 838
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "overlaps",
+   "status": "pass",
+   "summary": "no text meets other text, lines, or a fill drawn over it (in or across elements); no entrance draws while an exit is still visible",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "labels",
+   "status": "skip",
+   "summary": "no edge label has another element's line nearby",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "captions",
+   "status": "pass",
+   "summary": "all 29 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone",
+   "details": [
+    {
+     "text": "문만 열려는데 왜 찌릿할까요?",
+     "from": 0,
+     "shown": 0,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "문까지 걸어왔으니까요.",
+     "from": 70,
+     "shown": 70,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "신발과 바닥처럼,",
+     "from": 138,
+     "shown": 138,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "두 물체가 닿았다",
+     "from": 175,
+     "shown": 175,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "떨어지기만 해도",
+     "from": 210,
+     "shown": 210,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "정전기가 생겨요.",
+     "from": 236,
+     "shown": 236,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "닿을 때 넘어간 전하가,",
+     "from": 279,
+     "shown": 279,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "떨어질 때",
+     "from": 325,
+     "shown": 325,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "다 돌아오지는 못하거든요.",
+     "from": 342,
+     "shown": 342,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "그래서 한쪽은 $+$,",
+     "from": 399,
+     "shown": 399,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "한쪽은 $-$가 돼요.",
+     "from": 433,
+     "shown": 433,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "문지르면 더 많이",
+     "from": 493,
+     "shown": 493,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "생길 뿐이에요.",
+     "from": 525,
+     "shown": 525,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "걸을 때마다",
+     "from": 573,
+     "shown": 573,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "신발이 닿았다 떨어지니까,",
+     "from": 592,
+     "shown": 592,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "몸에 전하가 쌓여요.",
+     "from": 641,
+     "shown": 641,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "습한 날엔",
+     "from": 694,
+     "shown": 694,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "전하가 새어 나가지만,",
+     "from": 713,
+     "shown": 713,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "건조한 겨울엔",
+     "from": 755,
+     "shown": 755,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "몸에 남아요.",
+     "from": 787,
+     "shown": 787,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "손끝이 손잡이에 닿기 직전,",
+     "from": 838,
+     "shown": 838,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "전하가 한꺼번에 빠져나가면서",
+     "from": 888,
+     "shown": 888,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "불꽃이 튀어요.",
+     "from": 934,
+     "shown": 934,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "다음엔 열쇠를 꼭 쥐고,",
+     "from": 993,
+     "shown": 993,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "손잡이에 먼저 대 보세요.",
+     "from": 1042,
+     "shown": 1042,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "불꽃은 열쇠에서 튀고,",
+     "from": 1081,
+     "shown": 1081,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "전하는 쥔 손으로",
+     "from": 1132,
+     "shown": 1132,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "넓게 빠져나가서,",
+     "from": 1167,
+     "shown": 1167,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "훨씬 덜 아파요.",
+     "from": 1205,
+     "shown": 1205,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "readable",
+   "status": "pass",
+   "summary": "every name and label stays fully visible at least 30 frames",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "reaction",
+   "status": "pass",
+   "summary": "B1 +0, B2 +0, B3 +0, B4 +1, B5 +1, B6 +1, B7 +0, B8 +0, B9 +0, B10 +0, B11 +1 (frames from each beat's first word to the first visible change; — = no cue on that word; limit 3)",
+   "details": [
+    {
+     "beat": "B1",
+     "frame": 1,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B2",
+     "frame": 70,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B3",
+     "frame": 138,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B4",
+     "frame": 279,
+     "hasCue": true,
+     "latency": 1,
+     "status": "pass"
+    },
+    {
+     "beat": "B5",
+     "frame": 399,
+     "hasCue": true,
+     "latency": 1,
+     "status": "pass"
+    },
+    {
+     "beat": "B6",
+     "frame": 493,
+     "hasCue": true,
+     "latency": 1,
+     "status": "pass"
+    },
+    {
+     "beat": "B7",
+     "frame": 573,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B8",
+     "frame": 694,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B9",
+     "frame": 838,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B10",
+     "frame": 993,
+     "hasCue": true,
+     "latency": 0,
+     "status": "pass"
+    },
+    {
+     "beat": "B11",
+     "frame": 1081,
+     "hasCue": true,
+     "latency": 1,
+     "status": "pass"
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "cues",
+   "status": "pass",
+   "summary": "every cue after a beat's first word shows a change within 5 frames",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "blank",
+   "status": "pass",
+   "summary": "the visual zone is never empty for more than 3 frames in a row",
+   "cites": []
+  },
+  {
+   "id": "shots",
+   "status": "pass",
+   "summary": "every frame draws exactly one full-frame picture",
+   "cites": []
+  },
+  {
+   "id": "seen",
+   "status": "warn",
+   "summary": "every must-see part (knob, face, hand, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk1's 0 after 16, walk1's 1 after 17, walk1's 2 after 29, walk2's 0 after 2, walk2's 1 after 17, walk2's 2 after 29",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "caption-ground",
+   "status": "pass",
+   "summary": "nothing lighter than gray 45 within 24 px of any caption",
+   "cites": []
+  },
+  {
+   "id": "still",
+   "status": "pass",
+   "summary": "the picture never stands still for more than 22 frames (from f1060; limit 36)",
+   "cites": []
+  },
+  {
+   "id": "spark",
+   "status": "pass",
+   "summary": "sparks on f0–41, f934–956, f1100–1120; at most 3 new shapes in one second (f0; limit 3)",
+   "cites": []
+  },
+  {
+   "id": "tiles",
+   "status": "pass",
+   "summary": "44 frames match their single stills in every 16 px block (within 13 levels; limit 24)",
+   "cites": []
+  },
+  {
+   "id": "loudness",
+   "status": "pass",
+   "summary": "-14.2 LUFS integrated (target -14 ±1), true peak -1.2 dBTP (max -1), range 2.9 LU",
+   "cites": []
+  },
+  {
+   "id": "av-sync",
+   "status": "pass",
+   "summary": "render audio is 0 ms off against narration.mp3 (limit ±20 ms)",
+   "cites": []
+  },
+  {
+   "id": "words",
+   "status": "pass",
+   "summary": "15 of 15 words after a pause start within 50 ms of an audible onset (widest \"떨어질\" at 10.84 s, +50 ms); limit ±200 ms",
+   "details": [
+    {
+     "word": "문만",
+     "start": 0.04,
+     "dev": -40
+    },
+    {
+     "word": "문까지",
+     "start": 2.34,
+     "dev": -10
+    },
+    {
+     "word": "신발과",
+     "start": 4.6,
+     "dev": -10
+    },
+    {
+     "word": "닿을",
+     "start": 9.3,
+     "dev": 0
+    },
+    {
+     "word": "떨어질",
+     "start": 10.84,
+     "dev": 50
+    },
+    {
+     "word": "그래서",
+     "start": 13.3,
+     "dev": 20
+    },
+    {
+     "word": "문지르면",
+     "start": 16.42,
+     "dev": -20
+    },
+    {
+     "word": "걸을",
+     "start": 19.1,
+     "dev": 0
+    },
+    {
+     "word": "습한",
+     "start": 23.14,
+     "dev": -30
+    },
+    {
+     "word": "건조한",
+     "start": 25.16,
+     "dev": -30
+    },
+    {
+     "word": "손끝이",
+     "start": 27.92,
+     "dev": -10
+    },
+    {
+     "word": "다음엔",
+     "start": 33.1,
+     "dev": 10
+    },
+    {
+     "word": "불꽃은",
+     "start": 36.04,
+     "dev": 0
+    },
+    {
+     "word": "전하는",
+     "start": 37.74,
+     "dev": 20
+    },
+    {
+     "word": "훨씬",
+     "start": 40.18,
+     "dev": 10
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "loop",
+   "status": "skip",
+   "summary": "the storyboard promises no loop (no \"loop\": true)",
+   "cites": []
+  }
+ ]
+}
