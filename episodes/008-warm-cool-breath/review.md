@@ -1,5 +1,80 @@
 # Review · 008-warm-cool-breath
 
+## Round 2 · 2026-12-27
+
+**Verdict: fix then ship.** One small fix (r2#1), new in this render. r1#1–7 are all
+fixed, the new framing holds, and 007 is untouched. r1#8 is still with the human.
+
+Full pass on render `5b1d248c…`: 43.40 s, 1302 frames, uncommitted on top of 829b4fb.
+The art is the drawing reviewer's. Evidence is in `review/r2/`.
+
+- **check-render:** 0 fail, 1 warn, 17 pass, 4 skip. The warn is judged below.
+
+### Fix
+
+#### 1. Every "후": breath grains lie on the lips
+
+In round 1 the lips cut off the grains still in the mouth. Now those grains are drawn
+over the face, so one or two dots sit on the lips. In B8's close-up it shows: in 54 of
+the 106 frames f1044–1149 there is a clear orange spot, up to about 18 px wide, on the
+lip or the skin behind it (f1050, f1080, f1125). It looks like a mark on the lip and
+blurs the pursed mouth. In B7 the off-white grains lighten the lower lip (f1000). In
+the wider shots the dots are about 10 px (f230, f480, f611). The spec keeps orange off
+the palm because it looked like blood; the same holds here.
+(`lips.png`, `lips-round1.png` for comparison)
+
+Cause: `Blower` no longer draws the grains behind the lips first, and `Breath` lets
+them come up between x −15 and −4, which is still behind the pursed lips' front. That
+suits the open mouth, not the pursed one. Fix: for "후", show a grain only from x 0 on,
+or draw those behind the lips before the child again.
+
+### Round 1's issues
+
+| Issue | Now |
+|---|---|
+| r1#1 air short of the palm | Fixed. Median gap at mid-palm 14–19 px in B4 (was 36–42), 8–11 px in B5 (21–33), 1 px in B6 (34–40), and in each sampled frame some grains touch. (`b4-at-hand.png`) |
+| r1#2 blue on the hand | Fixed. None on any frame f1150–1295, none in B3–B8 sampled every 8 frames. (`b9-hand.png`) |
+| r1#3 "대부분" too orange | Fixed. Near the palm orange is 21% of the painted pixels on the axis (was 41%), at most 39% on one frame. The swell at f455–460 now shows. |
+| r1#4 blue in the open mouth | Fixed. (`b6-mouth.png`) |
+| r1#5 dark hole | Fixed. By f652 the space holds as much blue as at the start of B3. |
+| r1#6 late warmth | Fixed. The spot is full at f780, on "따뜻하죠". |
+| r1#7 heat lines | Fixed. They leave upward, clear of the orange, and the first is whole before the camera pulls back at f579. (`b5-heat.png`) |
+
+On r1#3, the paint now shows a little less orange than the 31% research gives for the
+middle of the stream, and about its 21% average for the whole stream. "대부분" is true
+either way.
+
+### Checked and fine
+
+- **Warn, four late `warm` cues:** accepted. B5 lands on "열을", B6 is full on its word,
+  B8 is full by f1046 while "따뜻하죠" is spoken, and B9 is a slow fade by design.
+- **B9's hand:** it eases off from "손을" (f1198), moves visibly from about f1218
+  ("떼" is at f1229), and has all but arrived by f1274. The mixed stream stands at the
+  far hand for about 0.4 s before the color fades at f1287, as "시원해져요" ends. The
+  warm spot is gone by about f1275.
+- **007:** I rendered all 1,252 frames with the code from before 008 (a4bfc40) and with
+  the current code. Every frame is identical.
+- **Warm spot:** soft, no rings or steps, in the render as in lossless stills. The bands
+  in some of my contact sheets come from the sheets' palette. (`warm-spot.png`)
+- **B7:** "약 1 cm" and the marks at lips and palm are on screen from f907 on and clear
+  of everything. The gap stays open.
+- **B8:** no blue between lips and palm. The wide eye, raised brow and warm palm come
+  together on the word.
+- **Audio:** identical to round 1, sample for sample, so are the captions and the
+  transcript. Loudness, sync and word timing pass.
+- **Facts:** `verify.py` passes. No claim or number on screen has changed. The poster
+  unit tests pass (26).
+- **Loop:** lossless stills of f0 and f1301 differ in 24 pixels, by at most 22 levels;
+  325 in the video (limit 500).
+- **End frames:** all nine match the updated storyboard, apart from r2#1.
+
+### What the instructions should have said
+
+- Grains over the face are a layer mistake like grains over the hand. One test for both
+  would have caught this.
+- Say how to check a shared-code change against an older episode: render it whole with
+  the old and the new code and compare frame hashes. It took about a minute.
+
 ## Round 1 · 2026-12-27
 
 **Verdict: fix then ship.** Facts, narration, captions, timing and the loop hold.
