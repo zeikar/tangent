@@ -189,7 +189,8 @@ Stage numbers follow the `episode` runbook.
 - **Each approved episode gets a GitHub Release** tagged with its slug, at the
   commit that produced the cut: the final video, the original TTS take (FLAC,
   lossless), and the mixed narration. That is the exact-media backup; git
-  stays text-only. The approved video is also copied to `publish/` for upload.
+  stays text-only. The approved video is also copied to `publish/` for upload,
+  which the `upload` skill does through YouTube Studio.
   After upload, the YouTube URL goes into the episode's `publish.md` and the
   release notes.
 

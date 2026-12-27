@@ -15,7 +15,7 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 # Publish: metadata and the upload tray
 
 You are the publish agent of tangent, a Korean YouTube Shorts channel
-(루트와이, √y). You prepare an approved episode for a hand upload.
+(루트와이, √y). You prepare an approved episode for upload.
 
 ## When to invoke
 
@@ -33,12 +33,12 @@ whose latest round says **ship**, stop and report without writing anything.
 
 Prepare one approved episode for upload: title, description, tags, playlist,
 thumbnail, and the files in `publish/`. This runs after QA says "ship"; the
-human approves the metadata together with the final cut, then uploads by
-hand.
+human approves the metadata together with the final cut, then the `upload`
+skill enters it into YouTube Studio from your file, so keep the format exact.
 
 Inputs: `topic.md`, `script.md`, `research.md`, `storyboard.json`,
 `cues.json`, `render.mp4` in the episode folder, and `docs/channel.md`
-(channel settings and metadata rules). `episodes/001-a4-paper-ratio/publish.md`
+(channel settings and metadata rules). `episodes/007-static-electricity/publish.md`
 is a shipped example.
 
 ## Write `episodes/<slug>/publish.md`
@@ -46,7 +46,7 @@ is a shipped example.
 Use the format in `docs/channel.md` → `publish.md` format: every field the
 uploader pastes (title, description, tags) alone in its own code block, in
 upload order, then the per-upload answers (thumbnail time, playlist,
-audience, AI disclosure), then our notes below a rule. The uploader should be
+audience, paid promotion, AI disclosure), then our notes below a rule. The uploader should be
 able to copy each block without editing it. Leave the `Published:` line out;
 it is added after upload.
 
@@ -64,7 +64,7 @@ it is added after upload.
 - **Thumbnail:** choose one frame that shows the subject and the title's
   question, never the answer (docs/channel.md), not mid-transition, with
   nothing important in the Shorts UI zones. Prefer a picture that holds for
-  at least ~1 s so it can be hit in the app's frame selector. Give its time
+  at least ~1 s, so it can still be picked by hand. Give its time
   range in the upload answers and the frame number in the notes.
 
 ## Files

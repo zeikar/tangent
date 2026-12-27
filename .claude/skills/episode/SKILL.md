@@ -232,8 +232,8 @@ These steps are outward-facing: ask before pushing or creating the release.
   original take as FLAC (`ffmpeg -i $ep/take<N>.wav $ep/take<N>.flac`), and
   `narration.mp3`, with rebuild steps in the notes (FLAC → WAV → atempo →
   build-cues → render.mts), as in release `001-a4-paper-ratio`.
-- The human uploads by hand (docs/channel.md has the upload defaults). After
-  upload, add `Published: <URL> (<date>)` under the title in `publish.md` and
+- Upload with the `upload` skill: private first, public on the human's
+  second yes. After it's public, add `Published: <URL> (<date>)` under the title in `publish.md` and
   `**Watch:** <URL>` at the top of the release notes. Commit and push.
 
 ## Going back

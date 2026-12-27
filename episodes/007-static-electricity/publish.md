@@ -53,6 +53,7 @@ Video: `publish/007-static-electricity.mp4` · Thumbnail: `publish/007-static-el
 - Thumbnail: 0:00.9 (anywhere in 0.0–1.0 s), 문 쪽으로 몸을 기울인 아이의 놀란 얼굴, 손끝과 문손잡이 사이의 불꽃, 자막 "문만 열려는데 왜 찌릿할까요?", 번쩍하며 눈을 감기(1.13초부터) 전
 - Playlist: 전기 이야기
 - Audience: No, it's not made for kids (아니요, 아동용이 아닙니다)
+- Paid promotion: No (아니요)
 - Altered or synthetic content: No (아니요)
 - Everything else: the upload defaults
 

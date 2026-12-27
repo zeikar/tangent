@@ -89,9 +89,11 @@ Not used yet. Videos uploaded through `videos.insert` from an API project
 that hasn't passed YouTube's audit are locked private, can't be made public,
 and can't be appealed; they must be re-uploaded
 ([docs](https://developers.google.com/youtube/v3/docs/videos/insert),
-[help](https://support.google.com/youtube/answer/7300965?hl=en)). If manual
-entry becomes a chore, the cheaper path is to upload the file in Studio and
-fill the metadata with `videos.update`, which the lock doesn't affect.
+[help](https://support.google.com/youtube/answer/7300965?hl=en)). The
+`upload` skill drives Studio in the human's Chrome instead (since 007). If
+Studio's pages change too often for it, the next cheapest path is to upload
+the file in Studio and fill the metadata with `videos.update`, which the lock
+doesn't affect.
 
 ## Per-episode metadata
 
@@ -140,15 +142,17 @@ fill the metadata with `videos.update`, which the lock doesn't affect.
   whose theme has no playlist goes in none, and publish.md names its theme
   in the notes.
 - **Thumbnail:** a frame that shows the subject and the title's question, not
-  the answer, holding for at least ~1 s. Until custom Shorts thumbnails are
-  available to the channel, pick that frame in the mobile app's frame
-  selector.
+  the answer, holding for at least ~1 s. The `upload` skill uploads the exact
+  PNG in Studio; the time range is for picking the frame by hand if that
+  ever fails.
 
 ## `publish.md` format
 
 Copy-ready: every field the uploader pastes is alone in its own code block, in
 upload order, and nothing else is inside those blocks. Notes for us (reasons,
-the claim map) go below a rule at the end.
+the claim map) go below a rule at the end. The `upload` skill reads the three
+blocks and the Playlist, Audience, Paid promotion and Altered lines, so keep
+their labels, and start the last three with Yes or No.
 
 ````markdown
 # <NNN> · <title>
@@ -174,8 +178,9 @@ Video: `publish/<slug>.mp4` · Thumbnail: `publish/<slug>.thumb.png`
 
 ## When uploading
 - Thumbnail: <m:ss.s> (anywhere in <start>–<end> s), <what it shows>
-- Playlist: <playlist>
+- Playlist: <playlist>, `<playlist> (new: create it with this upload)`, or none
 - Audience: No, it's not made for kids (아니요, 아동용이 아닙니다)
+- Paid promotion: No (아니요)
 - Altered or synthetic content: No (아니요)
 - Everything else: the upload defaults
 

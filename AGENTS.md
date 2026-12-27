@@ -28,5 +28,7 @@ Directories get created when they first have content.
 - `.claude/agents/`: one agent per stage, `tangent-<stage>` (see
   decisions.md → Agents).
 - `.claude/skills/episode/`: the orchestrator's runbook.
+- `.claude/skills/upload/`: puts an approved episode on YouTube through
+  Studio in the human's Chrome.
 - `docs/korean.md`: the channel's Korean wording rules, on top of the
   global `korean-polish` skill (which writes and polishes what the human posts).
