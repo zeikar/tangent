@@ -19,3 +19,9 @@
   (which read as blood), no solid orange mass, and a wider framing that shows
   the hair and ear. The whole-scene mockup should have come before the first
   finished shot; only the hand and mouths had one.
+- 2026-12-27 · first look · the child looks ugly in close-up, the hair most
+  of all: 007's child was drawn to be seen small. The head is redrawn from
+  mockups: a rounder face with a brow and a lit eye, and short natural hair
+  with a side-swept fringe (the human liked it and the bowl cut; the
+  orchestrator chose between the two). No note on flow or pace. Fix round 1
+  combines this with QA round 1, the drawing review and the cut critique.
