@@ -14,6 +14,7 @@ import {
 } from "./body";
 import { Cuff, handShapes, JointHand } from "./jointHand";
 import { through } from "./motion";
+import { Lips, softHead } from "./softHead";
 import {
   add,
   clamp,
@@ -39,16 +40,14 @@ export const GROUND = { n: 7, f: -8 } as const; // the floor line each foot stan
 export type Look = {
   key?: boolean; // in the far hand
   flash?: number; // 0..1 a spark's light on whatever faces the door
-  lips?: Lips; // a mouth on the profile's outline, instead of the one on the cheek
+  lips?: Lips; // the close-ups' head, with this mouth (softHead.tsx)
 };
-// How much of each mouth it is; what is left to 1 is shut.
-export type Lips = { hoo: number; haa: number };
 
 const rot = (rad: number, [x, y]: P): P => [
   Math.cos(rad) * x - Math.sin(rad) * y,
   Math.sin(rad) * x + Math.cos(rad) * y,
 ];
-type Coat = {
+export type Coat = {
   d: string;
   fill: string;
   rim?: boolean | number; // a number: how strong
@@ -352,21 +351,6 @@ const FACE = trace(
   [308, 760],
   [302, 690],
 );
-// The same profile with a mouth in its outline, from under the nose to under the
-// chin, point for point alike so that they morph: shut; lips pushed out into a
-// small spout; the jaw dropped, a wide opening cut into the face.
-// prettier-ignore
-const LIPS = {
-  shut: trace([545, 638], [549, 650], [553, 659], [552, 666], [548, 670], [540, 672], [534, 673], [532, 674], [535, 676], [541, 676], [549, 677], [551, 684], [546, 693], [538, 706], [519, 726], [500, 737], [460, 750]),
-  hoo: trace([544, 636], [547, 650], [550, 663], [557, 673], [567, 676], [573, 681], [572, 688], [566, 691], [566, 699], [572, 702], [572, 709], [565, 714], [554, 715], [543, 720], [526, 738], [502, 748], [460, 756]),
-  haa: trace([546, 640], [552, 652], [558, 662], [557, 670], [546, 674], [524, 678], [508, 690], [504, 704], [512, 716], [530, 722], [543, 730], [541, 739], [535, 749], [526, 758], [512, 767], [491, 775], [460, 780]),
-};
-const profile = ({ hoo, haa }: Lips): P[] => [
-  ...FACE.slice(0, 8),
-  ...LIPS.shut.map((p, i): P => add(mul(p, 1 - hoo - haa), add(mul(LIPS.hoo[i], hoo), mul(LIPS.haa[i], haa)))),
-  ...FACE.slice(-3),
-];
-export const LIPS_AT: P = [149.5, -45]; // the opening's middle, at the front of the pushed-out lips, their rim included
 const CORE = trace(
   [505, 487],
   [475, 480],
@@ -579,7 +563,6 @@ const arch = (
 ];
 const headCoats = (
   p: Pose,
-  lips?: Lips,
 ): {
   hair: Coat[];
   face: Coat[];
@@ -732,9 +715,8 @@ const headCoats = (
   return {
     hair,
     front,
-    face: [{ d: shape(lips ? profile(lips) : FACE), fill: c.skin, rim: true, see: lips ? undefined : "face" }],
-    // so close up the head runs out of the frame, and it is the eye that must be seen
-    features: lips ? [{ ...eyeAt(94, 21), see: "eye" }] : [eyeAt(94 + 5 * look, 21 - 7 * look), mouthAt(99, -45)],
+    face: [{ d: shape(FACE), fill: c.skin, rim: true, see: "face" }],
+    features: [eyeAt(94 + 5 * look, 21 - 7 * look), mouthAt(99, -45)],
     ear: [{ d: shape(EAR), fill: c.skin }],
   };
 };
@@ -791,7 +773,7 @@ export const Child: React.FC<{
   const legs = [...legCoats(pose, "f", dim), ...legCoats(pose, "n", dim)];
   const sleeve = { f: sleeveCoat(pose, "f"), n: sleeveCoat(pose, "n") };
   const flash = look.flash ?? 0;
-  const head = headCoats(pose, look.lips);
+  const head = look.lips ? { ...softHead(pose, look.lips, headMap(pose).X), front: false } : headCoats(pose);
   const sweater = sweaterCoat(pose);
   const collar = collarCoat(pose);
   const hairs = (dx: number, dy: number, fill: string) =>

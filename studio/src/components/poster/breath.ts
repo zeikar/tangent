@@ -1,10 +1,10 @@
 import { Action, ElementTimeline, lerp, phase } from "../../storyboard/timeline";
 import { Performance, idle, perform, Plant, scoreKit } from "./body";
-import { Lips } from "./child";
 import { SHAPES } from "./jointHand";
 import { hill, make, smooth01, timeOf, Track } from "./motion";
 import { clamp } from "./kit";
 import { opensAt } from "./shot";
+import { Lips } from "./softHead";
 
 // The child who blows on their own hand, close up: they stand and breathe, and
 // nothing of them moves but the mouth, the face and, before a breath, the chest.
@@ -24,7 +24,7 @@ export const mouthOf = (name: unknown, id: string): Mouth => {
   if (typeof name !== "string" || !Object.hasOwn(LIPS, name)) throw new Error(`BreathStage ${id}: no mouth "${name}" (it has ${Object.keys(LIPS).join(", ")})`);
   return name as Mouth;
 };
-const MOUTH_TAKES = 4; // frames
+const MOUTH_TAKES = 4; // frames; done one before the breath is out
 
 // The frame a breath stops on: `lead` frames before its word.
 export const stopsAt = (a: Action) => a.from - (a.params.lead ?? 0);
@@ -32,7 +32,7 @@ export const lipsAt = (el: ElementTimeline, frame: number): Lips => {
   let now = LIPS[mouthOf(el.spec.props.mouth, el.spec.id)];
   for (const a of el.actions) {
     if (a.action !== "blow" && a.action !== "stop") continue;
-    const from = a.action === "stop" ? stopsAt(a) : a.from - 2; // open by the time the breath is out
+    const from = a.action === "stop" ? stopsAt(a) : a.from - 1 - MOUTH_TAKES;
     if (frame < from) break;
     const to = LIPS[a.action === "stop" ? "shut" : mouthOf(a.params.mouth, el.spec.id)];
     const e = smooth01((frame - from) / MOUTH_TAKES);

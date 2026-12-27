@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import storyboard from "../../../../episodes/008-warm-cool-breath/storyboard.json";
 import cues from "../../../../episodes/008-warm-cool-breath/cues.json";
 import { resolveTimeline } from "../../storyboard/timeline";
-import { AirView, CM, Grain, halfAt, JETS, solveAir } from "./air";
+import { AirView, CM, Grain, halfAt, JETS, LEAN, solveAir } from "./air";
 import { breathAt } from "./BreathStage";
+import { palmEdge } from "./hands";
 
 // Episode 008's own shots: what reaches the hand is counted, since the count is
 // the explanation (research.md C3, C5, C7).
@@ -42,6 +43,32 @@ describe("what reaches the hand", () => {
 });
 
 describe("the breath's shot", () => {
+  // how far off the hand's edge a grain's own edge is, in the hand's units
+  const off = (g: Grain, hx: number) => {
+    const [dx, y, r] = [g.at[0] - hx, g.at[1], (LEAN * Math.PI) / 180];
+    return palmEdge(y * Math.cos(r) - dx * Math.sin(r)) - dx * Math.cos(r) - y * Math.sin(r) - 3 * g.s;
+  };
+  it("lands on the palm and never goes over it", () => {
+    for (const [id, from, to] of [["lane", 410, 624], ["lane", 760, 819], ["try", 945, 1290]] as const) {
+      const el = shot(id);
+      const near: number[] = [];
+      for (let f = from; f < to; f += 2) {
+        const v = breathAt(el, f)!;
+        const offs = v.air.air.filter((g) => g.s > 0.3).map((g) => off(g, v.hand));
+        if (!offs.length) continue;
+        expect(Math.min(...offs)).toBeGreaterThan(-0.3);
+        near.push(Math.min(...offs));
+      }
+      expect(near.sort((a, b) => a - b)[near.length >> 1]).toBeLessThan(2.5);
+    }
+  });
+  it("has none of the room's air in the open mouth", () => {
+    const el = shot("lane");
+    for (let f = 645; f < 819; f += 3) {
+      const { room, air } = breathAt(el, f)!.air;
+      expect([...room, ...air].filter((g) => g.blue && g.at[0] > -40 && g.at[0] < 4 && Math.abs(g.at[1]) < 16)).toEqual([]);
+    }
+  });
   it("ends on the very grains and the pose the short opens on", () => {
     const last = cues.durationInFrames - 1;
     const [first, end] = [breathAt(shot("blow"), 0)!, breathAt({ ...shot("try"), end: last + 1 }, last)!];

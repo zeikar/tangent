@@ -43,16 +43,19 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   swing after the child is the score's `swing`: half and once in a shot that
   explains, in full only for a peak.
   The reusable layer is `kit`, `motion`, `body` (with `child`, `jointHand`),
-  `light`, `figure`, the close-ups' `hands` (pointing, round a key, the open
-  palm), `shoe` and `key`, `signs` and the set pieces in `set`. The whole shots
+  `softHead`, `light`, `figure`, the close-ups' `hands` (pointing, round a key,
+  the open palm), `shoe` and `key`, `signs` and the set pieces in `set`. The whole shots
   belong to their episodes, `Breath*` to 008 and the rest to 007, and so do
   `walk`, `hook` and `tread`, which act in 007's: a new episode writes its own
   from that layer.
   In 008 `air` moves the breath and the room's air as counted grains, step by
   step from the shot's first frame, once per shot; `breath` holds the mouth and
   the body behind it. The count is the explanation, so `breath.test.ts` holds
-  the breath's share at the hand to the research, and the loop's last frame to
-  its first.
+  the breath's share at the hand to the research, the grains off the hand, and
+  the loop's last frame to its first. `softHead` is the head for a close-up,
+  worn when `Child` gets `lips`: a natural short cut (one swappable shape),
+  brow, tall eye, and a mouth on the profile. The older head in `child` is for
+  wide shots; close up its hair is a comb of lobes.
 - `src/probe/`: with the `probe` prop, a composition logs what every frame
   draws (lines, fills, text ink, glyph heights) for `check-render` and
   `measure-tex`; the player marks elements `data-el`, text items `data-text`.

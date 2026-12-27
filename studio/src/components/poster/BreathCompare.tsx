@@ -64,7 +64,7 @@ export const breathsAt = (el: ElementTimeline, frame: number): CompareView | nul
 };
 
 // A slanted bar of night parts the two, as in TouchCompare.
-const BAR = { left: 772, right: 728, half: 14 };
+const BAR = { left: 694, right: 650, half: 14 };
 const HALVES: P[][] = [
   [[0, 0], [VIDEO.width, 0], [VIDEO.width, BAR.right - BAR.half], [0, BAR.left - BAR.half]],
   [[0, BAR.left + BAR.half], [VIDEO.width, BAR.right + BAR.half], [VIDEO.width, VIDEO.height], [0, VIDEO.height]],
@@ -87,7 +87,7 @@ export const BreathCompare: React.FC<{ el: ElementTimeline; scene: Scene }> = ({
             <g opacity={0.999}>
               <View cam={cam}>
                 <path d={poly(v.light)} fill={c.light} />
-                <Blower pose={v.pose} lips={{ hoo: jet === "hoo" ? 1 : 0, haa: jet === "haa" ? 1 : 0 }} color={v.color} air={air} plain={air} rim={rimAt(cam)} />
+                <Blower pose={v.pose} lips={{ hoo: jet === "hoo" ? 1 : 0, haa: jet === "haa" ? 1 : 0 }} rim={rimAt(cam)} />
                 <Breath color={v.color} air={air} plain={air} />
               </View>
             </g>

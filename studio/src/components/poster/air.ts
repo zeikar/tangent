@@ -1,5 +1,6 @@
 import { Action, ElementTimeline, lerp } from "../../storyboard/timeline";
 import { Mouth, mouthOf, stopsAt } from "./breath";
+import { palmEdge } from "./hands";
 import { add, clamp, mul, P, ramp, rng, ss } from "./kit";
 import { through } from "./motion";
 import { opensAt } from "./shot";
@@ -32,13 +33,13 @@ type JetSpec = {
   hump: number; // 0..1 how much its own grains keep to the middle
   long: number; // how much a grain is drawn out along its way, per unit of speed
   inside: number; // how far behind the lips its grains set out
-  small: number; // a grain's size there; it has its full one 6 cm further
+  size: [number, number, number]; // its own grains': at the lips, 6 cm further, at 15 cm, where the paint has to say what the count does
   sway: number; // how far the body as a whole rolls from side to side
   roll: [number, number]; // that roll's length and its period, both in frames of the breath
 };
 export const JETS: Record<Jet, JetSpec> = {
-  hoo: { w: CM, core: 2.5 * CM, u: 7.6, fade: 400, flux: 3.7, taken: 3, pull: 3.4, hump: 0.25, long: 0.04, inside: 6, small: 0.72, sway: 1.6, roll: [7, 10] },
-  haa: { w: 3.5 * CM, core: 9 * CM, u: 2.75, fade: 300, flux: 2.7, taken: 0.55, pull: 1.4, hump: 1, long: 0, inside: 30, small: 0.72, sway: 8, roll: [26, 38] },
+  hoo: { w: CM, core: 2.5 * CM, u: 7.6, fade: 400, flux: 3.7, taken: 3, pull: 3.4, hump: 0.25, long: 0.04, inside: 6, size: [0.72, 0.88, 0.74], sway: 1.6, roll: [7, 10] },
+  haa: { w: 3.5 * CM, core: 9 * CM, u: 2.75, fade: 300, flux: 2.7, taken: 0.55, pull: 1.4, hump: 1, long: 0, inside: 30, size: [0.72, 0.92, 0.92], sway: 8, roll: [26, 38] },
 };
 export const halfAt = (j: JetSpec, x: number) => j.w / 2 + Math.max(0, x) * SPREAD;
 const speedAt = (j: JetSpec, x: number) => j.u / (1 + Math.max(0, x) / j.fade);
@@ -83,13 +84,18 @@ export const breathsOf = (el: ElementTimeline): Breath[] => {
 
 // ---------------------------------------------------------------- the hand in its way
 
-// The palm as the air meets it: a straight face leaning back from the mouth.
+// The palm as the air meets it: its edge (hands.tsx), leaning back from the mouth.
 export const LEAN = 8; // degrees
 const RAD = (LEAN * Math.PI) / 180;
 const UP: P = [Math.sin(RAD), -Math.cos(RAD)]; // along the fingers
 const IN: P = [Math.cos(RAD), Math.sin(RAD)]; // into the palm
 const TIPS = 84; // the air lets go of the hand a little before the fingertips...
 const WRIST = -50; // ...and before the cuff
+// How far in front of the skin a point is, the hand's edge at `hx`.
+const beforePalm = ([x, y]: P, hx: number) => palmEdge(y * IN[0] - (x - hx) * IN[1]) - ((x - hx) * IN[0] + y * IN[1]);
+// None is ever drawn over the hand.
+const offPalm = (p: P, hx: number, r: number): P => add(p, [Math.min(0, beforePalm(p, hx) - r), 0]);
+const sizeOf = (j: JetSpec, x: number) => (x < 6 * CM ? lerp(j.size[0], j.size[1], ramp(x, 0, 6 * CM)) : lerp(j.size[1], j.size[2], ramp(x, 6 * CM, 14 * CM)));
 
 // ---------------------------------------------------------------- the grains
 
@@ -114,7 +120,7 @@ type G = {
   across: number; // its place across the jet, -1..1, once inside
   goal: number; // where across it is going
   inside: boolean;
-  off: number; // how deep over the palm it runs
+  off: number; // how far in front of the skin it runs along
   way: number; // along the palm: +1 up, -1 down, 0 not there yet
   grown: number;
   gone: number; // 0..1
@@ -163,9 +169,10 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
   const roomOn = el.spec.props.room !== false;
   const dice = rng(29);
   const sized = () => 0.76 + 0.44 * dice();
-  const own = () => ({ off: -7 + 8 * dice(), stays: 9 + 46 * dice() ** 1.6, size: sized(), sway: dice() * 6.28 });
+  const own = () => ({ off: 3.5 * dice() ** 2, stays: 9 + 46 * dice() ** 1.6, size: sized(), sway: dice() * 6.28 });
   const [evenV, evenX, evenB] = [even(0.6180339887), even(0.7548776662), even(0.569840291)]; // unlike, or where a grain comes in would settle where it goes
-  const homes = roomOn ? spread().map((p) => ({ p, there: 1, wait: 0, turn: dice() * 6.28, size: sized() })) : [];
+  // none in an open mouth or standing in a breath as it comes out
+  const homes = roomOn ? spread().filter(([x, y]) => x < -45 || x > 16 || Math.abs(y) > 24).map((p) => ({ p, there: 1, wait: 0, turn: dice() * 6.28, size: sized() })) : [];
   let grains: G[] = [];
   const owed = breaths.map(() => [0, 0]);
   const reachOf = (b: Breath, f: number): [number, number] | null => {
@@ -196,7 +203,7 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
         for (; owed[i][0] >= 1; owed[i][0]--) blown(-j.inside + j.u * dc * dice());
       } else for (const g of grains) if (g.b === i && !g.blue && g.x < 0) g.gone = 1; // the lips are shut
       // the room's air it takes along, over its whole length in front of the hand
-      const [x0, x1] = [Math.max(7, tail), Math.min(hx - 6, front)];
+      const [x0, x1] = [Math.max(16, tail), Math.min(hx - 6, front)];
       if (x1 > x0 && roomOn) {
         const per = (j.flux * j.taken) / (15 * CM - 14); // blue a unit of length
         owed[i][1] += per * (x1 - x0) * dc * (1 + 0.35 * drawn);
@@ -222,7 +229,7 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
       breaths.forEach((b, k) => {
         const r = reachOf(b, f);
         // not all as the front comes by, or it would push a wall of them ahead
-        if (r && x > Math.max(2, r[0]) && x < Math.min(hx + 4, r[1] - 5 * h.turn) && Math.abs(y) - halfAt(JETS[b.jet], x) < BAND * 0.8) i = k;
+        if (r && x > Math.max(2, r[0]) && beforePalm(h.p, hx) > 3 && x < r[1] - 5 * h.turn && Math.abs(y) - halfAt(JETS[b.jet], x) < BAND * 0.8) i = k;
       });
       const inHand = Math.abs(y) < 120 && x > hx - 8 && breaths.some((b) => f >= b.from && f <= b.stop + 30);
       if (i >= 0 && h.there > 0) {
@@ -234,10 +241,10 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
           goal: breaths[i].jet === "haa" ? side * q ** 1.5 : (2 * q - 1) * 0.8,
         });
       }
-      if (i >= 0) [h.there, h.wait] = [0, 4 + 14 * dice()];
+      if (i >= 0) [h.there, h.wait] = [0, 5 * dice()];
       else if (inHand && h.there < 1) h.wait = Math.max(h.wait, 6);
       else if (h.wait > 0) h.wait -= dt;
-      else h.there = Math.min(1, h.there + dt / 14);
+      else h.there = Math.min(1, h.there + dt / 9);
     }
   };
 
@@ -279,9 +286,9 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
     }
     // At the palm it slows, turns, and runs off along the skin.
     const rel: P = [hx - g.x, -g.y];
-    const deep = Math.min(26, hx * 0.6 + 8);
+    const deep = Math.min(13, hx * 0.5 + 3);
     const q = -(rel[0] * UP[0] + rel[1] * UP[1]);
-    const s = rel[0] * IN[0] + rel[1] * IN[1] + g.off - 0.11 * Math.max(0, q - 14); // the fingers bend a little toward the mouth
+    const s = beforePalm([g.x, g.y], hx) - R * g.size - g.off;
     if (s < deep && (g.inside || g.way !== 0)) {
       if (g.way === 0) {
         g.way = q + 5 + 16 * (dice() - 0.5) > 0 ? 1 : -1; // more of it up: the hand leans back
@@ -289,7 +296,7 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
       }
       const k = clamp(s / deep);
       const off = Math.min(1.4 * u, 7) * (1 + 0.35 * told.wind(f)) * (1 - k) * (0.5 + 0.5 * Math.min(1, Math.abs(q) / 34));
-      const inward = u * k * (s > 0 ? 1 : 0);
+      const inward = s > 0 ? Math.min(u * Math.max(k, 0.2), s) : 0; // it lands, not ever more slowly
       const v = add(mul(IN, inward), mul(UP, g.way * off));
       const keep = 0.5 * k; // of the way it came with
       [vx, vy] = [v[0], v[1] + vy * keep];
@@ -329,8 +336,8 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
         at: bent([h.p[0] + 1.4 * Math.sin(f / 37 + h.turn), h.p[1] + 1.4 * Math.cos(f / 43 + h.turn * 2)]),
       })),
       air: grains.map((g) => ({
-        blue: g.blue, at: add([g.x, g.y], swayed(g, breaths[g.b].clock(f), hx)), v: [g.vx, g.vy],
-        s: g.size * ss(g.grown) * (1 - ss(g.gone)) * (g.blue ? lerp(0.82, 1, ss(ramp(Math.abs(g.y) - halfAt(g.jet, g.x), 0, 24))) : lerp(g.jet.small, 0.92, ramp(g.x, 0, 6 * CM))),
+        blue: g.blue, at: offPalm(add([g.x, g.y], swayed(g, breaths[g.b].clock(f), hx)), hx, R * g.size), v: [g.vx, g.vy],
+        s: g.size * ss(g.grown) * (1 - ss(g.gone)) * (g.blue ? lerp(0.82, 1, ss(ramp(Math.abs(g.y) - halfAt(g.jet, g.x), 0, 24))) : sizeOf(g.jet, g.x)),
         long: g.jet.long + (g.way ? 0.07 * told.wind(f) : 0),
         near: g.inside || g.way ? clamp((g.x - hx + 46) / 14) : 0,
       })),
@@ -343,6 +350,7 @@ export const solveAir = (el: ElementTimeline, from: number, frames: number, told
 // back from there, so that the last frame shows the same grains. Null until the
 // colors go for good.
 const ends = new WeakMap<ElementTimeline, AirView[]>();
+// `hand`: where it stands by then, whichever frame is asked for first.
 export const endAt = (el: ElementTimeline, frame: number, hand: number): AirView | null => {
   const last = el.actions.filter((a) => a.action === "setColor").at(-1);
   if (!el.spec.props.loops || !last || last.params.to > 0 || frame < last.from) return null;

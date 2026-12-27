@@ -2,7 +2,7 @@ import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
 import { Piece, Tf } from "./figure";
 import { keyPath } from "./key";
-import { add, blob, clamp, curve, ellipse, mixP, mul, P, SP, ss, tube, turn } from "./kit";
+import { add, blob, clamp, curve, ellipse, mixP, mul, P, SP, ss, tube, turn, useSafeId } from "./kit";
 
 // The child's hands in the close-ups, large. Pointing or round a key: the left one, seen from the palm's
 // side, the forearm lying back along -x and the thumb on the -y side. In the
@@ -142,25 +142,46 @@ const PALM = {
   creases: [[[6, 0], [15, -6], [25, -5], [35, -9]], [[33, 1], [22, 11], [17, 27], [19, 47]]] as SP[][],
   wrist: [23, 74] as P,
 };
+// The side that faces the mouth, from past the fingertips to the cuff: how far
+// along x it is at each height.
+const EDGE_AT: P[] = [[14, -98], [7, -92], [0, -84], [-6, -68], [-6.8, -60], [-4, -50], [-1.8, -40], [-0.4, -24], [0, -12], [0, 2], [1, 22], [5, 44], [9, 60]];
+export const palmEdge = (y: number) => {
+  const i = EDGE_AT.findIndex((p) => p[1] >= y);
+  if (i < 1) return EDGE_AT.at(i)![0];
+  const [a, b] = [EDGE_AT[i - 1], EDGE_AT[i]];
+  return lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1]));
+};
 export const palmWrist = (tf: Tf): P => onHand(tf, PALM.wrist);
-// Its warmth is a spot in the middle of the palm in flat skin tones, `warmth`
-// 0..1 how large and how clear it is.
-const SPOT: { at: P; r: [number, number] } = { at: [18, 15], r: [16, 30] };
-const spot = (warmth: number) =>
-  warmth <= 0 ? null : (
+// Its warmth is a soft spot in the middle of the palm, in skin tones: a few
+// patches that fade out and lie unevenly over one another, so that it has no
+// rings and no edge. `warmth` 0..1: how large and how clear it is.
+const SPOT: { at: P; r: P; deg: number }[] = [
+  { at: [16, 18], r: [19, 36], deg: -8 },
+  { at: [21, 4], r: [17, 19], deg: 24 },
+  { at: [13, 33], r: [13, 22], deg: -20 },
+];
+const Spot: React.FC<{ warmth: number }> = ({ warmth }) => {
+  const id = useSafeId();
+  const k = 0.7 + 0.3 * warmth;
+  return warmth <= 0 ? null : (
     <g opacity={Math.min(1, 1.1 * warmth)}>
-      {c.warmSkin.map((fill, i) => {
-        const k = (1 - 0.29 * i) * (0.55 + 0.45 * warmth);
-        return <ellipse key={i} rx={SPOT.r[0] * k} ry={SPOT.r[1] * k} fill={fill} transform={`translate(${SPOT.at[0]} ${SPOT.at[1]}) rotate(-8)`} />;
-      })}
+      <radialGradient id={id}>
+        <stop offset="0" stopColor={c.warmSkin} />
+        <stop offset="0.45" stopColor={c.warmSkin} stopOpacity={0.72} />
+        <stop offset="1" stopColor={c.warmSkin} stopOpacity={0} />
+      </radialGradient>
+      {SPOT.map(({ at, r, deg }, i) => (
+        <ellipse key={i} rx={r[0] * k} ry={r[1] * k} fill={`url(#${id})`} transform={`translate(${at[0]} ${at[1]}) rotate(${deg})`} />
+      ))}
     </g>
   );
+};
 export const palmPieces = (tf: Tf, warmth = 0): Piece[] => [
   ...PALM.fingers.map(({ pts, r }, i): Piece => ({
     d: tube(pts, r), tf, fill: c.skin, edge: EDGE, see: "hand",
     in: i === 3 ? <path d={blob(PALM.sideOfIndex)} fill={c.skinShade} /> : undefined,
   })),
-  { d: blob(PALM.body), tf, fill: c.skin, noLine: true, noRim: true, see: "hand", in: <>{spot(warmth)}<path d={blob(PALM.sideOfPalm)} fill={c.skinShade} /></> },
+  { d: blob(PALM.body), tf, fill: c.skin, noLine: true, noRim: true, see: "hand", in: <><Spot warmth={warmth} /><path d={blob(PALM.sideOfPalm)} fill={c.skinShade} /></> },
   ...PALM.creases.map((q): Piece => ({ d: curve(q), tf, fill: "none", stroke: EDGE * 0.75, noRim: true })),
   // it grows out of the hand: a line only where it stands off from the palm
   { d: tube(PALM.thumb.pts, PALM.thumb.r), tf, fill: c.skin, noLine: true },
