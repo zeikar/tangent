@@ -28,7 +28,7 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   opts in with `"look": "poster"` in its storyboard, which gives the navy
   ground, `$+$` / `$-$` captions drawn as the picture's discs, and PNG frames.
   Its elements are whole shots (`Stage`, `ShoeStage`, `KeyStage`,
-  `TouchCompare`), registered `full` in `StoryboardPlayer.tsx`; each computes
+  `TouchCompare`, `BreathStage`, `BreathCompare`), registered `full` in `StoryboardPlayer.tsx`; each computes
   its state in a pure function of the frame (`stageAt`, `shoeAt`, ...), which
   `poster.test.ts` runs over the episode. Colors and strokes: `poster` in
   `theme.ts`. `LightCut`'s clipped group is keyed by frame, or a long render
@@ -43,10 +43,16 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   swing after the child is the score's `swing`: half and once in a shot that
   explains, in full only for a peak.
   The reusable layer is `kit`, `motion`, `body` (with `child`, `jointHand`),
-  `light`, `figure`, the close-ups' `hands`, `shoe` and `key`, `signs` and the
-  set pieces in `set`. The four whole shots belong to episode 007, and so do
-  `walk`, `hook` and `tread`, which act in them: a new episode writes its own
+  `light`, `figure`, the close-ups' `hands` (pointing, round a key, the open
+  palm), `shoe` and `key`, `signs` and the set pieces in `set`. The whole shots
+  belong to their episodes, `Breath*` to 008 and the rest to 007, and so do
+  `walk`, `hook` and `tread`, which act in 007's: a new episode writes its own
   from that layer.
+  In 008 `air` moves the breath and the room's air as counted grains, step by
+  step from the shot's first frame, once per shot; `breath` holds the mouth and
+  the body behind it. The count is the explanation, so `breath.test.ts` holds
+  the breath's share at the hand to the research, and the loop's last frame to
+  its first.
 - `src/probe/`: with the `probe` prop, a composition logs what every frame
   draws (lines, fills, text ink, glyph heights) for `check-render` and
   `measure-tex`; the player marks elements `data-el`, text items `data-text`.
@@ -133,7 +139,7 @@ python3 scripts/build-cues.py $ep
 # A still at every beat's endFrame (safe-area guide on) → $ep/frames/
 node scripts/beat-stills.mts $ep
 # Video from Remotion (BT.709), narration muxed by ffmpeg as 48 kHz AAC
-#   → $ep/render.mp4, stamped with the storyboard's, the studio code's and
+#   at crf 14 → $ep/render.mp4, stamped with the storyboard's, the studio code's and
 #   cues.json's hashes; then check-render (--no-check to skip; its failures
 #   fail the step)
 node scripts/render.mts $ep

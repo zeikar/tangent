@@ -273,6 +273,7 @@ export const poster = {
     white: "#FFF2D2", // rims, highlights, shoes, keys
     skin: "#FFC992",
     skinShade: "#EDA670", // a hand's side away from the light
+    warmSkin: ["#FFBD84", "#FFB276", "#FFA76A"], // the warm spot on a palm, from its rim in
     amber: "#F29A12", // sweater
     sleeve: "#BC640B", // collar and near arm: told from the body by tone alone
     sleeveFar: "#994F0B", // the far arm, which does the reaching: a little darker
@@ -295,6 +296,8 @@ export const poster = {
     spark: "#2F7BFF", // a spark's edge
     glow: ["#F2FAFF", "#A9D4FF", "#3F8DFF"], // its light, from the middle out
     water: "#7FD6D2", // the wet film
+    breath: "#FF6A1F", // warm air from a mouth
+    room: "#2F7BFF", // the air of the room
   },
   toward: [0.66, -0.75], // the light is up and to the right
   rim: 5, // off-white edge on the lit side
@@ -367,10 +370,11 @@ export const checks = {
   wordOnsetMs: 200, // words.json start vs the audible onset, for words after a pause
   // Audible onsets: speech (speechDb, per 10 ms) within lookbackMs of a dip
   // to dipDb, dated where the rise out of the dip begins (a voiced stop can
-  // murmur under speechDb for ~80 ms first). Checked for words words.json
+  // murmur under speechDb for ~80 ms first, a breathed 후 hiss for 170: episode
+  // 008). Checked for words words.json
   // puts at least wordGap s after the previous word's end (the aligner's
   // ends run up to ~0.16 s early).
-  onset: { dipDb: -55, speechDb: -35, lookbackMs: 150, wordGap: 0.25 },
+  onset: { dipDb: -55, speechDb: -35, lookbackMs: 200, wordGap: 0.25 },
   tailSilenceDb: -50, // the render's last 100 ms must be quieter, or the audio was cut off
   inkLevel: 10, // gray levels above the background that count as ink
   changeLevel: 16, // a pixel changed by more than this...

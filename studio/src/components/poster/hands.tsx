@@ -4,7 +4,7 @@ import { Piece, Tf } from "./figure";
 import { keyPath } from "./key";
 import { add, blob, clamp, curve, ellipse, mixP, mul, P, SP, ss, tube, turn } from "./kit";
 
-// The child's hand in the close-ups, large: the left one, seen from the palm's
+// The child's hands in the close-ups, large. Pointing or round a key: the left one, seen from the palm's
 // side, the forearm lying back along -x and the thumb on the -y side. In the
 // wide shots the same hand is jointed (jointHand.tsx).
 
@@ -113,3 +113,56 @@ export const closeHand = (hold: Hold, tf: Tf, to: P[], grip = 1): Piece[] => {
     ...(hold === "point" ? pointPieces(tf) : gripPieces(tf, grip)),
   ];
 };
+
+// ---------------------------------------------------------------- the open palm
+
+// The child's right hand held up before the mouth, fingers up, turned so that
+// the palm faces the mouth (-x) and only about 30 degrees toward us: we see the
+// palm foreshortened, and the thumb's side of the hand, which is in shade. The
+// near hand, since only on that one does the thumb lie on our side: on the far
+// one it would stand between the mouth and the palm. Little finger furthest
+// from us, index nearest. World units; the origin is on the edge that faces the
+// mouth, at the height of the breath.
+// prettier-ignore
+const PALM = {
+  // root, middle joint, tip; the thickness at each: little finger to index
+  fingers: [
+    { pts: [[8, -12], [5, -40], [-1, -61]], r: [7.6, 6.8, 5.8] },
+    { pts: [[15, -16], [13, -50], [6, -80]], r: [8, 7.4, 6.2] },
+    { pts: [[24, -16], [23, -54], [16, -90]], r: [8.4, 7.8, 6.6] },
+    { pts: [[34.5, -12], [35, -46], [28, -79]], r: [9.4, 8.6, 7.2] },
+  ] as { pts: P[]; r: number[] }[],
+  body: [[1.5, -14], [0, 2], [1, 22], [5, 44], [9, 60], [9, 84, 1], [37, 84, 1], [39, 62], [46, 44], [49, 24], [47, 4], [43.5, -12], [35, -21], [22, -23], [8, -20]] as SP[],
+  // the thumb's side of the hand: of the index finger, and of the palm below it
+  sideOfIndex: [[45, -4], [41, -22], [40.5, -44], [37.5, -62], [35, -80], [44, -96], [64, -50], [60, -4]] as SP[],
+  sideOfPalm: [[45, -22], [40, -8], [36, 8], [31, 26], [28, 46], [27, 66], [27, 90], [70, 90], [70, -22]] as SP[],
+  thumb: { pts: [[36, 48], [46, 27], [52, 5], [51, -15]] as P[], r: [11, 11.5, 9, 7.2] },
+  thumbLine: [[44.6, -18], [43.2, -9], [41.8, 5], [36.5, 19], [30, 31]] as SP[],
+  // under the fingers, and round the ball of the thumb
+  creases: [[[6, 0], [15, -6], [25, -5], [35, -9]], [[33, 1], [22, 11], [17, 27], [19, 47]]] as SP[][],
+  wrist: [23, 74] as P,
+};
+export const palmWrist = (tf: Tf): P => onHand(tf, PALM.wrist);
+// Its warmth is a spot in the middle of the palm in flat skin tones, `warmth`
+// 0..1 how large and how clear it is.
+const SPOT: { at: P; r: [number, number] } = { at: [18, 15], r: [16, 30] };
+const spot = (warmth: number) =>
+  warmth <= 0 ? null : (
+    <g opacity={Math.min(1, 1.1 * warmth)}>
+      {c.warmSkin.map((fill, i) => {
+        const k = (1 - 0.29 * i) * (0.55 + 0.45 * warmth);
+        return <ellipse key={i} rx={SPOT.r[0] * k} ry={SPOT.r[1] * k} fill={fill} transform={`translate(${SPOT.at[0]} ${SPOT.at[1]}) rotate(-8)`} />;
+      })}
+    </g>
+  );
+export const palmPieces = (tf: Tf, warmth = 0): Piece[] => [
+  ...PALM.fingers.map(({ pts, r }, i): Piece => ({
+    d: tube(pts, r), tf, fill: c.skin, edge: EDGE, see: "hand",
+    in: i === 3 ? <path d={blob(PALM.sideOfIndex)} fill={c.skinShade} /> : undefined,
+  })),
+  { d: blob(PALM.body), tf, fill: c.skin, noLine: true, noRim: true, see: "hand", in: <>{spot(warmth)}<path d={blob(PALM.sideOfPalm)} fill={c.skinShade} /></> },
+  ...PALM.creases.map((q): Piece => ({ d: curve(q), tf, fill: "none", stroke: EDGE * 0.75, noRim: true })),
+  // it grows out of the hand: a line only where it stands off from the palm
+  { d: tube(PALM.thumb.pts, PALM.thumb.r), tf, fill: c.skin, noLine: true },
+  { d: curve(PALM.thumbLine), tf, fill: "none", stroke: EDGE * 0.8, noRim: true },
+];

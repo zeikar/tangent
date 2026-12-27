@@ -36,7 +36,9 @@ const props = join(tmp, "props.json");
 const readJson = (name: string) => JSON.parse(readFileSync(join(episode, name), "utf8"));
 writeFileSync(props, JSON.stringify({ showSafeArea: false, storyboard: readJson("storyboard.json"), cues: readJson("cues.json") }));
 
-execFileSync("npx", ["remotion", "render", slug, video, "--muted", "--color-space=bt709", `--props=${props}`], {
+// Finer than Remotion's default of 18: there the encoder's own noise round many
+// small moving shapes made a loop's equal first and last frames differ.
+execFileSync("npx", ["remotion", "render", slug, video, "--muted", "--color-space=bt709", "--crf=14", `--props=${props}`], {
   cwd: studio,
   stdio: "inherit",
 });

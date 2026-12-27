@@ -12,6 +12,7 @@ import { magentaCues, magentaRainbow } from "./episodes/004-magenta-rainbow";
 import { hilbertCues, hilbertHotel } from "./episodes/005-hilbert-hotel";
 import { zerosAndOnes, zerosCues } from "./episodes/006-zeros-and-ones";
 import { staticCues, staticElectricity } from "./episodes/007-static-electricity";
+import { breathCues, warmCoolBreath } from "./episodes/008-warm-cool-breath";
 import { MeasureTex, measureTexSchema } from "./probe/MeasureTex";
 import { episodeSchema } from "./storyboard/Episode";
 import { VIDEO } from "./style/theme";
@@ -88,6 +89,15 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={staticElectricity.calculateMetadata}
         defaultProps={{ showSafeArea: false }}
         durationInFrames={staticCues.durationInFrames}
+        {...VIDEO}
+      />
+      <Composition
+        id="008-warm-cool-breath"
+        component={warmCoolBreath.Component}
+        schema={episodeSchema}
+        calculateMetadata={warmCoolBreath.calculateMetadata}
+        defaultProps={{ showSafeArea: false }}
+        durationInFrames={breathCues.durationInFrames}
         {...VIDEO}
       />
       <Folder name="tools">

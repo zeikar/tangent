@@ -696,24 +696,13 @@ export const scoreKit = (frames: number) => {
   };
 };
 // Breathing and the weight going from foot to foot, for a child who stands:
-// slow, and never two of them in step.
-export const idle = (n: number, on: Track) => ({
-  hipX: make(
-    n,
-    (t, i) => on[i] * (1.5 * Math.sin(t / 19 + 0.6) + 0.6 * Math.sin(t / 7.7)),
-  ),
-  hipY: make(
-    n,
-    (t, i) =>
-      on[i] * (0.9 * Math.sin(t / 9.5) - 0.35 * Math.sin(t / 19 + 0.6) ** 2),
-  ),
-  lean: make(
-    n,
-    (t, i) => on[i] * (0.5 * Math.sin(t / 9.5 - 0.8) + 0.35 * Math.sin(t / 23)),
-  ),
-  nod: make(
-    n,
-    (t, i) =>
-      on[i] * (0.8 * Math.sin(t / 13.5 - 1.2) - 0.4 * Math.sin(t / 9.5 - 1.2)),
-  ),
-});
+// slow, and never two of them in step. `from`: where in it the shot opens.
+export const idle = (n: number, on: Track, from = 0) => {
+  const made = (f: (t: number) => number) => make(n, (t, i) => on[i] * f(t + from));
+  return {
+    hipX: made((t) => 1.5 * Math.sin(t / 19 + 0.6) + 0.6 * Math.sin(t / 7.7)),
+    hipY: made((t) => 0.9 * Math.sin(t / 9.5) - 0.35 * Math.sin(t / 19 + 0.6) ** 2),
+    lean: made((t) => 0.5 * Math.sin(t / 9.5 - 0.8) + 0.35 * Math.sin(t / 23)),
+    nod: made((t) => 0.8 * Math.sin(t / 13.5 - 1.2) - 0.4 * Math.sin(t / 9.5 - 1.2)),
+  };
+};

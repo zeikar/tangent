@@ -26,6 +26,8 @@ import { NumberRow, numberRowState } from "../components/NumberRow";
 import { OrbitPath } from "../components/OrbitPath";
 import { PaperRect, paperState } from "../components/PaperRect";
 import { Person, personState } from "../components/Person";
+import { BreathCompare } from "../components/poster/BreathCompare";
+import { BreathStage } from "../components/poster/BreathStage";
 import { KeyStage } from "../components/poster/KeyStage";
 import { ShoeStage } from "../components/poster/ShoeStage";
 import { Stage } from "../components/poster/Stage";
@@ -89,6 +91,8 @@ const components: Record<string, Component> = {
   BaseCounter: { draw: BaseCounter, state: counterState },
   Funnel: { draw: Funnel },
   ScanBar: { draw: ScanBar },
+  BreathCompare: { draw: BreathCompare, full: true },
+  BreathStage: { draw: BreathStage, full: true },
   Stage: { draw: Stage, full: true },
   ShoeStage: { draw: ShoeStage, full: true },
   KeyStage: { draw: KeyStage, full: true },
