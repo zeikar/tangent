@@ -22,3 +22,9 @@
   nothing richer matches them, so 007 starts the new look. The hook shows the
   child's surprised face, not only the hand. The look is rebuilt in code and
   seen moving before the storyboard is redone for it.
+- 2026-12-27 · storyboard · character and motion settled on test clips: the
+  child at the simplest of three levels (flat shapes, messy hair, mustard
+  sweater), always inside the light rather than walking out of the dark, and a
+  walk set from hand-posed key drawings, played smoothly on every frame. The
+  formula-driven walk looked awkward; a 12-drawings-a-second version was
+  passed over.
