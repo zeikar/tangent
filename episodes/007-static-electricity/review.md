@@ -1,5 +1,144 @@
 # Review · 007-static-electricity
 
+## Round 2 · 2026-12-27
+
+**Verdict: ship.** Nothing has to be fixed before upload. Five optional points
+follow. If there is one more render, take r2#1 and r2#2 first.
+
+Full pass on the render committed in 4e759b5 (studio at 519d7ba): 41.73 s, 1252
+frames. The hands were redrawn and shared drawing code changed, so every beat
+was checked again. The audio is sample for sample the same as in round 1.
+
+- **Round 1:** r1#2 to r1#6 are fixed. r1#1 is mostly fixed, and what is left
+  is r2#1. r1#7 was accepted as it is.
+- **The hands read** as pointing, startled, gripping a key and hanging loose,
+  also at 270 px. The switches between them cause no visible fault.
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip. Both warns are accepted
+  below.
+- **For the human:** r2#2, the last picture, is a matter of taste.
+
+Evidence is in `review/r2/`. Every tile is labeled with its frame number.
+
+### Must be fixed before upload
+
+None.
+
+### Optional, most useful first
+
+#### 1. B11: the four − leave together now, but still file out over the index finger
+
+- **Where:** f1182–1188 (39.4–39.6 s),
+  `review/r2/b11-compare-f1180-1188-close.png`; the same at f1102–1108,
+  `review/r2/b11-key-f1100-1106-close.png`.
+- **What works:** the contrast with the bare finger reads. For 1.1 s
+  (f1146–1178) four − are bunched on one fingertip above and spread over four
+  fingers below. Then the upper ones go one by one and the lower ones set off
+  together.
+- **What is left:** the lower four slide up across the fingers as one slanted
+  row and reach the key over the index finger. The little finger's − crosses
+  the other three. The new grip adds to this: the open palm (f1024–1034) shows
+  metal only at the thumb, so the lower fingers seem to hold nothing. C15 is
+  about the charge entering the metal all over the gripping skin.
+- **Fix:** let each − sink into the fist at its own finger, all at once, and
+  come out together on the key's shaft. Drawing the key's bow deeper in the
+  open palm would help too.
+
+#### 2. B11: in the last shot the straight arm looks like a sash
+
+- **Where:** f1226–1251 (40.9–41.7 s), `review/r2/b11-relief-f1218-1251.png`.
+- **What is wrong:** once the key touches, the sleeve is one straight band
+  across the sweater, in the collar's color, with no elbow and no edge line. At
+  phone size the band reads first and the arm second. The bent arm at f1218–1222
+  reads at once. This is the picture the video ends on.
+- **The smile** is there from the shot's first frame, for 1.1 s, but it is
+  nearly the child's everyday mouth (compare f1010), only slightly wider at the
+  end. It says "fine", not "relieved".
+- **Fix:** keep a bend in the elbow at contact, by standing the child a little
+  closer or lowering the elbow. Make the smile clearly wider than the everyday
+  one.
+
+#### 3. B6: the slide is too quick to feel like rubbing
+
+- **Where:** f515–533 (17.2–17.8 s), `review/r2/b6-slide-f505-533.png`.
+- **What is wrong:** production is right that it is rushed. The shoe moves
+  121 px, and 97 of those pass in 8 frames (f520–528, 0.27 s), while three
+  grains cross at the same time. The result, six and six, does read, and it
+  holds for about a second.
+- **Fix:** start the slide when the shoe lands (about f505). The shoe now waits
+  there for ten frames while the caption already says "문지르면". That gives
+  almost twice the time without changing the beat's length.
+
+#### 4. Nit, B10: the fist opens again at the cut
+
+At f1023 the fist is already closed round the key. At f1024 the close-up starts
+with an open hand, which then closes on "꼭" (`review/r2/b10-grip-f1022-1099.png`).
+The closing itself reads well, finger by finger. Holding the key loosely in the
+shot before would join the two.
+
+#### 5. Nit, B9: the − shrink to about half size on the way to the finger
+
+That keeps the fingertip visible, which was the point of r1#3. At 270 px the
+bars can no longer be made out at f930, only blue dots. The four are clear just
+before and again on the knob, so nothing is lost.
+
+### check-render's warns
+
+- **`cues`, B2 footprints:** accepted. The word starts at f84 and the first
+  print shows at f97. Until about f92 the camera is still pulling back and the
+  spot is not in view. Both prints land while "걸어왔으니까요" is being said
+  (f84–113).
+- **`seen`, walk signs leaving the frame early:** accepted, as in round 1.
+
+### The critics' points (critique-cut.md)
+
+| Point | Now |
+|---|---|
+| Both: no gap on "떨어지기만 해도" | Fixed: the gap opens at f225 and is wide by "정전기가" (f236) |
+| Codex: the child arrives at the door twice | Fixed: the door first shows at f809 |
+| Codex: footprints look like stains | Fixed: heel and ball read as shoe prints |
+| Claude: − cover the grip | Fixed: they wait by the wrist until "불꽃은" |
+| Claude: the dry side is short | Better: dry by f763, then 0.8 s with the two − |
+| Claude: the slide looks small | Still holds: r2#3 |
+| Claude: smudges under the sweater | Fixed: the far hand and white line are gone |
+
+### Checked and fine
+
+- **Hand switches, frame by frame:** pointing to startled takes one frame
+  (f35–36, f950–951) and the fingers spread over the next two, which suits a
+  shock. Startled to loose fist (f89–90) falls inside the camera move. In the
+  walk both hands stay fists, with no jumps.
+  (`review/r2/b1-b9-startle-hand.png`)
+- **Spark:** its end stays on the fingertip in B1 and B9 until it goes out, and
+  it never crosses the hand. In B9 the four − stop at x 663, behind the
+  fingertip at about 678, so the gap is clear before the spark.
+  (`review/r2/b9-spark-f926-992.png`)
+- **B3 contact:** the shadow under the sole joins the grains' strip at landing
+  and splits off as the shoe lifts. Five grains cross in 13 frames, quick but
+  countable from the rings.
+- **B8 without sound:** it reads as wet and then dry. The film, the beads on the
+  shoe and the wet patch are gone within 8 frames, and the clouds and sunset
+  look is gone with the haze. It says "wet floor" more than "humid air", and the
+  caption covers the rest.
+- **Sign counts:** as in round 1, equal in every shoe shot. B7 goes 0 to 4, B8
+  goes 4 to 2 on the shoe and 2 to 4 on the walk, and B9, B10 and both rows of
+  B11 have four −.
+- **Walk:** the planted toe stays within 2 px against the + on the rug. The
+  first − passes the lower ear, never the eye, nose or mouth.
+- **Phone scale** (`review/r2/phone-270px.png`): faces, hands, signs, key and
+  captions read, apart from r2#5.
+- **Captions and narration:** both match script.md. The words, take and audio
+  are unchanged, so round 1's transcription still holds.
+- **Facts:** `python3 verify.py` passes, and there are no numbers on screen. The
+  new pictures claim nothing new.
+- **Audio:** −14.2 LUFS, true peak −1.2 dBTP, A/V 0 ms.
+
+### What the instructions should have said
+
+- Say which shots to compare for an expression. A smile has to be judged against
+  the character's everyday face, not on its own.
+- When a drawing is replaced, check again what the old one was there to show.
+  Here the new grip is a better hand but shows less of the key being held.
+
 ## Round 1 · 2026-12-27
 
 **Verdict: fix then ship.**
