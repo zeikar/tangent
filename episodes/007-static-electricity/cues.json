@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "6388871f3409b8039b9be13094dabd308df8d8c2bb3ada9083cc9df1e2df8acc",
+ "storyboardSha256": "36e59345248c56b89cb164be513f5d869474592a568a29df2f9158f299f60223",
  "narrationSource": "take1@1.08.wav",
  "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
  "fps": 30,
@@ -656,8 +656,8 @@
     {
      "target": "relief",
      "action": "pose",
-     "word": "덜",
-     "frame": 1218
+     "word": "아파요",
+     "frame": 1223
     }
    ]
   }

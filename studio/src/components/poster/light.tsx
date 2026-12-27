@@ -38,6 +38,13 @@ export const lightOf = (spec: LightSpec): Light => {
 };
 export const mixLight = (a: Light, b: Light, t: number): Light => a.map((p, i) => mixP(p, b[i], t));
 
+// Whether the light falls on a point.
+export const lit = (light: Light, [x, y]: P) =>
+  light.reduce((inside, [ax, ay], i) => {
+    const [bx, by] = light[(i + 1) % light.length];
+    return ay > y !== by > y && x < ax + ((bx - ax) * (y - ay)) / (by - ay) ? !inside : inside;
+  }, false);
+
 export const LightCut: React.FC<{ light: Light; dark: React.ReactNode; children: React.ReactNode }> = ({ light, dark, children }) => {
   const id = useSafeId();
   const frame = useCurrentFrame();

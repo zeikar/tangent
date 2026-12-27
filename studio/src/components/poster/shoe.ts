@@ -1,6 +1,6 @@
 import { poster } from "../../style/theme";
 import { Piece } from "./figure";
-import { add, blob, P, SP, tube, turn } from "./kit";
+import { add, blob, P, poly, SP, tube, turn } from "./kit";
 
 // The child's shoe, one drawing for the figure and the close-up: an off-white
 // upper on a thick darker sole, bending at the ball. Origin the sole's bottom
@@ -26,8 +26,14 @@ export const shoePieces = (at: P, deg: number, s: number, far = false, toe = 0):
   const sole =
     blob([[-14, -SOLE + 4], [30, -SOLE, 1], [BALL, -SOLE, 1], [BALL + 14, -r], [BALL, 0, 1], [24, 0, 1], [-12, -12], [-26, -r]] as SP[]) +
     tube([hinge([BALL, -r]), hinge([500, -r]), hinge([602, -r - 5])], [r, r, r - 5]);
+  // Bent, the upper's round end would swing out under the sole: it is cut inside
+  // the sole, along both of its halves.
+  const IN = 30;
+  const bend = add([BALL, 0], turn([0, -IN / Math.cos((toe * Math.PI) / 360)], -toe / 2));
+  const front = add(bend, turn([2000, 0], -toe));
+  const clip = toe > 0 ? poly([[-2000, -IN], bend, front, [front[0], -6000], [-2000, -6000]]) : undefined;
   return [
-    { d: upper, tf, fill: far ? c.shoeFar : c.white },
+    { d: upper, clip, tf, fill: far ? c.shoeFar : c.white },
     { d: sole, tf, fill: far ? c.soleFar : c.sole },
   ];
 };

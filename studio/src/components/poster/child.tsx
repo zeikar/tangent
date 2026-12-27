@@ -2,8 +2,8 @@ import React from "react";
 import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
 import { Figure, Piece, tfOf } from "./figure";
-import { handAt, handPieces, HANDS, Hold, onHand } from "./hands";
-import { add, blob, ellipse, joint, mark, mixP, mul, P, SP, tube, turn, unit } from "./kit";
+import { FarHold, handAt, handPieces, HANDS, Hold, onHand } from "./hands";
+import { add, blob, ellipse, joint, mark, mixP, mul, P, poly, SP, tube, turn, unit } from "./kit";
 import { ANKLE, SHOE, shoePieces } from "./shoe";
 
 // The channel's recurring child, one rig from close-up to full figure: messy
@@ -28,10 +28,10 @@ export type Pose = {
   open: number; // 0 side on .. 1 three-quarter, arms clear of the chest. It changes the far forearm's length: cut between the two
   twist: number; // px the near shoulder comes forward and the far one goes back
   hips: number; // the same for the hip joints
-  hold: Hold; // the far hand's drawing; the near one is always closed, seen from its back
+  hold: FarHold; // the far hand's drawing; the near one is always closed, seen from its back
   grip?: number; // round a key: 0 loose, the fingers still open .. 1 (default) closed
   mouth: number; // 0 a closed smile .. 1 a wide "o"
-  joy?: number; // 0 (default) .. 1: the smile grows from cheek to cheek, and past the middle the eye shuts for it
+  joy?: number; // 0 (default) .. 1: the smile grows from cheek to cheek, and past three quarters the eye shuts for it
   eye: number; // 1 at rest, larger when startled, 0 shut
   brow: number; // 0 .. 1 raised: the eye rides up with it
   rise: number; // hair standing up, 0 .. 1.2
@@ -73,7 +73,18 @@ const face = blob([
 const ear = blob([[-66, 20], [-58, -4], [-34, -10], [-16, 6], [-16, 30], [-34, 50], [-56, 44]] as SP[]);
 
 const headDeg = (p: Pose) => p.lean * 0.5 + p.head.deg;
-const headPieces = (p: Pose): Piece[] => {
+// Where two locks part behind the neck, by their points in MOP.
+const NAPE = [29, 30, 31] as const;
+const nape = (p: Pose): P[] => {
+  const mop = mopPoints(p.rise, p.hairLag);
+  return NAPE.map((i) => [mop[i][0], mop[i][1]]);
+};
+// The middle of that notch, in the world.
+export const napeAt = (p: Pose): P => {
+  const [a, b, d] = nape(p);
+  return add(bodyPoints(p).head, turn(mul(add(add(a, b), d), 1 / 3), headDeg(p)));
+};
+const headPieces = (p: Pose, closed = false): Piece[] => {
   const tf = { at: bodyPoints(p).head, deg: headDeg(p) };
   const { mouth: m, eye: e, joy = 0 } = p;
   const j = joy * (1 - m); // no smile on an "o"
@@ -85,7 +96,7 @@ const headPieces = (p: Pose): Piece[] => {
       see: "face",
       over: (
         <g fill={c.night}>
-          {j > 0.5 ? (
+          {j > 0.75 ? (
             <path d={mark([47, 0], [76, -3], 8, -0.36, 0.45)} />
           ) : e > 0.12 ? (
             <ellipse cx={61} cy={-4 - 5 * p.brow} rx={6.6 + (e - 1) * 7} ry={12.5 * e} transform="rotate(9 61 -4)" />
@@ -100,6 +111,7 @@ const headPieces = (p: Pose): Piece[] => {
         </g>
       ),
     },
+    ...(closed ? [{ d: poly(nape(p)), tf, fill: c.night, noRim: true }] : []),
     { d: blob(mopPoints(p.rise, p.hairLag)), tf, fill: c.night },
     { d: ear, tf, fill: c.skin, noRim: true },
   ];
@@ -169,8 +181,9 @@ export const tipOf = (p: Pose): P => onHand(handOf(p), HANDS[p.hold].tip);
 export const wristAt = (hold: Hold, tip: P, deg: number): P => add(tip, turn(mul(HANDS[hold].wrist, HANDS[hold].s), deg));
 
 // `dim`: the legs are down in the dark, where a rim would be a stray line.
+// `closed`: so is the notch in the hair behind the neck, and it is filled.
 // In drawing order; the far leg apart, for its shadow.
-const childParts = (p: Pose, dim = false): { farArm: Piece[]; farLeg: Piece[]; rest: Piece[] } => {
+const childParts = (p: Pose, dim = false, closed = false): { farArm: Piece[]; farLeg: Piece[]; rest: Piece[] } => {
   const { up } = bodyPoints(p);
   const leg = (f: Foot, hip: P, far: boolean): Piece[] => {
     const seat = add(hip, turn([0, -34], p.lean)); // starts inside the sweater, so no corner shows at the hem
@@ -200,20 +213,20 @@ const childParts = (p: Pose, dim = false): { farArm: Piece[]; farLeg: Piece[]; r
     ...leg(p.footN, up(-10 + p.hips, 14), false),
     { d: armN, fill: c.sleeve }, // the near sleeve's line and rim, where it stands clear of the body
     { d: torso, fill: c.amber },
-    ...headPieces(p),
+    ...headPieces(p, closed),
     { d: tube([up(-46, -210), up(12, -202), up(66, -212)], [25, 27, 25]), fill: c.sleeve }, // collar
     { d: armN, fill: c.sleeve, noRim: true },
     ...handPieces("fist", handAt("fist", wN, p.handN.deg), elN),
   ];
   return { farArm: farArmPieces, farLeg: leg(p.footF, up(FAR_HIP[0] - p.hips, FAR_HIP[1]), true), rest };
 };
-const childPieces = (p: Pose, dim?: boolean): Piece[] => {
-  const { farArm: arm, farLeg, rest } = childParts(p, dim);
+const childPieces = (p: Pose, dim?: boolean, closed?: boolean): Piece[] => {
+  const { farArm: arm, farLeg, rest } = childParts(p, dim, closed);
   return [...arm, ...farLeg, ...rest];
 };
 
-export const Child: React.FC<{ pose: Pose; shade?: number; dim?: boolean }> = ({ pose, shade, dim }) => (
-  <Figure pieces={childPieces(pose, dim)} rim={poster.rim} line={poster.line} outline shade={shade} />
+export const Child: React.FC<{ pose: Pose; shade?: number; dim?: boolean; closed?: boolean }> = ({ pose, shade, dim, closed }) => (
+  <Figure pieces={childPieces(pose, dim, closed)} rim={poster.rim} line={poster.line} outline shade={shade} />
 );
 
 // The child's shadow: its own outline, hair and all, laid on the floor in one

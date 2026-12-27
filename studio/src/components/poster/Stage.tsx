@@ -9,14 +9,16 @@ import {
   ChildShadow,
   HOOK_CHARGE_R,
   hookSlot,
+  napeAt,
   farArm,
   Pose,
   tipOf,
   wristAt,
 } from "./child";
 import { DOOR, flinched, GAP, hookPose, reachAt } from "./hook";
+import { farHold } from "./hands";
 import { add, along, blob, clamp, ellipse, mixP, P, pop, ramp, ss } from "./kit";
-import { Cam, Dusk, duskOff, Light, LightCut, lightOf, mixCam, mixLight, View } from "./light";
+import { Cam, Dusk, duskOff, Light, LightCut, lightOf, lit, mixCam, mixLight, View } from "./light";
 import { Door, Glow, Knob, KNOB, knobFace, knobRest, Spark, SparkSpec, Wall } from "./set";
 import { Charge, inTurn, opensAt, play } from "./shot";
 import { Sign } from "./signs";
@@ -158,12 +160,13 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
   const p = el.spec.props;
   const knob: P = [DOOR + KNOB.dx, KNOB.y];
   const face = knobFace(knob, KNOB.r);
-  const hold: Pose["hold"] = p.hold ?? "point";
+  const hold = farHold(p.hold ?? "point");
   const room: Room = { ...common, prints: [] };
   let gap = (p.gap as number | undefined) ?? GAP;
   let raised = 0;
   const lift = el.actions.find((a) => a.action === "pose" && a.params.hand)?.params.hand.raise ?? 0;
   let pose: Pose = { ...hookPose(hold, [0, 0], 0), ...(p.pose as Partial<Pose> | undefined) };
+  farHold(pose.hold);
   const hand = () => {
     const at = reachAt(hold, face, gap);
     const tip: P = [at.tip[0], at.tip[1] + lift - raised];
@@ -295,7 +298,7 @@ const StagePicture: React.FC<StageView> = ({ cam, doorX, light, dusk, quiet, pos
               <Wall lit={false} />
               <Door x={doorX} shade={poster.shade} />
               {glow}
-              {knobAt(poster.shade)}
+              {inLight ? knobAt(poster.shade) : null}
               {inLight ? <Child pose={pose} shade={poster.shade} /> : null}
             </>
           }
@@ -307,13 +310,15 @@ const StagePicture: React.FC<StageView> = ({ cam, doorX, light, dusk, quiet, pos
           <ChildShadow pose={pose} />
           <Door x={doorX} />
           {glow}
-          {knobAt()}
+          {inLight ? knobAt() : null}
           {inLight ? <Child pose={pose} /> : null}
         </LightCut>
+        {/* At the door it reaches out past the light's edge, which would cut it */}
+        {inLight ? null : knobAt()}
         {plus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="+" flat={0.86} passing={q.passing ? i : undefined} />
         ))}
-        {inLight ? null : <Child pose={pose} dim={dusk < VIDEO.height - 400} />}
+        {inLight ? null : <Child pose={pose} dim={dusk < VIDEO.height - 400} closed={!lit(light, napeAt(pose))} />}
         {minus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="-" passing={q.passing ? i : undefined} />
         ))}

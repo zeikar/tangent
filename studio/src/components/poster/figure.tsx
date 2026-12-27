@@ -14,6 +14,7 @@ export type Piece = {
   d: string;
   fill: string;
   tf?: Tf;
+  clip?: string; // only what lies inside this shape is drawn, in the piece's own units
   in?: React.ReactNode; // drawn inside it, clipped
   over?: React.ReactNode; // drawn on it, not clipped
   edge?: number; // a thin line round it where it lies on the rest of the figure (share of `line`)
@@ -39,17 +40,25 @@ export const Figure: React.FC<{
 }> = ({ pieces, rim, line, toward = poster.toward, outline, shade = 0 }) => {
   const id = useSafeId();
   const shift = (k: number) => `translate(${(toward[0] * k).toFixed(4)} ${(toward[1] * k).toFixed(4)})`;
+  const cut = (p: Piece, i: number) => (p.clip ? `url(#${id}-cut-${i})` : undefined);
   const flat = (fill: string, rims = false) =>
-    pieces.map((p, i) => (p.stroke || (rims && p.noRim) ? null : <path key={i} d={p.d} transform={tfOf(p.tf)} fill={fill} />));
+    pieces.map((p, i) => (p.stroke || (rims && p.noRim) ? null : <path key={i} d={p.d} transform={tfOf(p.tf)} fill={fill} clipPath={cut(p, i)} />));
   return (
     <g>
+      {pieces.map((p, i) =>
+        p.clip ? (
+          <clipPath key={i} id={`${id}-cut-${i}`}>
+            <path d={p.clip} />
+          </clipPath>
+        ) : null,
+      )}
       <g transform={shift(rim)}>{flat(c.white, true)}</g>
       {outline ? <g transform={shift(-line)}>{flat(c.night)}</g> : null}
       {pieces.map((p, i) => (
         <g key={i}>
           {outline || p.stroke || p.noLine ? null : (
             <g transform={shift(-line)}>
-              <path d={p.d} transform={tfOf(p.tf)} fill={c.night} />
+              <path d={p.d} transform={tfOf(p.tf)} fill={c.night} clipPath={cut(p, i)} />
             </g>
           )}
           {p.edge ? (
@@ -66,7 +75,7 @@ export const Figure: React.FC<{
             {p.stroke ? (
               <path d={p.d} fill="none" stroke={c.night} strokeWidth={(p.stroke * line * 2) / (p.tf?.s ?? 1)} strokeLinecap="round" />
             ) : (
-              <path d={p.d} fill={p.fill} data-see={p.see} />
+              <path d={p.d} fill={p.fill} data-see={p.see} clipPath={cut(p, i)} />
             )}
             {p.in ? (
               <>

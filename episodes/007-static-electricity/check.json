@@ -1,9 +1,9 @@
 {
  "episode": "007-static-electricity",
  "render": "render.mp4",
- "renderSha256": "393c6121744279d4a68640f59681d97b8ab5c9c9fdc9e0ebe6159ffbfd8fe154",
- "storyboardSha256": "6388871f3409b8039b9be13094dabd308df8d8c2bb3ada9083cc9df1e2df8acc",
- "studioSha256": "41557861f6e1537ef9e99b23d056132776e11600dfea9e2e16ec79712c7edfba",
+ "renderSha256": "37bbaf8fff608a155a0d528244b6090f5695d476eae1f7af48b447a22393e6cf",
+ "storyboardSha256": "36e59345248c56b89cb164be513f5d869474592a568a29df2f9158f299f60223",
+ "studioSha256": "2588bfaeabed389afce41ffd1c5cbe90f11dae7017a7d3e7bc6ef33da543b41f",
  "verdict": "pass",
  "counts": {
   "fail": 0,

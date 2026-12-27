@@ -63,7 +63,8 @@ export const flinched = (p: Pose, t: number): Pose => {
     handF: { wrist: mixP(back, [84, -254], calm), deg: lerp(deg0 + 9 * q, 74, calm) },
     // drawing after drawing: caught half open, spread, and later let go again,
     // closed only when the arm is down and, in B2, the camera far out: the closed
-    // hand is a smaller drawing.
+    // hand is a smaller drawing. Nothing ties the two together, so when B2's
+    // cues move, check again that the camera is out by then.
     // A hand round a key stays closed on it.
     hold: p.hold === "key" ? "key" : t < 0.05 ? "point" : t < 0.12 ? "half" : calm < 0.35 ? "open" : calm < 0.97 ? "half" : "curl",
     mouth: lerp(lerp(p.mouth, 1, face), 0.3, calm),

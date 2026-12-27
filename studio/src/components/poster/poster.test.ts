@@ -145,6 +145,15 @@ describe("the child", () => {
     }
   });
 
+  it("never has a right hand on the reaching arm", () => {
+    const el = shot("relief");
+    const told = (props: object) => () =>
+      stageAt({ ...el, spec: { ...el.spec, visibleAtStart: true, props: { ...el.spec.props, ...props } }, start: 0, actions: [] }, 0);
+    for (const hold of ["point", "half", "open", "key", "curl"]) expect(told({ hold })()!.pose.hold).toBe(hold);
+    for (const hold of ["fist", "mitten"]) expect(told({ hold })).toThrow(hold);
+    expect(told({ pose: { hold: "fist" } })).toThrow("fist");
+  });
+
   it("keeps the hair in the frame at the door", () => {
     const wide = shot("hook").actions.find((a) => a.action === "camera")!.from; // then the camera moves out
     for (const id of ["hook", "touch", "offer", "relief"])
