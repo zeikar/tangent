@@ -25,3 +25,5 @@
   with a side-swept fringe (the human liked it and the bowl cut; the
   orchestrator chose between the two). No note on flow or pace. Fix round 1
   combines this with QA round 1, the drawing review and the cut critique.
+- 2026-12-27 · first look · the redrawn head stays: better than before, by
+  the human's word, seen on three stills.

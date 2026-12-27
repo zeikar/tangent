@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "8026bdb07f24a41b50c58cc84a70c3070039d3d9788dc765b879adf506ddec92",
+ "storyboardSha256": "0dcc48456900110ac31ac3b998ba419db5a637c000df7d08bcbc6a3b68303434",
  "narrationSource": "take4@1.08.wav",
  "takeWordsSha256": "db8c62b2b675c64c4d1b03327ad531e40dffd90bdbdf93808f2254293624cbae",
  "fps": 30,
@@ -236,9 +236,9 @@
     {
      "target": "lane",
      "action": "camera",
-     "word": "가져가서",
-     "frame": 554,
-     "untilFrame": 579
+     "word": "시원한",
+     "frame": 579,
+     "untilFrame": 601
     },
     {
      "target": "lane",
@@ -301,8 +301,8 @@
     {
      "target": "lane",
      "action": "warm",
-     "word": "따뜻하죠",
-     "frame": 780
+     "word": "그래서",
+     "frame": 771
     },
     {
      "target": "lane",
@@ -494,9 +494,9 @@
     {
      "target": "try",
      "action": "hand",
-     "word": "천천히",
-     "frame": 1208,
-     "untilFrame": 1266
+     "word": "손을",
+     "frame": 1198,
+     "untilFrame": 1287
     },
     {
      "target": "try",

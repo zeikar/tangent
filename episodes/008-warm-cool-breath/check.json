@@ -1,9 +1,9 @@
 {
  "episode": "008-warm-cool-breath",
  "render": "render.mp4",
- "renderSha256": "b34d3ea067e0c51796cbfaacb2473ef4bfa44fc2aab8148b04eae6ae72073200",
- "storyboardSha256": "8026bdb07f24a41b50c58cc84a70c3070039d3d9788dc765b879adf506ddec92",
- "studioSha256": "bcdba467644c575fe1e5c31245f049920d1ce3635186dec721398d5f2c87f1f8",
+ "renderSha256": "5b1d248cee651b76e7602bc90213516e2faf84293928e964e9884391849793ec",
+ "storyboardSha256": "0dcc48456900110ac31ac3b998ba419db5a637c000df7d08bcbc6a3b68303434",
+ "studioSha256": "0aac5fa914cec008a13efc70e66f6005db184b89399a374b604913247df629fc",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -607,7 +607,7 @@
   {
    "id": "cues",
    "status": "warn",
-   "summary": "4 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B6 f780 lane.warm +21; B8 f1035 try.warm +21; B9 f1253 try.warm +34",
+   "summary": "4 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B6 f771 lane.warm +6; B8 f1035 try.warm +11; B9 f1253 try.warm +34",
    "details": [
     {
      "beat": "B5",
@@ -617,15 +617,15 @@
     },
     {
      "beat": "B6",
-     "frame": 780,
+     "frame": 771,
      "what": "lane.warm",
-     "latency": 21
+     "latency": 6
     },
     {
      "beat": "B8",
      "frame": 1035,
      "what": "try.warm",
-     "latency": 21
+     "latency": 11
     },
     {
      "beat": "B9",
@@ -645,12 +645,12 @@
      "file": "cues-1.png"
     },
     {
-     "frame": 780,
+     "frame": 771,
      "pair": [
-      779,
-      785
+      770,
+      776
      ],
-     "note": "cues: B6 lane.warm at f780",
+     "note": "cues: B6 lane.warm at f771",
      "file": "cues-2.png"
     },
     {
@@ -692,7 +692,7 @@
   {
    "id": "still",
    "status": "pass",
-   "summary": "the picture never stands still for more than 2 frames (from f156; limit 36)",
+   "summary": "the picture never stands still for more than 1 frames (from f0; limit 36)",
    "cites": []
   },
   {
@@ -860,7 +860,7 @@
   {
    "id": "loop",
    "status": "pass",
-   "summary": "302 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
+   "summary": "325 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
    "cites": []
   }
  ]
