@@ -16,9 +16,11 @@ export type Piece = {
   tf?: Tf;
   in?: React.ReactNode; // drawn inside it, clipped
   over?: React.ReactNode; // drawn on it, not clipped
-  edge?: number; // a thin line all round, where it lies on its own color (share of `line`)
+  edge?: number; // a thin line round it where it lies on the rest of the figure (share of `line`)
+  free?: boolean; // that line runs on where it stands clear of the figure
   stroke?: number; // `d` is a line drawn inside the figure, this wide (share of twice `line`), not a shape
   noRim?: boolean;
+  noLine?: boolean; // no dark line of its own: it blends into what it lies on
   see?: string; // data-see: a part the viewer must be able to see (check-render)
 };
 
@@ -45,15 +47,22 @@ export const Figure: React.FC<{
       {outline ? <g transform={shift(-line)}>{flat(c.night)}</g> : null}
       {pieces.map((p, i) => (
         <g key={i}>
-          {outline || p.stroke ? null : (
+          {outline || p.stroke || p.noLine ? null : (
             <g transform={shift(-line)}>
               <path d={p.d} transform={tfOf(p.tf)} fill={c.night} />
             </g>
           )}
+          {p.edge ? (
+            <>
+              <clipPath id={`${id}-on-${i}`}>
+                {pieces.slice(0, i).map((q, k) => (q.stroke ? null : <path key={k} d={q.d} transform={tfOf(q.tf)} />))}
+              </clipPath>
+              <g clipPath={p.free ? undefined : `url(#${id}-on-${i})`}>
+                <path d={p.d} transform={tfOf(p.tf)} fill="none" stroke={c.night} strokeWidth={(p.edge * line * 2) / (p.tf?.s ?? 1)} strokeLinejoin="round" />
+              </g>
+            </>
+          ) : null}
           <g transform={tfOf(p.tf)}>
-            {p.edge ? (
-              <path d={p.d} fill="none" stroke={c.night} strokeWidth={(p.edge * line * 2) / (p.tf?.s ?? 1)} strokeLinejoin="round" />
-            ) : null}
             {p.stroke ? (
               <path d={p.d} fill="none" stroke={c.night} strokeWidth={(p.stroke * line * 2) / (p.tf?.s ?? 1)} strokeLinecap="round" />
             ) : (

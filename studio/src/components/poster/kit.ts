@@ -48,17 +48,17 @@ export const pop = (t: number) => (t < 0 ? 0 : 1 + 0.35 * Math.exp(-7 * t) * Mat
 export type SP = readonly [number, number] | readonly [number, number, 1];
 const area = (p: readonly SP[]) =>
   p.reduce((sum, a, i) => sum + a[0] * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * a[1], 0);
+const bend = (p0: SP, p1: SP, p2: SP, p3: SP) => {
+  const c1 = p1.length === 3 ? p1 : [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+  const c2 = p2.length === 3 ? p2 : [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+  return `C${n1(c1[0])} ${n1(c1[1])} ${n1(c2[0])} ${n1(c2[1])} ${n1(p2[0])} ${n1(p2[1])}`;
+};
 export const blob = (raw: readonly SP[]) => {
   const pts = area(raw) > 0 ? [...raw].reverse() : raw;
   const n = pts.length;
   const at = (i: number) => pts[(i + n) % n];
   let d = `M${n1(pts[0][0])} ${n1(pts[0][1])}`;
-  for (let i = 0; i < n; i++) {
-    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    const c1 = p1.length === 3 ? p1 : [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = p2.length === 3 ? p2 : [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += `C${n1(c1[0])} ${n1(c1[1])} ${n1(c2[0])} ${n1(c2[1])} ${n1(p2[0])} ${n1(p2[1])}`;
-  }
+  for (let i = 0; i < n; i++) d += bend(at(i - 1), at(i), at(i + 1), at(i + 2));
   return d + "Z";
 };
 
@@ -106,13 +106,12 @@ export const tube = (pts: readonly P[], rs: readonly number[], flat = false) => 
   const { L, R, r0, r1 } = sides(pts, rs);
   return `M${line(L)}${flat ? "L" + line([R[0]]) : arc(r1, R[0])}L${line(R)}${flat ? "" : arc(r0, L[0])}Z`;
 };
-// Its contour alone, from a share `left` along one side round the far end and
-// back to `right` along the other: a limb whose base blends into what it grows
-// from has no line there.
-export const contour = (pts: readonly P[], rs: readonly number[], left: number, right: number) => {
-  const { L, R, r1 } = sides(pts, rs);
-  const at = (t: number) => Math.floor(t * (L.length - 1));
-  return `M${line(L.slice(at(left)))}${arc(r1, R[0])}L${line(R.slice(0, R.length - at(right)))}`;
+// An open smooth line through points, for a line inside a figure.
+export const curve = (pts: readonly SP[]) => {
+  const at = (i: number) => pts[clamp(i, 0, pts.length - 1)];
+  let d = `M${n1(pts[0][0])} ${n1(pts[0][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) d += bend(at(i - 1), at(i), at(i + 1), at(i + 2));
+  return d;
 };
 
 // The point a share `t` of the way along a line through `pts`, by length:

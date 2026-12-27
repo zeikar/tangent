@@ -2,7 +2,7 @@ import React from "react";
 import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
 import { Figure, Piece, tfOf } from "./figure";
-import { fistPiece, GRIP_S, gripPieces, GRIP_WRIST, HAND, HAND_WRIST, pointPieces } from "./hands";
+import { FAR, handAt, handPieces, HANDS, Hold, onHand } from "./hands";
 import { add, blob, ellipse, joint, mark, mixP, mul, P, SP, tube, turn, unit } from "./kit";
 import { ANKLE, SHOE, shoePieces } from "./shoe";
 
@@ -28,8 +28,7 @@ export type Pose = {
   open: number; // 0 side on .. 1 three-quarter, arms clear of the chest. It changes the forearm's length: cut between the two
   twist: number; // px the near shoulder comes forward and the far one goes back
   hips: number; // the same for the hip joints
-  hold: "fist" | "point" | "key"; // the near hand
-  curl: number; // the pointing finger, 0 straight .. 1 drawn in
+  hold: Hold; // the near hand's drawing
   mouth: number; // 0 a closed smile .. 1 a wide "o"
   eye: number; // 1 at rest, larger when startled, 0 shut
   brow: number; // 0 .. 1 raised: the eye rides up with it
@@ -154,13 +153,14 @@ export const nearLeg = (p: Pose) => {
   const ankle = ankleOf(p.footN);
   return { hip, knee: kneeOf(hip, ankle), ankle };
 };
-// The tip of the pointing finger or of the key.
-const reachOf = (p: Pose) => (p.hold === "key" ? GRIP_WRIST * GRIP_S : HAND_WRIST * HAND);
-export const tipOf = (p: Pose): P => add(p.handN.wrist, turn([reachOf(p), 0], p.handN.deg));
-export const wristAt = (hold: Pose["hold"], tip: P, deg: number): P =>
-  add(tip, turn([-(hold === "key" ? GRIP_WRIST * GRIP_S : HAND_WRIST * HAND), 0], deg));
+// The near hand's drawing in its place, its foremost tip, and the wrist that
+// brings a pointing finger's or a key's tip to `tip`.
+const handOf = (p: Pose) => handAt(p.hold, p.handN.wrist, p.handN.deg);
+export const tipOf = (p: Pose): P => onHand(handOf(p), HANDS[p.hold].tip);
+export const wristAt = (hold: Hold, tip: P, deg: number): P => add(tip, turn(mul(HANDS[hold].wrist, HANDS[hold].s), deg));
 
-const childPieces = (p: Pose): Piece[] => {
+// `dim`: the legs are down in the dark, where a rim would be a stray line.
+const childPieces = (p: Pose, dim = false): Piece[] => {
   const { up } = bodyPoints(p);
   const leg = (f: Foot, hip: P, far: boolean): Piece[] => {
     const seat = add(hip, turn([0, -34], p.lean)); // starts inside the sweater, so no corner shows at the hem
@@ -170,7 +170,7 @@ const childPieces = (p: Pose): Piece[] => {
     return [
       { d: tube([add(a, mul(s, -24)), add(a, mul(s, 10))], [14, 13], true), fill: far ? c.skinDeep : c.skin },
       ...shoePieces(f.heel, f.deg, SHOE * BUILD.shoe, far, f.toe),
-      { d: tube([seat, hip, knee, add(a, mul(s, -4))], [40, 38, 28, 21], true), fill: far ? c.denimDeep : c.denim },
+      { d: tube([seat, hip, knee, add(a, mul(s, -4))], [40, 38, 28, 21], true), fill: far ? c.denimDeep : c.denim, noRim: dim },
     ];
   };
   // one tapered shape, round at the shoulder, cut square at the wrist
@@ -184,28 +184,22 @@ const childPieces = (p: Pose): Piece[] => {
   const torso = blob([
     up(-50 + tw, -200), up(8 + tw, -208), up(62 + tw, -196), up(88 + tw, -150), up(96 + tw * 0.4, -70), up(94, 8), [...up(84, 24), 1] as SP, [...up(-84, 24), 1] as SP, up(-98, 6), up(-98 + tw * 0.4, -70), up(-84 + tw, -150),
   ] as SP[]);
-  const handN =
-    p.hold === "point"
-      ? pointPieces({ at: tipOf(p), deg: p.handN.deg, s: HAND }, p.curl)
-      : p.hold === "key"
-        ? gripPieces({ at: tipOf(p), deg: p.handN.deg, s: GRIP_S })
-        : [fistPiece(wN, p.handN.deg, 0.62, c.skin)];
   return [
-    fistPiece(wF, p.handF.deg, 0.6, c.skinDeep),
     { d: limb(shF, elF, wF), fill: c.sleeveFar },
+    ...handPieces("fist", handAt("fist", wF, p.handF.deg), elF, { skin: FAR, sleeve: c.sleeveFar }),
     ...leg(p.footF, up(FAR_HIP[0] - p.hips, FAR_HIP[1]), true),
     ...leg(p.footN, up(-10 + p.hips, 14), false),
     { d: armN, fill: c.sleeve }, // the near sleeve's line and rim, where it stands clear of the body
     { d: torso, fill: c.amber },
     ...headPieces(p),
     { d: tube([up(-46, -210), up(12, -202), up(66, -212)], [25, 27, 25]), fill: c.sleeve }, // collar
-    ...handN,
     { d: armN, fill: c.sleeve, noRim: true },
+    ...handPieces(p.hold, handOf(p), elN),
   ];
 };
 
-export const Child: React.FC<{ pose: Pose; shade?: number }> = ({ pose, shade }) => (
-  <Figure pieces={childPieces(pose)} rim={poster.rim} line={poster.line} outline shade={shade} />
+export const Child: React.FC<{ pose: Pose; shade?: number; dim?: boolean }> = ({ pose, shade, dim }) => (
+  <Figure pieces={childPieces(pose, dim)} rim={poster.rim} line={poster.line} outline shade={shade} />
 );
 
 // The child's shadow: its own outline, hair and all, laid on the floor in one
@@ -245,4 +239,4 @@ export const bodySlot = (p: Pose, i: number): P => {
   if (i === 2) return mixP(nearArm(p).sh, nearArm(p).elbow, 0.22);
   return mixP(nearLeg(p).knee, nearLeg(p).ankle, 0.14);
 };
-export const hookSlot = (p: Pose, i: number): P => (i < 3 ? bodySlot(p, i) : add(p.at, p.hold === "key" ? [-50, -300] : [52, -298]));
+export const hookSlot = (p: Pose, i: number): P => (i < 3 ? bodySlot(p, i) : add(p.at, p.hold === "key" ? [-50, -300] : [30, -404]));

@@ -33,6 +33,9 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   `poster.test.ts` runs over the episode. Colors and strokes: `poster` in
   `theme.ts`. `LightCut`'s clipped group is keyed by frame, or a long render
   keeps stale tiles of it (black squares).
+  The reusable layer is `kit`, `child` (with `walk`, `shoe`), `light`,
+  `figure`, `hands`, `signs` and the set pieces in `set`; the four whole shots
+  belong to episode 007, so a new episode writes its own shots from that layer.
 - `src/probe/`: with the `probe` prop, a composition logs what every frame
   draws (lines, fills, text ink, glyph heights) for `check-render` and
   `measure-tex`; the player marks elements `data-el`, text items `data-text`.
@@ -134,7 +137,9 @@ node scripts/render.mts $ep
 # bounds and centering: one picture a frame (shots), must-see parts inside the
 # safe area on every frame (seen), dark round every caption (caption-ground),
 # no long standstill (still), no strobing spark (spark), and frames equal to
-# single stills (tiles).
+# single stills (tiles). Such a picture moves on every frame, so reaction and
+# cue timing compare each cue's shot with the same frame drawn without the cue;
+# a cue that changes nothing fails.
 node scripts/check-render.mts $ep [--out <dir>]
 # Ink box and smallest glyph of TeX as the studio renders it (default size
 # type.mathInline; --display for \displaystyle; --token=mathDisplay | --size=N)

@@ -272,7 +272,9 @@ export const poster = {
     light: "#E9A03A", // the lit wall
     white: "#FFF2D2", // rims, highlights, shoes, keys
     skin: "#FFC992",
+    skinShade: "#EDA670", // a hand's side away from the light
     skinDeep: "#E9A070", // the far hand
+    skinDeepShade: "#C67E50",
     amber: "#F29A12", // sweater
     sleeve: "#BC640B", // collar and near arm: told from the body by tone alone
     sleeveFar: "#86420A",
@@ -295,11 +297,11 @@ export const poster = {
     spark: "#2F7BFF", // a spark's edge
     glow: ["#F2FAFF", "#A9D4FF", "#3F8DFF"], // its light, from the middle out
     water: "#7FD6D2", // the wet film
-    haze: ["#2A6F7A", "#184450"], // damp air on the dark wall, near and far
   },
   toward: [0.66, -0.75], // the light is up and to the right
   rim: 5, // off-white edge on the lit side
   line: 4.2, // dark edge on the other
+  damp: 0.05, // how far a humid day tints the dark toward the water's color
   shade: 0.62, // how far a thing outside the light goes to the night
   closeRim: 14, // the same two on the shoe close-up...
   closeLine: 11,

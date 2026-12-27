@@ -15,12 +15,12 @@ import {
   wristAt,
 } from "./child";
 import { DOOR, flinched, hookPose, reachAt } from "./hook";
-import { add, along, clamp, mixP, P, pop, ramp, ss } from "./kit";
+import { add, along, blob, clamp, ellipse, mixP, P, pop, ramp, ss } from "./kit";
 import { Cam, Dusk, duskOff, Light, LightCut, lightOf, mixCam, mixLight, View } from "./light";
 import { Door, Glow, Knob, knobFace, knobRest, Spark, SparkSpec, Wall } from "./set";
 import { Charge, inTurn, opensAt, play } from "./shot";
 import { Sign } from "./signs";
-import { lifts, STEP_F, walkPose } from "./walk";
+import { lifts, STEP_F, STRIDE, walkPose } from "./walk";
 
 // The room with the door and the child in it. `start` names the moment the
 // shot opens on: "hook", side on at the door with the hand out, or "walk",
@@ -66,6 +66,25 @@ export const stageAt = (el: ElementTimeline, frame: number): StageView | null =>
   if (p.start === "hook") return hookView(el, frame, opens, common);
   throw new Error(`Stage ${el.spec.id}: unknown start ${p.start}`);
 };
+// What either start can be told to do. `pulse` is worked out apart (pulses).
+type Room = Pick<StageView, "cam" | "light" | "dusk" | "quiet" | "prints">;
+const roomActions = (v: Room, frame: number): Record<string, (a: Action) => void> => ({
+  camera: (a) => void (v.cam = mixCam(v.cam, a.params as Cam, phase(a, frame))),
+  setLight: (a) => {
+    const e = phase(a, frame);
+    v.light = mixLight(v.light, lightOf(a.params.light), e);
+    if (a.params.dusk === "off") v.dusk = duskOff(v.dusk, e);
+    // The solid step stays under the caption until the floor has come up past it.
+    if (a.params.quiet === false) v.quiet *= 1 - ss(ramp(e, 0.86, 1));
+  },
+  prints: (a) => {
+    (a.params.at as number[]).forEach((x, i, all) => {
+      const at = a.from + ((a.to - a.from) * (i + 1)) / (all.length + 1);
+      v.prints.push({ at: [x, i % 2 ? -8 : 12], s: pop((frame - at) / VIDEO.fps) });
+    });
+  },
+  pulse: () => {},
+});
 type Common = Pick<StageView, "cam" | "light" | "dusk" | "quiet" | "inLight">;
 
 // ---------------------------------------------------------------- the walk
@@ -74,7 +93,7 @@ const walkView = (el: ElementTimeline, frame: number, common: Common): StageView
   const from = el.spec.props.frame as number;
   const a = el.actions.find((q) => q.action === "walk");
   const i = from + (a ? Math.max(0, frame - a.from) : 0);
-  let { cam } = common;
+  const room: Room = { ...common, prints: [] };
   if (a) {
     // The camera goes along at the child's average speed over a step: locked to
     // their hips it would make the room jerk with every stride. Only their
@@ -85,8 +104,9 @@ const walkView = (el: ElementTimeline, frame: number, common: Common): StageView
       return sum / (STEP_F + 1);
     };
     const { from: c0, to: c1 } = a.params.cam as { from: Cam; to: Cam };
-    cam = { ...c0, x: mean(i) - lerp(mean(0) - c0.x, mean(WALK_N) - c1.x, ss(clamp(i / WALK_N))) };
+    room.cam = { ...c0, x: mean(i) - lerp(mean(0) - c0.x, mean(WALK_N) - c1.x, ss(clamp(i / WALK_N))) };
   }
+  play(el, frame, { ...roomActions(room, frame), walk: () => {} });
   const pose = poseAt(i);
   // Standing, they breathe and glance at the knob.
   const rest = ss(ramp(i, WALK_N - 14, WALK_N + 4));
@@ -100,14 +120,13 @@ const walkView = (el: ElementTimeline, frame: number, common: Common): StageView
   const age = (l: (typeof all)[number]) => (l.s * STEP_F <= WALK_FROM + from ? 9 : (f - l.s * STEP_F) / VIDEO.fps);
   return {
     ...common,
-    cam,
-    doorX: WALK_DOOR,
+    ...room,
+    doorX: WALK_DOOR + ((el.spec.props.ahead as number | undefined) ?? 0) * STRIDE, // `ahead`: steps still to go when they stop
     pose,
     // Both signs of a pair start at the lift: + where the foot stood, - from
     // the sole up through the body. The camera travels, so an old + leaves.
     plus: all.map((l) => ({ at: l.at, s: pop(age(l)), r: BODY_CHARGE_R, passing: true })),
     minus: all.map((l, n) => ({ at: climb(pose, l.near, n, ss(ramp(age(l), 0.02, 0.25))), s: pop(age(l)) * swell(n), r: BODY_CHARGE_R })),
-    prints: [],
   };
 };
 const poseAt = (i: number) => {
@@ -131,16 +150,17 @@ const climb = (pose: Pose, near: boolean, n: number, t: number): P => {
 
 // ---------------------------------------------------------------- at the door
 
-// The four - jammed into the fingertip, from its middle: overlapping, but each
-// bar still to be seen.
-const JAM: P[] = [[-41, 6], [-20, -9], [-2, 8], [14, -8]];
+// The four - jammed into the finger, from its tip: overlapping, small and right
+// behind it, so that the tip and the gap in front of it stay clear.
+const JAM: P[] = [[-41, 5], [-33, -3], [-25, 5], [-18, -2]];
+const JAM_R = 10;
 
 const hookView = (el: ElementTimeline, frame: number, opens: number, common: Common): StageView => {
   const p = el.spec.props;
   const knob: P = [DOOR + KNOB.dx, KNOB.y];
   const face = knobFace(knob, KNOB.r);
   const hold: Pose["hold"] = p.hold ?? "point";
-  let { cam, light, dusk, quiet } = common;
+  const room: Room = { ...common, prints: [] };
   let gap = (p.gap as number | undefined) ?? 61;
   let raised = 0;
   const lift = el.actions.find((a) => a.action === "pose" && a.params.handN)?.params.handN.raise ?? 0;
@@ -158,19 +178,11 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
 
   const spark: SparkSpec = { a: tipOf(pose), b: face, seed: 3, power: 0 };
   let sparkFrom: number | null = p.spark?.on ? opens : null;
-  const prints: StageView["prints"] = [];
   const slot = (i: number) => hookSlot(pose, i);
   const minus: Charge[] = p.minus ? [0, 1, 2, 3].map((i) => ({ at: slot(i), s: 1, r: HOOK_CHARGE_R })) : [];
 
   play(el, frame, {
-    camera: (a) => void (cam = mixCam(cam, a.params as Cam, phase(a, frame))),
-    setLight: (a) => {
-      const e = phase(a, frame);
-      light = mixLight(light, lightOf(a.params.light), e);
-      if (a.params.dusk === "off") dusk = duskOff(dusk, e);
-      // The solid step stays under the caption until the floor has come up past it.
-      if (a.params.quiet === false) quiet *= 1 - ss(ramp(e, 0.86, 1));
-    },
+    ...roomActions(room, frame),
     pose: (a) => {
       const e = phase(a, frame);
       const { head, handN, ...rest } = a.params;
@@ -187,12 +199,6 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
       pose = hand();
       pose.lean += 1.5 * Math.sin(Math.PI * e);
     },
-    prints: (a) => {
-      (a.params.at as number[]).forEach((x, i, all) => {
-        const at = a.from + ((a.to - a.from) * (i + 1)) / (all.length + 1);
-        prints.push({ at: [x, i % 2 ? -8 : 12], s: pop((frame - at) / VIDEO.fps) });
-      });
-    },
     spark: (a) => {
       sparkFrom = a.from;
     },
@@ -206,7 +212,7 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
         const shiver = e < 1 ? 0 : 1.2;
         const jam = add(tipOf(pose), add(JAM[i], [shiver * Math.sin(frame * 0.9 + i * 2), shiver * Math.cos(frame * 1.1 + i)]));
         m.at = along([...way, jam], e);
-        m.r = lerp(HOOK_CHARGE_R, 18, e);
+        m.r = lerp(HOOK_CHARGE_R, JAM_R, e);
       });
     },
     discharge: (a) => {
@@ -226,27 +232,25 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
     },
     flinch: (a) => {
       const s = (frame - a.from) / VIDEO.fps;
-      const before = spark.a;
       pose = flinched(pose, s);
-      // The bolt stretches after the finger and dies as the gap opens.
-      spark.a = mixP(before, tipOf(pose), clamp(s / 0.2));
-      spark.power = 1 - ss(ramp(s, 0.07, 0.24));
+      // Out before the hand is away: the bolt never stretches after it.
+      spark.power = 1 - ramp(frame, a.from, a.from + 2);
     },
   });
 
   if (sparkFrom !== null) {
-    const every = (p.spark.every as number | undefined) ?? poster.sparkEvery;
+    const every = (p.spark?.every as number | undefined) ?? poster.sparkEvery;
     const flinch = el.actions.find((a) => a.action === "flinch" && frame >= a.from);
     // It keeps its last shape while it dies.
     const age = (flinch ? Math.min(frame, flinch.from) : frame) - sparkFrom;
     spark.seed = 3 + Math.floor(age / every);
-    const on = p.spark.on ? 1 : clamp((frame - sparkFrom + 1) / 3);
+    const on = p.spark?.on ? 1 : clamp((frame - sparkFrom + 1) / 3);
     spark.power = flinch ? spark.power : on;
-    if (!flinch) spark.a = tipOf(pose);
+    spark.a = tipOf(pose);
   }
   const swell = pulses(el, frame);
   minus.forEach((m, i) => (m.s *= swell(i)));
-  return { ...common, cam, light, dusk, quiet, doorX: DOOR, pose, spark, plus: [], minus, prints };
+  return { ...common, ...room, doorX: DOOR, pose, spark, plus: [], minus };
 };
 
 // pulse {part: minus}: the signs swell one after another.
@@ -262,16 +266,12 @@ const pulses = (el: ElementTimeline, frame: number) => {
 
 // ---------------------------------------------------------------- drawing
 
+// The sole's heel and ball, apart, as a shoe leaves them.
+const PRINT =
+  ellipse(-44, 0, 21, 21) +
+  blob([[-6, -14], [14, -27], [44, -32], [72, -23], [82, 0], [72, 21], [44, 28], [14, 22], [-6, 13], [-11, 0]]);
 const Print: React.FC<{ at: P; s: number }> = ({ at, s }) =>
-  s <= 0 ? null : (
-    <path
-      transform={`translate(${at[0]} ${at[1]}) scale(${s} ${s * 0.5})`}
-      d="M-46 0C-46-26 -10-24 10-20C40-30 66-22 66 0C66 22 40 30 10 20C-10 24-46 26-46 0Z"
-      fill={c.white}
-      opacity={0.75}
-      data-see="print"
-    />
-  );
+  s <= 0 ? null : <path transform={`translate(${at[0]} ${at[1]}) scale(${s} ${s * 0.68})`} d={PRINT} fill={c.white} opacity={0.8} data-see="print" />;
 
 export const Stage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, scene }) => {
   const v = stageAt(el, scene.frame);
@@ -313,7 +313,7 @@ const StagePicture: React.FC<StageView> = ({ cam, doorX, light, dusk, quiet, pos
         {plus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="+" flat={0.86} passing={q.passing ? i : undefined} />
         ))}
-        {inLight ? null : <Child pose={pose} />}
+        {inLight ? null : <Child pose={pose} dim={dusk < VIDEO.height - 400} />}
         {minus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="-" passing={q.passing ? i : undefined} />
         ))}

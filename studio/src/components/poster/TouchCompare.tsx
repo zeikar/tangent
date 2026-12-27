@@ -2,8 +2,8 @@ import React from "react";
 import { ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
 import { poster, VIDEO } from "../../style/theme";
 import { Figure, Piece, Tf } from "./figure";
-import { GRIP_WRIST, gripPieces, gripSeat, HAND_WRIST, onHand, pointPieces, sleevePieces } from "./hands";
-import { add, along, mixP, P, ss } from "./kit";
+import { closeHand, gripSeat, onHand } from "./hands";
+import { add, along, mixP, P, ramp, ss } from "./kit";
 import { BACK, throughKey } from "./KeyStage";
 import { Cam, LightCut, lightOf, LightSpec, mixCam, View } from "./light";
 import { DoorClose, Knob, knobFace, knobRest } from "./set";
@@ -17,11 +17,12 @@ import { Sign } from "./signs";
 const { color: c } = poster;
 const LIGHT: LightSpec = { wedge: [[-300, -200], [600, -200], [700, 1190], [-300, 1262]], mid: [-300, 600] };
 const [TIP_X, KNOB_X, KNOB_R] = [655, 862, 132];
-const ROWS = { bare: 460, key: 985 } as const;
-// Jammed in the fingertip: overlapping, but each bar still to be seen.
-const JAM: P[] = [[-72, 10], [-36, -16], [-4, 14], [24, -14]];
+const ROWS = { bare: 450, key: 925 } as const;
+// Jammed in the finger, behind its tip: overlapping, but each bar still to be
+// seen, and the tip and the gap in front of it clear.
+const JAM: P[] = [[-116, 8], [-90, -10], [-64, 10], [-42, -8]];
 // The back of the bare hand, two by two.
-const BARE_BACK: P[] = [[-222, -18], [-292, -26], [-232, 48], [-302, 40]];
+const BARE_BACK: P[] = [[-296, 40], [-368, 62], [-304, 112], [-376, 134]];
 
 type RowView = { tf: Tf; knob: P; minus: Charge[]; pieces: Piece[] };
 type CompareView = { cam: Cam; rows: RowView[] };
@@ -33,19 +34,18 @@ export const compareAt = (el: ElementTimeline, frame: number): CompareView | nul
   let cam = p.cam as Cam;
   const row = (kind: keyof typeof ROWS): RowView => {
     const y = ROWS[kind];
-    const tf: Tf = { at: [TIP_X, y + 10], deg: -8, s: 1.12 };
+    const tf: Tf = { at: [TIP_X, y + 10], deg: -8, s: 0.9 };
     const knob: P = [KNOB_X, y];
-    const sleeve = (wrist: number) => sleevePieces(tf, wrist, [onHand(tf, [-wrist - 300, 40]), [-420, y + 190]]);
+    const hold = kind === "bare" ? "point" : "key";
     return {
       tf,
       knob,
-      minus: [0, 1, 2, 3].map((i) => ({ at: onHand(tf, kind === "bare" ? BARE_BACK[i] : BACK[3 - i]), s: 1, r })),
-      pieces:
-        kind === "bare" ? [...pointPieces(tf), ...sleeve(HAND_WRIST)] : [...gripPieces(tf), ...sleeve(GRIP_WRIST + 40)],
+      minus: [0, 1, 2, 3].map((i) => ({ at: onHand(tf, kind === "bare" ? BARE_BACK[i] : BACK[i]), s: 1, r })),
+      pieces: closeHand(hold, tf, [onHand(tf, [-800, 150]), [-420, y + 230]]),
     };
   };
   const [bare, key] = [row("bare"), row("key")];
-  const spot = onHand(bare.tf, [-16, -8]);
+  const spot = onHand(bare.tf, [0, 0]);
   let held = false;
   // Jammed, the four push at each other; parted, they rest.
   const jam = (i: number): P =>
@@ -55,7 +55,7 @@ export const compareAt = (el: ElementTimeline, frame: number): CompareView | nul
     gather: (a) =>
       [0, 1, 2, 3].forEach((i) => {
         const e = ss(inTurn(a, frame, i, 4, 11));
-        const knuckle = onHand(bare.tf, [-190, -40]);
+        const knuckle = onHand(bare.tf, [-190, -6]);
         bare.minus[i].at = along([bare.minus[i].at, knuckle, jam(3 - i)], e);
         key.minus[i].at = mixP(key.minus[i].at, onHand(key.tf, gripSeat(i)), e);
       }),
@@ -63,14 +63,14 @@ export const compareAt = (el: ElementTimeline, frame: number): CompareView | nul
       held = true;
       [0, 1, 2, 3].forEach((i) => (bare.minus[i].at = jam(3 - i)));
     },
-    // Both fours land on their knobs on the same frame, two by two.
+    // Above, one after another through the one spot; below, all four side by
+    // side. Both fours are on their knobs on the same frame.
     pass: (a) =>
       [0, 1, 2, 3].forEach((i) => {
         const e = ss(inTurn(a, frame, i, 4, 17));
-        const rest = (q: RowView) => [knobFace(q.knob, KNOB_R), knobRest(q.knob, KNOB_R, i)];
-        bare.minus[i].at = along([bare.minus[i].at, onHand(bare.tf, [-2, -8]), ...rest(bare)], e, false);
-        key.minus[i].at = along([...throughKey(key.tf, i), ...rest(key)], e, false);
-        for (const q of [bare, key]) q.minus[i].r = lerp(r, 34, e);
+        const rest = (q: RowView): [P, P] => [knobFace(q.knob, KNOB_R), knobRest(q.knob, KNOB_R, i)];
+        bare.minus[i] = { ...bare.minus[i], at: along([bare.minus[i].at, onHand(bare.tf, [0, 0]), ...rest(bare)], e, false), r: lerp(r, 34, e) };
+        key.minus[i] = { ...key.minus[i], ...throughKey(key.tf, i, ramp(frame, a.from, a.to), ...rest(key), r) };
       }),
   });
   return { cam, rows: [bare, key] };

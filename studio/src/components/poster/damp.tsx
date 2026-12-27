@@ -3,8 +3,8 @@ import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
 import { P, ramp, ss } from "./kit";
 
-// Water in the shoe close-up: the film a charge can leave along, and the damp
-// air of a humid day.
+// Water in the shoe close-up on a humid day: the film a charge can leave along,
+// and beads standing on it.
 
 const { color: c } = poster;
 
@@ -45,31 +45,24 @@ export const WetLine: React.FC<{ at: P; s: number; wet: number }> = ({ at, s, we
   );
 };
 
-// Damp air: banks of haze, each a few flat bars lying level with round ends,
-// drifting sideways in the dark. Level and slow: nothing falls, so it can't be
-// taken for rain. Bars are [x from the bank's middle, y, length, near 0 or far
-// 1]; `humid` going to 0 thins the banks away one after another.
-const BAR = 24; // thickness
-const BANKS: { at: P; bars: (readonly [number, number, number, 0 | 1])[] }[] = [
-  { at: [800, 60], bars: [[-60, 0, 300, 1], [70, 46, 380, 0], [-10, 92, 210, 1]] },
-  { at: [130, 330], bars: [[40, 0, 190, 1], [-60, 46, 260, 0]] },
-  { at: [1090, 330], bars: [[40, 0, 280, 1], [-30, 46, 240, 0], [60, 92, 220, 1]] },
-  { at: [-20, 640], bars: [[30, 0, 250, 0], [-40, 46, 210, 1]] },
-  { at: [1160, 700], bars: [[0, 0, 230, 0], [50, 46, 260, 1]] },
-  { at: [300, -60], bars: [[0, 0, 260, 1], [90, 46, 200, 0]] },
+// Beads of water standing on the wet shoe and rug, still: [x, y, r] from the
+// sole's bottom under the heel, clear of the signs. They dry up one by one.
+// prettier-ignore
+const BEADS: (readonly [number, number, number])[] = [
+  [92, -172, 14], [318, -150, 12], [204, -214, 10], [-72, 60, 15], [644, 70, 14], [420, 128, 11],
 ];
-export const HumidAir: React.FC<{ humid: number; t: number }> = ({ humid, t }) => (
+export const Beads: React.FC<{ at: P; s: number; wet: number }> = ({ at, s, wet }) => (
   <>
-    {BANKS.map(({ at, bars }, i) =>
-      bars.map(([x, y, len, far], n) => {
-        const from = ((i * 3 + n) / (BANKS.length * 3)) * 0.6;
-        const k = ss(ramp(humid, from, from + 0.4));
-        if (k <= 0) return null;
-        const w = len * lerp(0.3, 1, k);
-        const cx = at[0] + x + (far ? -14 : 26) * Math.sin(t * 0.9 + i * 1.3 + n * 0.7);
-        const h = BAR * k;
-        return <rect key={`${i}-${n}`} x={cx - w / 2} y={at[1] + y - h / 2} width={w} height={h} rx={h / 2} fill={c.haze[far]} />;
-      }),
-    )}
+    {BEADS.map(([x, y, r], i) => {
+      const from = (0.5 * ((i * 4) % BEADS.length)) / BEADS.length;
+      const k = ss(ramp(wet, from, from + 0.4));
+      return k <= 0 ? null : (
+        <g key={i} transform={`translate(${at[0] + x * s} ${at[1] + y * s}) scale(${k * s})`}>
+          <ellipse rx={r * 1.1 + 2.5} ry={r * 0.9 + 2.5} fill={c.night} />
+          <ellipse rx={r * 1.1} ry={r * 0.9} fill={c.water} />
+          <circle cx={r * 0.34} cy={-r * 0.3} r={r * 0.3} fill={c.signInk} />
+        </g>
+      );
+    })}
   </>
 );

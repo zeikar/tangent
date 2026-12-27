@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import storyboard from "../../../../episodes/007-static-electricity/storyboard.json";
 import cues from "../../../../episodes/007-static-electricity/cues.json";
-import { ElementTimeline, resolveTimeline } from "../../storyboard/timeline";
+import { Action, ElementTimeline, resolveTimeline } from "../../storyboard/timeline";
 import { hairSpan } from "./hook";
-import { keyAt } from "./KeyStage";
+import { gripSeat, onHand } from "./hands";
+import { ENTERED, keyAt, throughKey } from "./KeyStage";
 import { toScreen } from "./light";
 import { shoeAt } from "./ShoeStage";
 import { stageAt, WALK_N } from "./Stage";
@@ -43,6 +44,42 @@ describe("charges", () => {
   it("are the same four through the key and in both rows of the comparison", () => {
     for (const { v } of views(shot("key"), keyAt)) expect(v.minus).toHaveLength(4);
     for (const { v } of views(shot("compare"), compareAt)) expect(v.rows.map((r) => r.minus.length)).toEqual([4, 4]);
+  });
+});
+
+describe("charges through the key", () => {
+  // One line of four across the front finger would be the bare finger's picture.
+  it("leave the four fingers together, side by side, and meet only in the metal", () => {
+    const tf = { at: [0, 0] as const, deg: -8, s: 1 };
+    const at = (i: number, t: number) => throughKey(tf, i, t, [80, 0], [140, 0], 28);
+    for (let t = 0; t <= ENTERED; t += ENTERED / 12) {
+      const all = [0, 1, 2, 3].map((i) => at(i, t));
+      const gone: number[] = [];
+      all.forEach((q, i) => {
+        const [from, to] = [onHand(tf, gripSeat(i)), at(i, ENTERED).at];
+        gone[i] = (q.at[1] - from[1]) / (to[1] - from[1]);
+        expect(gone[i]).toBeCloseTo(gone[0], 6); // all as far on their way as the first
+        if (i) expect(all[i - 1].at[0] - q.at[0]).toBeGreaterThan(30); // each in its own lane
+      });
+    }
+  });
+});
+
+describe("a shot told something it can't do", () => {
+  const act = (action: string, params = {}): Action => ({ action, params, from: 0, to: 10, ease: (t) => t });
+  const told = (id: string, actions: Action[], props = {}): ElementTimeline => {
+    const el = shot(id);
+    return { ...el, spec: { ...el.spec, visibleAtStart: true, props: { ...el.spec.props, ...props } }, start: 0, actions };
+  };
+  it("says so", () => {
+    expect(() => stageAt(told("walk1", [act("wlak")]), 5)).toThrow(/walk1: unknown action wlak/);
+    expect(() => stageAt(told("touch", [act("gahter")]), 5)).toThrow(/touch: unknown action gahter/);
+    expect(() => keyAt(told("key", [], { minus: 5 }), 5)).toThrow(/room for 4/);
+  });
+  it("moves the camera and swells the signs on either start, and sparks without a spark prop", () => {
+    const cam = { x: 0, y: -300, zoom: 1 };
+    for (const id of ["walk1", "touch"]) expect(stageAt(told(id, [act("camera", cam), act("pulse", { part: "minus" })]), 20)!.cam.zoom).toBeCloseTo(1);
+    expect(stageAt(told("touch", [act("spark", { on: true })], { spark: undefined }), 5)!.spark!.power).toBe(1);
   });
 });
 

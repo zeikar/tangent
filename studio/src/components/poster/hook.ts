@@ -13,7 +13,7 @@ export const TIP: P = [166, -397]; // the fingertip at the spark
 export const reachAt = (hold: Pose["hold"], face: P, gap: number): { tip: P; deg: number } =>
   hold === "key"
     ? { tip: [face[0] - gap, -396 + 0.46 * gap], deg: -12 }
-    : { tip: [face[0] - gap, TIP[1] + 0.35 * Math.max(0, gap - 61)], deg: -15 };
+    : { tip: [face[0] - gap, TIP[1] + 0.35 * Math.max(0, gap - 61)], deg: -4 };
 
 export const hookPose = (hold: Pose["hold"], tip: P, deg: number): Pose => ({
   at: [0, 0],
@@ -25,12 +25,11 @@ export const hookPose = (hold: Pose["hold"], tip: P, deg: number): Pose => ({
   footN: { heel: [-34, 8], deg: 0 },
   footF: { heel: [22, -14], deg: 0 },
   handN: { wrist: wristAt(hold, tip, deg), deg },
-  handF: { wrist: [62, -288], deg: 70 },
+  handF: { wrist: [8, -356], deg: 40 }, // behind the body: below the hem it would be a smudge in the dark
   open: 0,
   twist: 0,
   hips: 0,
   hold,
-  curl: 0.05,
   mouth: 0.72,
   eye: 1.05,
   brow: 0.55,
@@ -50,15 +49,16 @@ export const flinched = (p: Pose, t: number): Pose => {
   const calm = ss(ramp(t, 1.25, 2.3));
   const deg0 = p.handN.deg;
   const tip0: P = [p.handN.wrist[0], p.handN.wrist[1]];
-  const back = mixP(tip0, [tip0[0] - 58, tip0[1] + 28], q);
+  const back = mixP(tip0, [tip0[0] - 42, tip0[1] + 22], q);
   return {
     ...p,
     hip: p.hip - 3 * q,
     lean: p.lean - 3 * q,
     head: { off: [p.head.off[0] + 2 * q, p.head.off[1] - 3 * q], deg: p.head.deg - 3 * q },
-    handN: { wrist: mixP(back, [4, -262], calm), deg: lerp(deg0 - 14 * q, 58, calm) },
-    handF: { wrist: [p.handF.wrist[0] - 8 * q, p.handF.wrist[1] - 8 * q], deg: p.handF.deg },
-    curl: lerp(Math.max(0, Math.min(1, p.curl + 0.6 * q)), 0.95, calm),
+    handN: { wrist: mixP(back, [4, -262], calm), deg: lerp(deg0 + 9 * q, 58, calm) },
+    handF: { wrist: mixP(p.handF.wrist, [62, -288], calm), deg: lerp(p.handF.deg, 70, calm) },
+    // drawing after drawing: caught half open, spread, and later let go again
+    hold: t < 0.05 ? "point" : t < 0.12 ? "half" : calm < 0.35 ? "open" : calm < 0.6 ? "half" : "fist",
     mouth: lerp(lerp(p.mouth, 1, face), 0.3, calm),
     eye: lerp(lerp(p.eye, 1.35, face), 1.1, calm),
     brow: lerp(lerp(p.brow, 1, face), 0.4, calm),

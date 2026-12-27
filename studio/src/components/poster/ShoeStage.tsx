@@ -1,7 +1,7 @@
 import React from "react";
 import { Action, bump, ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
 import { poster, VIDEO } from "../../style/theme";
-import { FILM, HumidAir, WetLine, WetPatch } from "./damp";
+import { Beads, FILM, WetLine, WetPatch } from "./damp";
 import { Figure } from "./figure";
 import { add, along, clamp, mixP, P, pop, ramp, ss, tube } from "./kit";
 import { Cam, Light, LightCut, lightOf, LightSpec, mixCam, View } from "./light";
@@ -39,9 +39,7 @@ export type ShoeView = {
   places: Place[];
   flyers: Flyer[];
   signR: number;
-  humid: number;
   wet: number;
-  t: number;
 };
 
 const FLY = 10; // frames a crossing grain is in the air
@@ -49,14 +47,12 @@ const BACK = 15;
 const sec = (frames: number) => frames / VIDEO.fps;
 
 export const shoeAt = (el: ElementTimeline, frame: number): ShoeView | null => {
-  const opens = opensAt(el, frame);
-  if (opens === null) return null;
+  if (opensAt(el, frame) === null) return null;
   const p = el.spec.props;
   let cam = p.cam as Cam;
   let lift = p.lift as number;
   let dx = 0;
   let press = 0;
-  let humid = (p.humid as number | undefined) ?? 0;
   let wet = (p.wet as number | undefined) ?? 0;
   const places: Place[] = (p.seats as number[]).map((x, i) => ({ x, rug: p.rug[i], sole: p.sole[i], rugS: 1, soleS: 1 }));
   const flyers: Flyer[] = [];
@@ -69,14 +65,13 @@ export const shoeAt = (el: ElementTimeline, frame: number): ShoeView | null => {
     },
     slide: (a) => void (dx = lerp(dx, a.params.dx, phase(a, frame))),
     camera: (a) => void (cam = mixCam(cam, a.params as Cam, phase(a, frame))),
-    air: (a) => void (humid = lerp(humid, a.params.humid, phase(a, frame))),
     wet: (a) => void (wet = lerp(wet, a.params.on ? 1 : 0, phase(a, frame))),
     ...Object.fromEntries(["cross", "goBack", "tryBack", "pulse", "sign", "leak"].map((k) => [k, () => {}])),
   });
   const soleAt = (i: number): P => [places[i].x + dx, SHOE_AT[1] - lift - SOLE_Y];
 
   play(el, frame, {
-    ...Object.fromEntries(["setFoot", "slide", "camera", "air", "wet"].map((k) => [k, () => {}])),
+    ...Object.fromEntries(["setFoot", "slide", "camera", "wet"].map((k) => [k, () => {}])),
     // One after another from heel to toe, a grain jumps straight up into the
     // sole and leaves a ring. `signed`: it lands as - and its ring turns +, on
     // the same frame.
@@ -187,9 +182,7 @@ export const shoeAt = (el: ElementTimeline, frame: number): ShoeView | null => {
     places,
     flyers,
     signR: p.signR,
-    humid,
     wet,
-    t: sec(frame - opens),
   };
 };
 // The frame part n of a `cross` lands on (inTurn's own schedule).
@@ -206,16 +199,18 @@ export const ShoeStage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el,
   return v ? <ShoePicture {...v} /> : null;
 };
 
-const ShoePicture: React.FC<ShoeView> = ({ cam, light, lift, dx, press, places, flyers, signR, humid, wet, t }) => {
+const ShoePicture: React.FC<ShoeView> = ({ cam, light, lift, dx, press, places, flyers, signR, wet }) => {
   const at: P = [SHOE_AT[0] + dx, SHOE_AT[1] - lift];
   const q = (x: number, y: number): P => [at[0] + x * SCALE, at[1] + y * SCALE];
   const shoe = shoePieces(at, 0, SCALE).map((p) => ({ ...p, see: "shoe" }));
   const leg = tube([q(-560, -1850), q(-250, -1250), q(-20, -800), q(142, -290)], [240, 205, 176, 132], true);
-  // The shadow falls away from the light and slips off the sole as it lifts.
+  // The shadow falls away from the light. Standing, it runs right up under the
+  // sole; the moment the shoe lifts it lets go of it and slips off.
   const sx = dx - 0.16 * lift;
-  const shadow = `M${256 + sx} 1050H${766 + sx}C${880 + sx} 1050 ${880 + sx} 1138 ${756 + sx} 1138H${236 + sx}C${150 + sx} 1138 ${160 + sx} 1050 ${256 + sx} 1050Z`;
-  const give = 7 * press; // the rug gives under it
-  const flat = `translate(${at[0] + 300} ${at[1] + give}) scale(${1 + 0.05 * press} ${1 - 0.06 * press}) translate(${-at[0] - 300} ${-at[1]})`;
+  const top = lerp(SHOE_AT[1] - 14, 1050, ss(ramp(lift, 0, 34)));
+  const shadow = `M${256 + sx} ${top}H${766 + sx}C${880 + sx} ${top} ${880 + sx} 1138 ${756 + sx} 1138H${236 + sx}C${150 + sx} 1138 ${160 + sx} ${top} ${256 + sx} ${top}Z`;
+  const give = 14 * press; // the rug gives under it
+  const flat = `translate(${at[0] + 300} ${at[1] + give}) scale(${1 + 0.06 * press} ${1 - 0.1 * press}) translate(${-at[0] - 300} ${-at[1]})`;
   return (
     <svg width={VIDEO.width} height={VIDEO.height} style={{ position: "absolute" }}>
       <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />
@@ -225,7 +220,7 @@ const ShoePicture: React.FC<ShoeView> = ({ cam, light, lift, dx, press, places, 
           dark={
             <>
               <Wall lit={false} horizon={HORIZON} />
-              {humid > 0 ? <HumidAir humid={humid} t={t} /> : null}
+              {wet > 0 ? <rect x={-400} y={-400} width={1900} height={2700} fill={c.water} opacity={poster.damp * wet} /> : null}
             </>
           }
         >
@@ -242,6 +237,7 @@ const ShoePicture: React.FC<ShoeView> = ({ cam, light, lift, dx, press, places, 
             outline
           />
         </g>
+        <Beads at={at} s={SCALE} wet={wet} />
         {places.map((s, i) => (
           <React.Fragment key={i}>
             <Standing token={s.rug} at={[s.x, RUG_Y + give]} r={signR} s={s.rugS} floor />
