@@ -31,3 +31,6 @@
 - 2026-12-27 · storyboard · approved (41.7 s). Notes for production: the humid
   air must not look like rain, the hand holding the key is redrawn less stiff,
   and the shoe gets a sole so it doesn't read as a sock.
+- 2026-12-27 · first look · the hands look awkward: they are redrawn from a new
+  hand reference (pointing, startled, a real key grip). Fix round 1 combines
+  this with QA round 1 and the cut critique.
