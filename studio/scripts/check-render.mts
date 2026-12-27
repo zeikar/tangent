@@ -20,6 +20,7 @@ import { checks, content, VIDEO, zone } from "../src/style/theme.ts";
 import { blocksOff, type Box, envelopeLag, ffprobe, levels, loudness, pcm, pixelPass } from "./check/media.mts";
 import { cuesSha256, cuesStale } from "./cues-fresh.mts";
 import { readTag, studioSha256 } from "./fingerprint.mts";
+import { actsOf, firstDifference } from "./check/acts.mts";
 import { bundleStudio, type ElementSnap, type FrameSnap, probeFrames, renderStills, type Seen, type TextItem } from "./probe.mts";
 
 type Status = "pass" | "warn" | "fail" | "skip";
@@ -200,6 +201,11 @@ const captionBand = new Set(["captions", "logo"]);
 // they mark as must-see are (`seen` below), and that captions stand on dark.
 const fullOn = (s: FrameSnap) => s.els.filter((e) => e.sees);
 const isFull = snaps.map((s) => fullOn(s).length > 0);
+const fullIds = new Set(snaps.flatMap((s) => fullOn(s).map((e) => e.id)));
+// The caption checks and `still` need what the pixel pass measures only for the
+// poster look, and the player draws its ground and captions by the same key.
+if (fullIds.size && !poster)
+  throw new Error(`storyboard.json has full-frame pictures (${[...fullIds].join(", ")}) but no "look": "poster" at its top level: add it and render again`);
 
 // Geometry helpers over probe snapshots.
 const inflate = ([l, t, r, b]: Box, d: number): Box => [l - d, t - d, r + d, b + d];
@@ -635,45 +641,100 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
   });
 }
 
-// ---- Reaction: each beat's first word to the first visible change --------------------------------
+// ---- Reaction and cues: what a word sets off is seen right after it ------------------------------------
+// On the ground, any visible change after the word is the cue's. A full-frame
+// picture moves all the time, so there each cue is held against the same frame
+// without it (check/acts.mts): the frame its limit falls on, then, if that shows
+// nothing yet, halfway through its action and at its end.
+const acts = actsOf(storyboard, cues, (id) => fullIds.has(id));
+const actRows = await (async () => {
+  const last = cues.durationInFrames - 1;
+  const o = {
+    serveUrl,
+    id: slug,
+    storyboard,
+    cues,
+    width: VIDEO.width,
+    rows: [zone.visual.top, zone.visual.bottom] as [number, number],
+    level: checks.changeLevel,
+    pixels: checks.changePixels,
+  };
+  const soon = [checks.reactionFrames, checks.cueFrames];
+  const first = await firstDifference(acts.map((act) => ({ act, frames: soon.map((n) => Math.min(last, act.frame + n)) })), o);
+  const quiet = acts.filter((_, i) => first[i] === null);
+  const later = await firstDifference(
+    quiet.map((act) => {
+      const ends = act.cues.map((i) => {
+        const { target, action } = storyboard.beats[act.beat].cues[i];
+        return timeline.elements.find((e) => e.id === target)!.actions.find((q) => q.action === action && q.from === act.frame)?.to ?? act.frame;
+      });
+      const to = Math.max(...ends);
+      return { act, frames: [Math.round((act.frame + to) / 2), to].map((f) => Math.min(last, f)) };
+    }),
+    o,
+  );
+  return acts.map((act, i) => ({ ...act, beat: storyboard.beats[act.beat].id as string, seen: first[i] ?? later[quiet.indexOf(act)] ?? null }));
+})();
+
 {
   const rows = beatFirstWord.map((b) => {
-    if (!b.hasCue) return { ...b, latency: null as number | null, status: "skip" as Status };
-    const latency = px.reaction.get(b.frame) ?? null;
-    return { ...b, latency, status: (latency !== null && latency <= checks.reactionFrames ? "pass" : "fail") as Status };
+    if (!b.hasCue) return { ...b, latency: null as number | null, by: "", status: "skip" as Status };
+    const own = actRows.filter((a) => a.beat === b.beat && Math.abs(a.frame - b.frame) <= 1);
+    const seen = own.flatMap((a) => (a.seen === null ? [] : [a.seen - a.frame]));
+    const latency = own.length ? (seen.length ? Math.min(...seen) : null) : (px.reaction.get(b.frame) ?? null);
+    return { ...b, latency, by: own.length ? "≤" : "+", status: (latency !== null && latency <= checks.reactionFrames ? "pass" : "fail") as Status };
   });
   add({
     id: "reaction",
     status: worst(rows.map((r) => r.status).filter((s) => s !== "skip")),
     summary:
-      rows.map((r) => `${r.beat} ${r.status === "skip" ? "—" : r.latency === null ? "none" : `+${r.latency}`}`).join(", ") +
-      ` (frames from each beat's first word to the first visible change; — = no cue on that word; limit ${checks.reactionFrames})`,
-    details: rows,
+      rows.map((r) => `${r.beat} ${r.status === "skip" ? "—" : r.latency === null ? "none" : `${r.by}${r.latency}`}`).join(", ") +
+      ` (frames from each beat's first word to the first visible change${acts.length ? ", ≤ where the shot is compared with itself without the cue" : ""}; — = no cue on that word; limit ${checks.reactionFrames})`,
+    details: rows.map(({ by, ...r }) => r),
     cites: rows
       .filter((r) => r.status === "fail")
       .map((r) => ({
         frame: r.frame,
-        pair: [r.frame - 1, r.frame + checks.reactionFrames] as [number, number],
-        note: `reaction: ${r.beat}'s first word is at f${r.frame}; f${r.frame - 1} and f${r.frame + checks.reactionFrames} look the same`,
+        pair: [Math.max(0, r.frame - 1), r.frame + checks.reactionFrames] as [number, number],
+        note: `reaction: ${r.beat}'s first word is at f${r.frame}; ${r.by === "≤" ? `f${r.frame + checks.reactionFrames} looks the same without its cue` : `f${r.frame - 1} and f${r.frame + checks.reactionFrames} look the same`}`,
       })),
   });
 }
 
-// ---- Cues later in a beat (warn): the same, for every other cue ------------------------------------
+// The same for every other cue (warn), and on a full-frame picture for every
+// cue: one that changes nothing even by its end is a fail, a mistake in the
+// storyboard or in the shot.
 {
   const firsts = new Set(beatFirstWord.map((b) => b.frame));
-  const slow = [...new Map(cueFrames.filter((c) => !firsts.has(c.frame)).map((c) => [c.frame, c])).values()]
-    .map((c) => ({ ...c, latency: px.reaction.get(c.frame) ?? null }))
-    .filter((c) => c.latency === null || c.latency > checks.cueFrames);
+  const plain = cues.beats.flatMap((b: { cues: { target: string; frame: number }[] }) => b.cues.filter((c) => !fullIds.has(c.target)).map((c) => c.frame));
+  const slow = [
+    ...[...new Map(cueFrames.filter((c) => !firsts.has(c.frame) && plain.includes(c.frame)).map((c) => [c.frame, c])).values()].map((c) => ({
+      ...c,
+      latency: px.reaction.get(c.frame) ?? null,
+      idle: false,
+    })),
+    ...actRows.map((a) => ({ beat: a.beat, frame: a.frame, what: a.what, latency: a.seen === null ? null : a.seen - a.frame, idle: a.seen === null })),
+  ]
+    .filter((c) => c.latency === null || c.latency > checks.cueFrames)
+    .sort((a, b) => a.frame - b.frame);
+  const idle = slow.filter((c) => c.idle);
+  const say = (list: typeof slow) => list.map((c) => `${c.beat} f${c.frame} ${c.what}${c.idle ? "" : c.latency === null ? " none" : ` +${c.latency}`}`).join("; ");
+  const late = slow.filter((c) => !c.idle);
   add({
     id: "cues",
-    status: slow.length ? "warn" : "pass",
+    status: idle.length ? "fail" : slow.length ? "warn" : "pass",
     summary: slow.length
-      ? `${slow.length} cues show nothing within ${checks.cueFrames} frames of their word: ` +
-        slow.map((c) => `${c.beat} f${c.frame} ${c.what} ${c.latency === null ? "none" : `+${c.latency}`}`).join("; ")
-      : `every cue after a beat's first word shows a change within ${checks.cueFrames} frames`,
-    details: slow,
-    cites: slow.map((c) => ({ frame: c.frame, pair: [c.frame - 1, c.frame + checks.cueFrames] as [number, number], note: `cues: ${c.beat} ${c.what} at f${c.frame}` })),
+      ? [
+          idle.length ? `${idle.length} cues change nothing at all, the shot looks the same without them: ${say(idle)}` : "",
+          late.length ? `${late.length} cues show nothing within ${checks.cueFrames} frames of their word: ${say(late)}` : "",
+        ]
+          .filter(Boolean)
+          .join("; ")
+      : acts.length
+        ? `every cue makes a visible difference within ${checks.cueFrames} frames, the ${acts.length} on full-frame pictures against the same frame without them`
+        : `every cue after a beat's first word shows a change within ${checks.cueFrames} frames`,
+    details: slow.map(({ idle, ...c }) => ({ ...c, ...(idle ? { idle } : {}) })),
+    cites: slow.map((c) => ({ frame: c.frame, pair: [Math.max(0, c.frame - 1), Math.min(px.frames - 1, c.frame + checks.cueFrames)] as [number, number], note: `cues: ${c.beat} ${c.what} at f${c.frame}` })),
   });
 }
 
@@ -730,6 +791,8 @@ if (poster || isFull.includes(true)) {
       }
     }
   }
+  // A shot that marks nothing has nothing for the lines above to look at.
+  const bare = [...fullIds].map((id) => ({ id, frames: snaps.filter((s) => fullOn(s).some((e) => e.id === id && !e.sees!.length)).map((s) => s.frame) })).filter((b) => b.frames.length);
   const groups = [...new Set(outs.map((o) => `${o.id}|${o.seen.what}`))].map((key) => {
     const of = outs.filter((o) => `${o.id}|${o.seen.what}` === key);
     const past = (o: (typeof outs)[number]) =>
@@ -739,15 +802,21 @@ if (poster || isFull.includes(true)) {
   });
   add({
     id: "seen",
-    status: groups.length ? "fail" : brief.size ? "warn" : "pass",
-    summary: groups.length
-      ? groups.map((g) => `${g.id}'s ${g.what} is up to ${r0(g.by)} px out (${ranges(g.frames)})`).join("; ")
+    status: groups.length || bare.length ? "fail" : brief.size ? "warn" : "pass",
+    summary: groups.length || bare.length
+      ? [
+          ...bare.map((b) => `${b.id} marks no must-see part (data-see) on ${ranges(b.frames)}`),
+          ...groups.map((g) => `${g.id}'s ${g.what} is up to ${r0(g.by)} px out (${ranges(g.frames)})`),
+        ].join("; ")
       : `every must-see part (${[...parts.keys()].join(", ")}) stays inside x ${content.left}–${content.right}, y ${zone.visual.top}–${zone.visual.bottom} on every frame` +
         (brief.size
           ? `; signs the camera leaves behind sooner than ${checks.full.seenFrames} frames: ${[...brief].map(([n, k]) => `${n} after ${k}`).join(", ")}`
           : ""),
-    details: groups.map((g) => ({ id: g.id, what: g.what, frames: g.frames, by: g.by, box: g.worst.seen.box })),
-    cites: groups.map((g) => ({ frame: g.worst.frame, boxes: [g.worst.seen.box], note: `seen: ${g.id}'s ${g.what}, ${r0(g.by)} px out` })),
+    details: [...bare, ...groups.map((g) => ({ id: g.id, what: g.what, frames: g.frames, by: g.by, box: g.worst.seen.box }))],
+    cites: [
+      ...bare.map((b) => ({ frame: b.frames[0], note: `seen: ${b.id} marks nothing here` })),
+      ...groups.map((g) => ({ frame: g.worst.frame, boxes: [g.worst.seen.box], note: `seen: ${g.id}'s ${g.what}, ${r0(g.by)} px out` })),
+    ],
   });
 
   const lit = px.litGround.flatMap((n, f) => (n > checks.changePixels ? [f] : []));
@@ -799,7 +868,11 @@ if (poster || isFull.includes(true)) {
   ];
   const dir = mkdtempSync(join(tmpdir(), "check-stills-"));
   try {
-    await renderStills({ serveUrl, id: slug, inputProps: { showSafeArea: false, storyboard, cues }, frames: picks, dir });
+    await renderStills({
+      serveUrl,
+      id: slug,
+      stills: picks.map((frame) => ({ frame, path: join(dir, `f${frame}.png`), inputProps: { showSafeArea: false, storyboard, cues } })),
+    });
     const { block: size, blockDiff: limit } = checks.full;
     const rows = blocksOff(render, picks.map((frame) => ({ frame, path: join(dir, `f${frame}.png`) })), { width: VIDEO.width, height: VIDEO.height, size, limit });
     const off = rows.filter((r) => r.blocks.length);

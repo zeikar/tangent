@@ -90,20 +90,35 @@ const probe = async (
   return out;
 };
 
-// Single stills of a composition, each drawn on its own rather than in a run,
-// written to `dir` as f<frame>.png.
-export const renderStills = async (opts: { serveUrl: string; id: string; inputProps: Record<string, unknown>; frames: number[]; dir: string }) => {
-  const { serveUrl, id, inputProps, dir } = opts;
+// Single stills of a composition, each drawn on its own rather than in a run.
+// Their props may differ in what is drawn, not in size or length.
+export const renderStills = async (opts: {
+  serveUrl: string;
+  id: string;
+  stills: { frame: number; path: string; inputProps: Record<string, unknown> }[];
+}) => {
+  const { serveUrl, id, stills } = opts;
+  if (!stills.length) return;
   const cwd = process.cwd();
   process.chdir(studio); // as in probeFrames
   try {
     const puppeteerInstance = await openBrowser("chrome");
     try {
-      const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance, logLevel: "error" });
-      const queue = [...opts.frames];
+      const composition = await selectComposition({ serveUrl, id, inputProps: stills[0].inputProps, puppeteerInstance, logLevel: "error" });
+      const queue = [...stills];
       const work = async () => {
-        for (let f = queue.shift(); f !== undefined; f = queue.shift())
-          await renderStill({ composition, serveUrl, inputProps, frame: f, output: join(dir, `f${f}.png`), puppeteerInstance, logLevel: "error" });
+        for (let q = queue.shift(); q; q = queue.shift()) {
+          const { frame, path, inputProps } = q;
+          await renderStill({
+            composition: { ...composition, props: { ...composition.props, ...inputProps } },
+            serveUrl,
+            inputProps,
+            frame,
+            output: path,
+            puppeteerInstance,
+            logLevel: "error",
+          });
+        }
       };
       await Promise.all([work(), work(), work(), work()]);
     } finally {
