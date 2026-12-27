@@ -37,3 +37,10 @@
 - 2026-12-27 · first look · the redrawn hands stay; the collar trembled in
   calm shots (outline points rounded too coarsely), fixed with the last polish
   points from QA round 2.
+- 2026-12-27 · first look · the pointing hand was a left hand on the right
+  arm; the child now reaches with the far, left arm. A reviewer of the drawing
+  itself joined QA and passes the result.
+- 2026-12-27 · rework · push on: the cut passed QA, but its movement felt flat.
+  Script, take and shot order stay; the child gets the richer movement of a
+  test walk made in code (art kept simple, every part of the drawing alive,
+  small moments of acting), once that test's hands are fixed.
