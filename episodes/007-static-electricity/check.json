@@ -1,9 +1,9 @@
 {
  "episode": "007-static-electricity",
  "render": "render.mp4",
- "renderSha256": "48cd6335aae186ce6062c875b2a0e66f1dd551dab8d5f8d0f673b85fcb5b2483",
- "storyboardSha256": "b9ec5f9b88e83862e9a81e42d3abcc6edaadb0f7c5799bcf0f004a06ed242530",
- "studioSha256": "ccafebc33e14cd193233612ce284edc573e7f00bfddc7a68fa415b42a6cab1c4",
+ "renderSha256": "8b87199bb44ee4839093ade4c17071e854a24e139b8102461b5e51ca29acfd03",
+ "storyboardSha256": "0b588e73c1e3a453b4cdd2e59e8d0e170bc2bba73a098e4ec5da7ae79f823939",
+ "studioSha256": "86ee682cb4a6575686ff1ed6c35e2da423a725754c994eb91814f152f72c595e",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -301,7 +301,7 @@
   {
    "id": "captions",
    "status": "pass",
-   "summary": "all 29 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone",
+   "summary": "all 29 captions appear -3–0 frames after their cue (limit 3), on one line, inside the caption zone",
    "details": [
     {
      "text": "문만 열려는데 왜 찌릿할까요?",
@@ -315,8 +315,8 @@
     {
      "text": "문까지 걸어왔으니까요.",
      "from": 70,
-     "shown": 70,
-     "late": 0,
+     "shown": 67,
+     "late": -3,
      "lines": 1,
      "inside": true,
      "problems": []

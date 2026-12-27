@@ -14,7 +14,7 @@ import {
   Side,
 } from "./body";
 import { Hold, holdOf, Shape, SHAPES, wristFor } from "./jointHand";
-import { hill, Key, make, smooth01, through, Track } from "./motion";
+import { hill, Key, make, smooth01, through, timeOf, Track } from "./motion";
 import { clamp, P } from "./kit";
 import { KNOB, knobFace } from "./set";
 import { opensAt } from "./shot";
@@ -98,7 +98,7 @@ type Tracks = Record<
 >;
 type Step = { t: number; x: number; off: number; lift: number };
 type Acting = {
-  from: "flinch" | "pose" | "reach"; // the cue its keys count from
+  from: "flinch" | "pose"; // the cue its keys count from
   free?: boolean;
   startled?: number; // how much of it shows in the face, 0..1
   swing: number; // of hair, collar and hem (Score.swing.much)
@@ -115,15 +115,16 @@ type Acting = {
 // prettier-ignore
 const ACTING = {
   // Leaning in from the back foot they stiffen: shoulders up, the free hand
-  // closing. Then it lets go: hips on, chest and head back, both hands flung
-  // open, held for a moment, and they stand. The hand is shaken twice and drops.
+  // closing. Then it lets go: chest and head back, both hands flung open, held
+  // for a moment, and they stand, further back on the same feet. The hand is
+  // shaken twice and drops.
   zap: {
     from: "flinch",
     startled: 1,
     swing: 1,
-    feet: { n: [-126, { off: 7, t: 18, x: -56, lift: 18 }], f: [4] },
+    feet: { n: [-126], f: [4] },
     tracks: {
-      hipX: [[-34, -50], [-10, -56], [-2, -62], [0, -61], [3, -28], [6, -6], [11, -4], [20, -1], [30, 0]],
+      hipX: [[-34, -50], [-10, -56], [-2, -62], [0, -61], [3, -30], [6, -12], [11, -12], [20, -44], [30, -42]],
       hipY: [[-34, -26], [-10, -28], [-2, -40], [0, -39], [3, -16], [6, -38], [11, -39], [20, -4], [30, 0]],
       lean: [[-34, 19], [-12, 21], [-2, 27], [0, 26], [3, 0], [6, -26], [11, -27], [20, -4], [30, -3], [50, 0]],
       bow: [[-34, -4], [0, -8], [6, 24], [11, 23], [20, 3], [30, 0]],
@@ -131,7 +132,7 @@ const ACTING = {
       shrug: [[-34, 0], [-14, 10], [-2, 24], [0, 24], [3, 14], [6, 22], [11, 20], [21, 5], [36, 0]],
       upperN: [[-34, -44], [-12, -50], [-2, -58], [0, -56], [3, -66], [6, -94], [11, -95], [21, -8], [32, 0]],
       bendN: [[-34, 12], [-2, 34], [0, 32], [4, 10], [7, 12], [11, 16], [22, 10], [34, 0]],
-      handX: [[-2, 0], [0, 0], [3, -28], [6, -62], [11, -64], [20, -32], [30, -30]],
+      handX: [[-2, 0], [0, 0], [3, -28], [6, -62], [11, -66], [20, -70], [30, -68]],
       handY: [[-2, 0], [0, 0], [3, 10], [6, -12], [11, -20], [20, -34], [30, -36]],
       handDeg: [[-2, 0], [0, 0], [3, -20], [6, -56], [11, -56], [20, -30], [30, -28]],
       press: [[0, 0]],
@@ -141,7 +142,7 @@ const ACTING = {
       f: [[0, "hold"], [3, SPREAD], [22, SPREAD], [34, LOOSE], [40, LOOSE], [56, SHAPES.ease]],
     },
     blinks: [1, 92],
-    shake: [22, 40],
+    shake: [16, 31],
     drop: [40, 57],
     tense: [[-34, 0.5], [0, 1], [24, 1], [54, 0]],
   },
@@ -199,28 +200,28 @@ const ACTING = {
     tense: [[0, 0.4]],
   },
   // The key at arm's length, all the rest as far off as it goes, lips pressed,
-  // an eye on it. It touches. Nothing. Everything lets go toward the door, once.
+  // an eye on it. It touches (the cue). Nothing. Everything lets go toward the door, once.
   brace: {
-    from: "reach",
+    from: "pose",
     swing: 1,
     feet: { n: [46], f: [-66] },
     tracks: {
-      hipX: [[0, 60], [13, 61], [18, 72], [23, 84], [30, 79], [46, 80]],
-      hipY: [[0, -37], [13, -38], [19, -10], [24, -5], [31, -9], [46, -9]],
-      lean: [[0, -26], [13, -27], [18, -8], [23, 11], [30, 7], [46, 8]],
-      bow: [[0, 6], [13, 6], [20, -1], [28, 0]],
-      nod: [[0, 4], [13, 4], [18, 6], [24, 16], [31, 13], [46, 13]],
-      shrug: [[0, 12], [13, 12], [20, -3], [28, 0]],
-      upperN: [[0, -28], [13, -29], [19, -46], [25, -18], [33, -26]],
-      bendN: [[0, 18], [13, 20], [21, 14], [33, 8]],
+      hipX: [[-13, 60], [0, 61], [5, 72], [10, 84], [17, 79], [33, 80]],
+      hipY: [[-13, -37], [0, -38], [6, -10], [11, -5], [18, -9], [33, -9]],
+      lean: [[-13, -26], [0, -27], [5, -8], [10, 11], [17, 7], [33, 8]],
+      bow: [[-13, 6], [0, 6], [7, -1], [15, 0]],
+      nod: [[-13, 4], [0, 4], [5, 6], [11, 16], [18, 13], [33, 13]],
+      shrug: [[-13, 12], [0, 12], [7, -3], [15, 0]],
+      upperN: [[-13, -28], [0, -29], [6, -46], [12, -18], [20, -26]],
+      bendN: [[-13, 18], [0, 20], [8, 14], [20, 8]],
       handX: [[0, 0]],
       handY: [[0, 0]],
       handDeg: [[0, 0]],
-      press: [[0, 1], [13, 1], [16, 0]],
+      press: [[-13, 1], [0, 1], [3, 0]],
     },
-    grips: { n: [[0, TIGHT], [13, TIGHT], [24, SHAPES.ease]], f: [[0, "hold"]] },
+    grips: { n: [[-13, TIGHT], [0, TIGHT], [11, SHAPES.ease]], f: [[0, "hold"]] },
     blinks: [],
-    tense: [[0, 0.9], [13, 0.9], [25, 0.4]],
+    tense: [[-13, 0.9], [0, 0.9], [12, 0.4]],
   },
 } satisfies Record<string, Acting>;
 type Name = keyof typeof ACTING;
@@ -269,8 +270,7 @@ export const atDoor = (el: ElementTimeline): AtDoor => {
   // a cue that never comes leaves them as they stand at first
   const cue = acts.find((a) => a.action === acting.from);
   const from0 = cue ? cue.from - opens : 1e4;
-  const until = Math.min(el.end, 1e5) - opens;
-  const frames = Number.isFinite(until) ? clamp(until, 60, 600) : 300;
+  const frames = clamp(el.end - opens, 60, 600);
   const kit = scoreKit(frames);
   const { n, flat, sum, blinks } = kit;
 
@@ -305,7 +305,7 @@ export const atDoor = (el: ElementTimeline): AtDoor => {
     }
     return s;
   };
-  const all = Array.from({ length: n }, (_, i) => wanted(i / 4 - 60));
+  const all = Array.from({ length: n }, (_, i) => wanted(timeOf(i)));
   const face1 = (k: keyof Start): Track => make(n, (_, i) => all[i][k]);
 
   const reach = (t: number) => {
@@ -318,7 +318,7 @@ export const atDoor = (el: ElementTimeline): AtDoor => {
     return { x, y, deg: at.deg };
   };
   const from = Array.from({ length: n }, (_, i) =>
-    acting.free ? { x: 0, y: 0, deg: 0 } : reach(i / 4 - 60),
+    acting.free ? { x: 0, y: 0, deg: 0 } : reach(timeOf(i)),
   );
   const z = (k: keyof Tracks): Track => {
     const f = through(acting.tracks[k]);

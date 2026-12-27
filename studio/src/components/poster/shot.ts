@@ -17,7 +17,7 @@ export const opensAt = (el: ElementTimeline, frame: number): number | null => {
 // Runs a shot's actions up to `frame`, in order, each by its name.
 export const play = (el: ElementTimeline, frame: number, does: Record<string, (a: Action) => void>) => {
   for (const a of el.actions) {
-    if (frame < a.from || a.action === "appear" || a.action === "exit") continue;
+    if (frame < a.from - (a.params.lead ?? 0) || a.action === "appear" || a.action === "exit") continue;
     if (!does[a.action]) throw new Error(`${el.spec.component} ${el.spec.id}: unknown action ${a.action} (here: ${Object.keys(does).join(", ")})`);
     does[a.action](a);
   }

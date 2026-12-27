@@ -48,7 +48,7 @@ const rot = (rad: number, [x, y]: P): P => [
 type Coat = {
   d: string;
   fill: string;
-  rim?: boolean;
+  rim?: boolean | number; // a number: how strong
   edge?: string;
   see?: string;
 };
@@ -177,7 +177,7 @@ const UPPER: P[] = [
   [66, 12],
   [30, 12],
 ];
-const legCoats = (p: Pose, side: Side, dim: boolean): Coat[] => {
+const legCoats = (p: Pose, side: Side, dim: number): Coat[] => {
   const near = side === "n";
   const [hip, knee, ank] = [p.hipJoint[side], p.knee[side], p.ankle[side]];
   const [pitch, toe] = [p.pitch[side], p.toe[side]];
@@ -206,7 +206,7 @@ const legCoats = (p: Pose, side: Side, dim: boolean): Coat[] => {
     {
       d: cutOut(tube) + ellipse(x, y, 28 * K, 28 * K),
       fill: near ? c.denim : c.denimDeep,
-      rim: !dim,
+      rim: 1 - dim,
     },
   ];
 };
@@ -662,6 +662,7 @@ const headCoats = (
         0,
       );
     const line = (pts: P[]): Coat => ({ d: F(pts), fill: c.night });
+    const [lips, near] = [on(0) + 3 * face, 0.55 + 0.35 * seen(0)];
     return {
       hair,
       front,
@@ -671,20 +672,35 @@ const headCoats = (
       ],
       features: [
         ...[-0.4, 0.4].filter((q) => seen(q) > 0.25).map((q) => line(eye(q))),
-        ...[0].map(() => {
-          const m = on(0) + 3 * face;
-          const k = 0.55 + 0.35 * seen(0);
-          return o > 0.05
-            ? line(disc(m, -31 + down, (3.5 + 6 * o) * k, 3 + 10 * o, 0))
-            : line([
-                [m - 15 * k, -31 + down],
-                [m, -34 + down],
-                [m + 15 * k, -31 + down],
-                [m + 9 * k, -39 - 2 * smile + down],
-                [m, -42 - 4 * smile + down],
-                [m - 9 * k, -39 - 2 * smile + down],
-              ]);
-        }),
+        // the nose: only its shaded underside, or it would be a third dot
+        {
+          d: F(
+            [
+              [-11, -3],
+              [-3, -5],
+              [7, -3],
+              [12, 4],
+              [12, -5],
+              [5, -13],
+              [-6, -13],
+              [-12, -9],
+            ].map(([x, y]): P => [on(0) + 13 * face - x * (face < 0 ? -1 : 1), y - 8 + down]),
+          ),
+          fill: c.skinShade,
+        },
+        // small and curious, a little up on the side they look to
+        o > 0.05
+          ? line(disc(lips, -31 + down, (3.5 + 6 * o) * near, 3 + 10 * o, 0))
+          : line(
+              [
+                [-10, 2],
+                [0, 0],
+                [9, -1],
+                [9, -5],
+                [0, -5],
+                [-10, -2],
+              ].map(([x, y]): P => [lips + x * near * (face < 0 ? 1 : -1), y - 33 + down]),
+            ),
       ],
       ear: [-1.6, 1.6]
         .filter((q) => seen(q) > 0.12)
@@ -727,7 +743,7 @@ const Coats: React.FC<{ coats: Coat[]; flash?: number }> = ({
           />
         ) : null}
         {q.rim ? (
-          <path d={q.d} fill={c.white} transform={`translate(${RX} ${RY})`} />
+          <path d={q.d} fill={c.white} opacity={q.rim === true || q.rim === 1 ? undefined : q.rim} transform={`translate(${RX} ${RY})`} />
         ) : null}
         {q.rim && flash > 0 ? (
           <path
@@ -745,9 +761,9 @@ export const Child: React.FC<{
   pose: Pose;
   look: Look;
   shade?: number;
-  dim?: boolean;
+  dim?: number; // 0..1 how far the legs go without a rim, on a dark floor
   light?: string;
-}> = ({ pose, look, shade = 0, dim = false, light }) => {
+}> = ({ pose, look, shade = 0, dim = 0, light }) => {
   const id = useSafeId();
   const legs = [...legCoats(pose, "f", dim), ...legCoats(pose, "n", dim)];
   const sleeve = { f: sleeveCoat(pose, "f"), n: sleeveCoat(pose, "n") };
@@ -807,7 +823,7 @@ export const Child: React.FC<{
 // Every shape of the child, for its shade and its shadow: all of it, one leg,
 // or all but the legs.
 const outlines = (p: Pose, part: Side | "all" | "body" = "all"): string[] => {
-  const legs = (side: Side) => legCoats(p, side, true);
+  const legs = (side: Side) => legCoats(p, side, 1);
   if (part === "n" || part === "f") return legs(part).map((q) => q.d);
   const head = headCoats(p);
   return [

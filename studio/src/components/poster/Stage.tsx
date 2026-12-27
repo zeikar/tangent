@@ -51,13 +51,16 @@ export const stageAt = (el: ElementTimeline, frame: number): StageView | null =>
   if (p.start === "hook") return hookView(el, frame, opens, common);
   throw new Error(`Stage ${el.spec.id}: unknown start ${p.start}`);
 };
+// How far a camera move is. With a `lead` it sets out that many frames before its
+// word, softly, and still ends with its cue.
+const moved = (a: Action, frame: number) => (a.params.lead ? ss(ramp(frame, a.from - a.params.lead, a.to)) : phase(a, frame));
 // What either start can be told to do.
 type Room = Pick<StageView, "cam" | "light" | "solid" | "prints">;
 const roomActions = (v: Room, el: ElementTimeline, frame: number): Record<string, (a: Action) => void> => ({
-  camera: (a) => void (v.cam = mixCam(v.cam, a.params as Cam, phase(a, frame))),
+  camera: (a) => void (v.cam = mixCam(v.cam, a.params as Cam, moved(a, frame))),
   push: (a) => void (v.cam = pushed(v.cam, a, el, frame)),
   setLight: (a) => {
-    const e = phase(a, frame);
+    const e = moved(a, frame);
     v.light = mixLight(v.light, lightOf(a.params.light), e);
     if (a.params.night === false) v.solid *= 1 - e;
   },
@@ -264,7 +267,7 @@ const StagePicture: React.FC<StageView> = ({ cam, doorX, light, night, solid, po
         {plus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="+" flat={0.86} passing={q.passing ? i : undefined} />
         ))}
-        {inLight ? null : <Child pose={pose} look={look} dim={night !== undefined && solid === 1} light={poly(light)} />}
+        {inLight ? null : <Child pose={pose} look={look} dim={night === undefined ? 0 : solid} light={poly(light)} />}
         {minus.map((q, i) => (
           <Sign key={i} at={q.at} r={q.r} s={q.s} sign="-" passing={q.passing ? i : undefined} />
         ))}

@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "b9ec5f9b88e83862e9a81e42d3abcc6edaadb0f7c5799bcf0f004a06ed242530",
+ "storyboardSha256": "0b588e73c1e3a453b4cdd2e59e8d0e170bc2bba73a098e4ec5da7ae79f823939",
  "narrationSource": "take1@1.08.wav",
  "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
  "fps": 30,
@@ -450,6 +450,12 @@
      "word": "불꽃이",
      "frame": 934,
      "untilFrame": 949
+    },
+    {
+     "target": "touch",
+     "action": "pose",
+     "word": "불꽃이",
+     "frame": 934
     },
     {
      "target": "touch",

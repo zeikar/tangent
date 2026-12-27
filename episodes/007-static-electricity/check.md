@@ -11,7 +11,7 @@
 | legibility | pass | smallest glyph "그" 41.4 px in captions "그래서 한쪽은 ," (floor 30 px, 29 text items) |
 | overlaps | pass | no text meets other text, lines, or a fill drawn over it (in or across elements); no entrance draws while an exit is still visible |
 | labels | skip | no edge label has another element's line nearby |
-| captions | pass | all 29 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone |
+| captions | pass | all 29 captions appear -3–0 frames after their cue (limit 3), on one line, inside the caption zone |
 | readable | pass | every name and label stays fully visible at least 30 frames |
 | reaction | pass | B1 ≤3, B2 ≤3, B3 ≤3, B4 ≤3, B5 ≤3, B6 ≤3, B7 ≤3, B8 ≤3, B9 ≤3, B10 ≤3, B11 ≤3 (frames from each beat's first word to the first visible change, ≤ where the shot is compared with itself without the cue; — = no cue on that word; limit 3) |
 | cues | warn | 2 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18; B6 f493 shoe.slide +20 |
