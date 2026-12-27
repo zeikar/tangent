@@ -47,3 +47,5 @@
 - 2026-12-27 · first look · the reworked movement is impressive but a bit too
   much: keep two peaks (the first zap, the relief at the end), calm the rest so
   the explanation leads.
+- 2026-12-27 · final · approved with metadata (cut 3585d15; title, description
+  with the fire-safety line, thumbnail at 0:00.9)
