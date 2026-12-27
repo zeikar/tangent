@@ -274,6 +274,7 @@ export const poster = {
     skin: "#FFC992",
     skinShade: "#EDA670", // a hand's side away from the light
     skinLine: "#C4703C", // the fold of an ear, a closed mouth
+    palmLine: "#E39E69", // the lines of a palm: faint, or they are the first thing seen
     warmSkin: "#FFAD70", // the warm spot on a palm, at its middle: redder it looks like a burn
     amber: "#F29A12", // sweater
     sleeve: "#BC640B", // collar and near arm: told from the body by tone alone

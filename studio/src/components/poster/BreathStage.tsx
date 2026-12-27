@@ -227,10 +227,12 @@ const Picture: React.FC<BreathView> = ({ cam, light, pose, lips, hand, warmth, c
     </svg>
   );
 };
-// How far the hand is from the lips: a short bracket right under the gap, as wide, and the measure right below, in the dark under the chin.
-const GAP = { from: 25, to: 37, width: 6, text: [-114, 77] }; // world units under the breath; px; px from the foot's middle
+// How far the hand is from the lips: a short bracket right under the gap, as wide
+// (`off`: a little to the left, clear of the ball of the hand), and the measure
+// right below, in the dark under the chin.
+const GAP = { from: 25, to: 37, off: 2.6, width: 6, text: [-105, 77] }; // world units under the breath; px; px from the foot's middle
 const GapLabel: React.FC<{ cam: Cam; hand: number; text: string; on: number }> = ({ cam, hand, text, on }) => {
-  const [a, b] = [toScreen(cam, [0, GAP.from]), toScreen(cam, [hand - 2.6, GAP.to])];
+  const [a, b] = [toScreen(cam, [-GAP.off, GAP.from]), toScreen(cam, [hand - 2.6 - GAP.off, GAP.to])];
   const at: P = [(a[0] + b[0]) / 2 + GAP.text[0], b[1] + GAP.text[1]];
   return (
     <g opacity={on}>

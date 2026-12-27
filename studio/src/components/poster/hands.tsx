@@ -122,29 +122,47 @@ export const closeHand = (hold: Hold, tf: Tf, to: P[], grip = 1): Piece[] => {
 // near hand, since only on that one does the thumb lie on our side: on the far
 // one it would stand between the mouth and the palm. Little finger furthest
 // from us, index nearest. World units; the origin is on the edge that faces the
-// mouth, at the height of the breath.
+// mouth, at the height of the breath. One contour, thumb and all, traced from the
+// picture the human chose, which leans as the hand does in the shots (air.ts's LEAN).
+const palmAt = (x: number, y: number): P => turn([(x - 378) / 5.7, (y - 690) / 5.7], -8);
+const palmTrace = (...pts: SP[]) => pts.map(([x, y, corner]): SP => (corner ? [...palmAt(x, y), 1] : palmAt(x, y)));
+const line = (...pts: P[]) => pts.map(([x, y]) => palmAt(x, y));
+// from the wrist up the side that faces the mouth
 // prettier-ignore
+const FACING: P[] = [[388, 1010], [376, 950], [366, 885], [363, 820], [367, 750], [378, 675], [391, 595], [400, 520], [402, 450], [398, 395], [397, 352], [406, 322]];
+// prettier-ignore
+const TIPS: SP[] = [
+  [424, 309], [444, 318, 1], [448, 282], [452, 240], [464, 211], [486, 198], [508, 208, 1], [514, 180], [534, 151], [563, 140], [590, 151], [606, 180], [612, 210, 1],
+  [640, 208], [663, 228], [672, 268], [684, 322], [695, 385], [699, 450], [699, 510], [700, 568, 1],
+];
 const PALM = {
-  // root, middle joint, tip; the thickness at each: little finger to index
-  fingers: [
-    { pts: [[8, -12], [5, -40], [-1, -61]], r: [7.6, 6.8, 5.8] },
-    { pts: [[15, -16], [13, -50], [6, -80]], r: [8, 7.4, 6.2] },
-    { pts: [[24, -16], [23, -54], [16, -90]], r: [8.4, 7.8, 6.6] },
-    { pts: [[34.5, -12], [35, -46], [28, -79]], r: [9.4, 8.6, 7.2] },
-  ] as { pts: P[]; r: number[] }[],
-  body: [[1.5, -14], [0, 2], [1, 22], [5, 44], [9, 60], [9, 84, 1], [37, 84, 1], [39, 62], [46, 44], [49, 24], [47, 4], [43.5, -12], [35, -21], [22, -23], [8, -20]] as SP[],
-  // the thumb's side of the hand: of the index finger, and of the palm below it
-  sideOfIndex: [[45, -4], [41, -22], [40.5, -44], [37.5, -62], [35, -80], [44, -96], [64, -50], [60, -4]] as SP[],
-  sideOfPalm: [[45, -22], [40, -8], [36, 8], [31, 26], [28, 46], [27, 66], [27, 90], [70, 90], [70, -22]] as SP[],
-  thumb: { pts: [[36, 48], [46, 27], [52, 5], [51, -15]] as P[], r: [11, 11.5, 9, 7.2] },
-  thumbLine: [[44.6, -18], [43.2, -9], [41.8, 5], [36.5, 19], [30, 31]] as SP[],
-  // under the fingers, and round the ball of the thumb
-  creases: [[[6, 0], [15, -6], [25, -5], [35, -9]], [[33, 1], [22, 11], [17, 27], [19, 47]]] as SP[][],
-  wrist: [23, 74] as P,
+  hand: palmTrace(
+    [352, 1190, 1], [374, 1080], ...FACING, ...TIPS,
+    [725, 556], [756, 553], [780, 567], [786, 596], [776, 640], [766, 700], [754, 765], [728, 832], [690, 892], [644, 948], [606, 1000], [582, 1060], [556, 1190, 1],
+  ),
+  // the parts that must be seen: all but the thumb
+  seen: palmTrace([374, 1050, 1], ...FACING, ...TIPS, [690, 600], [660, 660], [620, 850], [560, 1050, 1]),
+  // between the fingers, from the tips down, thinning out at the roots
+  gaps: [
+    line([449, 268], [446, 318], [452, 372], [457, 435], [455, 505], [449, 576]),
+    line([516, 172], [508, 212], [511, 260], [520, 330], [524, 410], [520, 485], [513, 552]),
+    line([628, 205], [610, 208], [592, 221], [580, 252], [580, 300], [589, 360], [593, 425], [590, 490], [585, 546]),
+  ],
+  // the side away from us: the index finger's down to the thumb, and the thumb's down to the wrist
+  shade: [
+    palmTrace([673, 262, 1], [674, 340], [675, 430], [671, 525], [656, 620], [640, 685], [622, 722, 1], [648, 700], [664, 650], [684, 598], [712, 562, 1], [740, 470], [730, 330], [700, 250]),
+    palmTrace([790, 600, 1], [755, 668], [740, 735], [714, 802], [668, 862], [606, 914], [562, 955], [534, 1000], [512, 1050], [492, 1110], [470, 1200, 1], [640, 1200, 1], [700, 960], [800, 780]),
+  ],
+  // under the fingers; and from the thumb's root round its ball
+  creases: [
+    { pts: line([404, 697], [448, 680], [494, 668], [543, 673], [588, 667], [628, 648]), r: [0.1, 0.4, 0.5, 0.5, 0.4, 0.1] },
+    { pts: line([706, 563], [681, 593], [664, 640], [650, 686], [628, 716], [578, 738], [522, 786], [484, 852], [467, 930]), r: [0.2, 0.45, 0.6, 0.7, 0.75, 0.65, 0.55, 0.4, 0.1] },
+  ],
+  wrist: palmAt(500, 1112),
 };
-// The side that faces the mouth, from past the fingertips to the cuff: how far
-// along x it is at each height.
-const EDGE_AT: P[] = [[14, -98], [7, -92], [0, -84], [-6, -68], [-6.8, -60], [-4, -50], [-1.8, -40], [-0.4, -24], [0, -12], [0, 2], [1, 22], [5, 44], [9, 60]];
+// The same side again, up over the fingertips to the longest one: how far along
+// x the hand begins at each height. The air lands on it.
+const EDGE_AT: P[] = line([563, 140], [534, 151], [514, 185], [486, 198], [464, 211], [452, 240], [447, 290], [424, 309], ...[...FACING].reverse());
 export const palmEdge = (y: number) => {
   const i = EDGE_AT.findIndex((p) => p[1] >= y);
   if (i < 1) return EDGE_AT.at(i)![0];
@@ -177,13 +195,18 @@ const Spot: React.FC<{ warmth: number }> = ({ warmth }) => {
   );
 };
 export const palmPieces = (tf: Tf, warmth = 0): Piece[] => [
-  ...PALM.fingers.map(({ pts, r }, i): Piece => ({
-    d: tube(pts, r), tf, fill: c.skin, edge: EDGE, see: "hand",
-    in: i === 3 ? <path d={blob(PALM.sideOfIndex)} fill={c.skinShade} /> : undefined,
-  })),
-  { d: blob(PALM.body), tf, fill: c.skin, noLine: true, noRim: true, see: "hand", in: <><Spot warmth={warmth} /><path d={blob(PALM.sideOfPalm)} fill={c.skinShade} /></> },
-  ...PALM.creases.map((q): Piece => ({ d: curve(q), tf, fill: "none", stroke: EDGE * 0.75, noRim: true })),
-  // it grows out of the hand: a line only where it stands off from the palm
-  { d: tube(PALM.thumb.pts, PALM.thumb.r), tf, fill: c.skin, noLine: true },
-  { d: curve(PALM.thumbLine), tf, fill: "none", stroke: EDGE * 0.8, noRim: true },
+  {
+    d: blob(PALM.hand), tf, fill: c.skin,
+    in: (
+      <>
+        <Spot warmth={warmth} />
+        {PALM.shade.map((q, i) => <path key={i} d={blob(q)} fill={c.skinShade} />)}
+        {PALM.creases.map(({ pts, r }, i) => <path key={i} d={tube(pts, r)} fill={c.palmLine} />)}
+      </>
+    ),
+    // on up between the fingertips, so that the rim of one ends before the next
+    over: PALM.gaps.map((pts, i) => <path key={i} d={tube(pts, pts.map((_, k) => (k ? lerp(1, 0.6, k / (pts.length - 1)) : 0.15)))} fill={c.night} />),
+  },
+  // turned already, not by `tf`: the check boxes a shape before its transform
+  { d: blob(PALM.seen.map((q): SP => (q[2] ? [...onHand(tf, [q[0], q[1]]), 1] : onHand(tf, [q[0], q[1]])))), fill: "none", noRim: true, noLine: true, see: "hand" },
 ];

@@ -1,9 +1,9 @@
 {
  "episode": "008-warm-cool-breath",
  "render": "render.mp4",
- "renderSha256": "a7292e0b7989667e0581b9268f62f6a6320563d1aabbda09e8db3470ba1a69c6",
- "storyboardSha256": "ec66385f647e534da3e6f0b54426b119f8a1cf143970d04246e310945c9e7062",
- "studioSha256": "bd45617d5f5561b6a2aa076bc9417faacf59588e95942af2ac2ca85259d3c3e5",
+ "renderSha256": "bb580fd18159b66b45e7246f265b4c01424bf830c007554dc6e5fc3f9572cacb",
+ "storyboardSha256": "5d2466d18638e07d2219e26fd5e0cab790a0fac118aa1ddf6489a0c6aac638a2",
+ "studioSha256": "bfea7fe70f017c722a96c9336090b370f97884f41b9f0e4fdd9d6e365215bc69",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -710,7 +710,7 @@
   {
    "id": "tiles",
    "status": "pass",
-   "summary": "36 frames match their single stills in every 16 px block (within 11 levels; limit 24)",
+   "summary": "36 frames match their single stills in every 16 px block (within 10 levels; limit 24)",
    "cites": []
   },
   {
@@ -866,7 +866,7 @@
   {
    "id": "loop",
    "status": "pass",
-   "summary": "340 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
+   "summary": "328 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
    "cites": []
   }
  ]

@@ -21,11 +21,11 @@
 | caption-ground | pass | nothing lighter than gray 45 within 24 px of any caption |
 | still | pass | the picture never stands still for more than 1 frames (from f0; limit 36) |
 | spark | skip | sparks on no frame; at most 0 new shapes in one second (f0; limit 3) |
-| tiles | pass | 36 frames match their single stills in every 16 px block (within 11 levels; limit 24) |
+| tiles | pass | 36 frames match their single stills in every 16 px block (within 10 levels; limit 24) |
 | loudness | pass | -14.1 LUFS integrated (target -14 ±1), true peak -3.4 dBTP (max -1), range 4.2 LU |
 | av-sync | pass | render audio is 0 ms off against narration.mp3 (limit ±20 ms) |
 | words | pass | 26 of 26 words after a pause start within 170 ms of an audible onset (widest "후우" at 31.24 s, -170 ms); limit ±200 ms |
-| loop | pass | 340 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500) |
+| loop | pass | 328 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500) |
 
 **cues** (warn)
 

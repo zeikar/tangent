@@ -30,3 +30,6 @@
 - 2026-12-28 · final · not yet approved: only the hand still looks slightly
   awkward to the human, so it is refined from new references before release.
   No note on the title, thumbnail, playlist or pronunciation.
+- 2026-12-28 · final · the redrawn hand is fine (seen on two stills): rounder
+  fingers, the thumb growing out of the palm, and above all faint palm lines
+  instead of black ones.
