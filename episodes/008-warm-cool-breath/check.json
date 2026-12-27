@@ -1,9 +1,9 @@
 {
  "episode": "008-warm-cool-breath",
  "render": "render.mp4",
- "renderSha256": "bb580fd18159b66b45e7246f265b4c01424bf830c007554dc6e5fc3f9572cacb",
- "storyboardSha256": "5d2466d18638e07d2219e26fd5e0cab790a0fac118aa1ddf6489a0c6aac638a2",
- "studioSha256": "bfea7fe70f017c722a96c9336090b370f97884f41b9f0e4fdd9d6e365215bc69",
+ "renderSha256": "f3a9a74081df12e64133fed8a04c8df8f8313eed13137833528c1dbdf7083f79",
+ "storyboardSha256": "6070840d414c047d3d15905391895306142a4086e3756e9e3ff19f56b08d3bca",
+ "studioSha256": "9c8e049ffcf7cfb91a99c78e856487a1ee2543777ee06d315b68c578010f0703",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -866,7 +866,7 @@
   {
    "id": "loop",
    "status": "pass",
-   "summary": "328 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
+   "summary": "314 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
    "cites": []
   }
  ]

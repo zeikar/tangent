@@ -25,7 +25,7 @@
 | loudness | pass | -14.1 LUFS integrated (target -14 ±1), true peak -3.4 dBTP (max -1), range 4.2 LU |
 | av-sync | pass | render audio is 0 ms off against narration.mp3 (limit ±20 ms) |
 | words | pass | 26 of 26 words after a pause start within 170 ms of an audible onset (widest "후우" at 31.24 s, -170 ms); limit ±200 ms |
-| loop | pass | 328 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500) |
+| loop | pass | 314 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500) |
 
 **cues** (warn)
 
