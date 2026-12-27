@@ -1,0 +1,867 @@
+{
+ "episode": "008-warm-cool-breath",
+ "render": "render.mp4",
+ "renderSha256": "b34d3ea067e0c51796cbfaacb2473ef4bfa44fc2aab8148b04eae6ae72073200",
+ "storyboardSha256": "8026bdb07f24a41b50c58cc84a70c3070039d3d9788dc765b879adf506ddec92",
+ "studioSha256": "bcdba467644c575fe1e5c31245f049920d1ce3635186dec721398d5f2c87f1f8",
+ "verdict": "pass",
+ "counts": {
+  "fail": 0,
+  "warn": 1,
+  "pass": 17,
+  "skip": 4
+ },
+ "contactSheet": "check/sheet.png",
+ "checks": [
+  {
+   "id": "freshness",
+   "status": "pass",
+   "summary": "render.mp4, cues.json and the studio code all match this storyboard.json",
+   "cites": []
+  },
+  {
+   "id": "technical",
+   "status": "pass",
+   "summary": "1080×1920 yuv420p bt709 tv, 30 fps, 1302 frames (43.40 s); audio 48000 Hz, last 100 ms at -120 dBFS",
+   "cites": []
+  },
+  {
+   "id": "bounds",
+   "status": "skip",
+   "summary": "every frame is a full-frame picture that bleeds off the edges on purpose: see `seen`",
+   "cites": []
+  },
+  {
+   "id": "centering",
+   "status": "skip",
+   "summary": "B1 —, B2 —, B3 —, B4 —, B5 —, B6 —, B7 —, B8 —, B9 — (px off x 540: all ink / picture without edge labels; tolerance ±25; full-frame pictures are composed off center on purpose)",
+   "details": [
+    {
+     "beat": "B1",
+     "frame": 155,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B2",
+     "frame": 252,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B3",
+     "frame": 411,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B4",
+     "frame": 512,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B5",
+     "frame": 624,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B6",
+     "frame": 819,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B7",
+     "frame": 1025,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B8",
+     "frame": 1149,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B9",
+     "frame": 1301,
+     "off": null,
+     "pictureOff": null,
+     "status": "skip"
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "legibility",
+   "status": "pass",
+   "summary": "smallest glyph \"그\" 41.4 px in captions \"그런데 후— 불면\" (floor 30 px, 26 text items)",
+   "details": [
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "그런데 후— 불면",
+     "char": "그",
+     "height": 41.4,
+     "frame": 253
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "그래서 손에 닿는 건,",
+     "char": "그",
+     "height": 41.4,
+     "frame": 412
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "그 바람이",
+     "char": "그",
+     "height": 41.4,
+     "frame": 513
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "그래서 따뜻하죠.",
+     "char": "그",
+     "height": 41.4,
+     "frame": 771
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "거의 닿게 대고,",
+     "char": "고",
+     "height": 42.2,
+     "frame": 896
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "이번엔 따뜻하죠?",
+     "char": "죠",
+     "height": 43.4,
+     "frame": 1026
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "후— 불어 보세요.",
+     "char": "보",
+     "height": 43.7,
+     "frame": 937
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "손을 천천히 떼 보세요.",
+     "char": "보",
+     "height": 43.7,
+     "frame": 1198
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "반대로 하— 불면",
+     "char": "로",
+     "height": 43.9,
+     "frame": 625
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "사실 입에서 나오는 숨은,",
+     "char": "오",
+     "height": 44.4,
+     "frame": 156
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "후— 불면 왜 시원할까요?",
+     "char": "요",
+     "height": 44.5,
+     "frame": 0
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "하— 불면 따뜻하잖아요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 79
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "둘 다 따뜻해요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 203
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "주변 공기가 금방 섞여요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 350
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "대부분 주변 공기예요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 447
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "시원한 거예요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 579
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "주변 공기가 덜 섞여요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 722
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "진짜인지 해 볼까요?",
+     "char": "요",
+     "height": 44.5,
+     "frame": 820
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "섞일 틈이 없었거든요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 1088
+    },
+    {
+     "id": "captions",
+     "kind": "caption",
+     "text": "점점 시원해져요.",
+     "char": "요",
+     "height": 44.5,
+     "frame": 1253
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "overlaps",
+   "status": "pass",
+   "summary": "no text meets other text, lines, or a fill drawn over it (in or across elements); no entrance draws while an exit is still visible",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "labels",
+   "status": "skip",
+   "summary": "no edge label has another element's line nearby",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "captions",
+   "status": "pass",
+   "summary": "all 26 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone",
+   "details": [
+    {
+     "text": "후— 불면 왜 시원할까요?",
+     "from": 0,
+     "shown": 0,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "하— 불면 따뜻하잖아요.",
+     "from": 79,
+     "shown": 79,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "사실 입에서 나오는 숨은,",
+     "from": 156,
+     "shown": 156,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "둘 다 따뜻해요.",
+     "from": 203,
+     "shown": 203,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "그런데 후— 불면",
+     "from": 253,
+     "shown": 253,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "숨이 가늘게 나가서,",
+     "from": 307,
+     "shown": 307,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "주변 공기가 금방 섞여요.",
+     "from": 350,
+     "shown": 350,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "그래서 손에 닿는 건,",
+     "from": 412,
+     "shown": 412,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "대부분 주변 공기예요.",
+     "from": 447,
+     "shown": 447,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "그 바람이",
+     "from": 513,
+     "shown": 513,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "손의 열을 가져가서,",
+     "from": 538,
+     "shown": 538,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "시원한 거예요.",
+     "from": 579,
+     "shown": 579,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "반대로 하— 불면",
+     "from": 625,
+     "shown": 625,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "숨이 굵게 나가서,",
+     "from": 681,
+     "shown": 681,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "주변 공기가 덜 섞여요.",
+     "from": 722,
+     "shown": 722,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "그래서 따뜻하죠.",
+     "from": 771,
+     "shown": 771,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "진짜인지 해 볼까요?",
+     "from": 820,
+     "shown": 820,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "손바닥을 입술에",
+     "from": 863,
+     "shown": 863,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "거의 닿게 대고,",
+     "from": 896,
+     "shown": 896,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "후— 불어 보세요.",
+     "from": 937,
+     "shown": 937,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "이번엔 따뜻하죠?",
+     "from": 1026,
+     "shown": 1026,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "주변 공기가",
+     "from": 1067,
+     "shown": 1067,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "섞일 틈이 없었거든요.",
+     "from": 1088,
+     "shown": 1088,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "다시 후— 불면서,",
+     "from": 1150,
+     "shown": 1150,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "손을 천천히 떼 보세요.",
+     "from": 1198,
+     "shown": 1198,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    },
+    {
+     "text": "점점 시원해져요.",
+     "from": 1253,
+     "shown": 1253,
+     "late": 0,
+     "lines": 1,
+     "inside": true,
+     "problems": []
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "readable",
+   "status": "pass",
+   "summary": "every name and label stays fully visible at least 30 frames",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "reaction",
+   "status": "pass",
+   "summary": "B1 —, B2 ≤3, B3 ≤3, B4 ≤3, B5 —, B6 ≤3, B7 ≤3, B8 ≤3, B9 ≤3 (frames from each beat's first word to the first visible change, ≤ where the shot is compared with itself without the cue; — = no cue on that word; limit 3)",
+   "details": [
+    {
+     "beat": "B1",
+     "frame": 4,
+     "hasCue": false,
+     "latency": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B2",
+     "frame": 156,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    },
+    {
+     "beat": "B3",
+     "frame": 253,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    },
+    {
+     "beat": "B4",
+     "frame": 412,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    },
+    {
+     "beat": "B5",
+     "frame": 513,
+     "hasCue": false,
+     "latency": null,
+     "status": "skip"
+    },
+    {
+     "beat": "B6",
+     "frame": 625,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    },
+    {
+     "beat": "B7",
+     "frame": 820,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    },
+    {
+     "beat": "B8",
+     "frame": 1026,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    },
+    {
+     "beat": "B9",
+     "frame": 1150,
+     "hasCue": true,
+     "latency": 3,
+     "status": "pass"
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "cues",
+   "status": "warn",
+   "summary": "4 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B6 f780 lane.warm +21; B8 f1035 try.warm +21; B9 f1253 try.warm +34",
+   "details": [
+    {
+     "beat": "B5",
+     "frame": 538,
+     "what": "lane.warm",
+     "latency": 11
+    },
+    {
+     "beat": "B6",
+     "frame": 780,
+     "what": "lane.warm",
+     "latency": 21
+    },
+    {
+     "beat": "B8",
+     "frame": 1035,
+     "what": "try.warm",
+     "latency": 21
+    },
+    {
+     "beat": "B9",
+     "frame": 1253,
+     "what": "try.warm",
+     "latency": 34
+    }
+   ],
+   "cites": [
+    {
+     "frame": 538,
+     "pair": [
+      537,
+      543
+     ],
+     "note": "cues: B5 lane.warm at f538",
+     "file": "cues-1.png"
+    },
+    {
+     "frame": 780,
+     "pair": [
+      779,
+      785
+     ],
+     "note": "cues: B6 lane.warm at f780",
+     "file": "cues-2.png"
+    },
+    {
+     "frame": 1035,
+     "pair": [
+      1034,
+      1040
+     ],
+     "note": "cues: B8 try.warm at f1035",
+     "file": "cues-3.png"
+    }
+   ]
+  },
+  {
+   "id": "blank",
+   "status": "pass",
+   "summary": "the visual zone is never empty for more than 3 frames in a row",
+   "cites": []
+  },
+  {
+   "id": "shots",
+   "status": "pass",
+   "summary": "every frame draws exactly one full-frame picture",
+   "cites": []
+  },
+  {
+   "id": "seen",
+   "status": "pass",
+   "summary": "every must-see part (eye, lips, hand, ticks, label) stays inside x 140–940, y 240–1250 on every frame",
+   "details": [],
+   "cites": []
+  },
+  {
+   "id": "caption-ground",
+   "status": "pass",
+   "summary": "nothing lighter than gray 45 within 24 px of any caption",
+   "cites": []
+  },
+  {
+   "id": "still",
+   "status": "pass",
+   "summary": "the picture never stands still for more than 2 frames (from f156; limit 36)",
+   "cites": []
+  },
+  {
+   "id": "spark",
+   "status": "skip",
+   "summary": "sparks on no frame; at most 0 new shapes in one second (f0; limit 3)",
+   "cites": []
+  },
+  {
+   "id": "tiles",
+   "status": "pass",
+   "summary": "36 frames match their single stills in every 16 px block (within 10 levels; limit 24)",
+   "cites": []
+  },
+  {
+   "id": "loudness",
+   "status": "pass",
+   "summary": "-14.1 LUFS integrated (target -14 ±1), true peak -3.4 dBTP (max -1), range 4.2 LU",
+   "cites": []
+  },
+  {
+   "id": "av-sync",
+   "status": "pass",
+   "summary": "render audio is 0 ms off against narration.mp3 (limit ±20 ms)",
+   "cites": []
+  },
+  {
+   "id": "words",
+   "status": "pass",
+   "summary": "26 of 26 words after a pause start within 170 ms of an audible onset (widest \"후우\" at 31.24 s, -170 ms); limit ±200 ms",
+   "details": [
+    {
+     "word": "후우",
+     "start": 0.12,
+     "dev": -120
+    },
+    {
+     "word": "왜",
+     "start": 1.26,
+     "dev": -20
+    },
+    {
+     "word": "하아",
+     "start": 2.64,
+     "dev": -40
+    },
+    {
+     "word": "사실",
+     "start": 5.2,
+     "dev": -30
+    },
+    {
+     "word": "그런데",
+     "start": 8.42,
+     "dev": 40
+    },
+    {
+     "word": "후우",
+     "start": 9.2,
+     "dev": -60
+    },
+    {
+     "word": "숨이",
+     "start": 10.22,
+     "dev": -60
+    },
+    {
+     "word": "주변",
+     "start": 11.66,
+     "dev": 10
+    },
+    {
+     "word": "그래서",
+     "start": 13.72,
+     "dev": 30
+    },
+    {
+     "word": "그",
+     "start": 17.1,
+     "dev": 10
+    },
+    {
+     "word": "손의",
+     "start": 17.94,
+     "dev": -50
+    },
+    {
+     "word": "시원한",
+     "start": 19.3,
+     "dev": -60
+    },
+    {
+     "word": "반대로",
+     "start": 20.84,
+     "dev": 10
+    },
+    {
+     "word": "하아",
+     "start": 21.74,
+     "dev": -70
+    },
+    {
+     "word": "숨이",
+     "start": 22.7,
+     "dev": -30
+    },
+    {
+     "word": "주변",
+     "start": 24.08,
+     "dev": 20
+    },
+    {
+     "word": "그래서",
+     "start": 25.7,
+     "dev": 20
+    },
+    {
+     "word": "진짜인지",
+     "start": 27.32,
+     "dev": 10
+    },
+    {
+     "word": "손바닥을",
+     "start": 28.76,
+     "dev": -30
+    },
+    {
+     "word": "후우",
+     "start": 31.24,
+     "dev": -170
+    },
+    {
+     "word": "이번엔",
+     "start": 34.2,
+     "dev": -30
+    },
+    {
+     "word": "주변",
+     "start": 35.56,
+     "dev": 20
+    },
+    {
+     "word": "다시",
+     "start": 38.32,
+     "dev": 10
+    },
+    {
+     "word": "후우",
+     "start": 38.88,
+     "dev": -50
+    },
+    {
+     "word": "손을",
+     "start": 39.94,
+     "dev": -20
+    },
+    {
+     "word": "점점",
+     "start": 41.78,
+     "dev": 10
+    }
+   ],
+   "cites": []
+  },
+  {
+   "id": "loop",
+   "status": "pass",
+   "summary": "302 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
+   "cites": []
+  }
+ ]
+}

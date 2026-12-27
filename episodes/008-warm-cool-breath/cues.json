@@ -1,0 +1,529 @@
+{
+ "storyboardSha256": "8026bdb07f24a41b50c58cc84a70c3070039d3d9788dc765b879adf506ddec92",
+ "narrationSource": "take4@1.08.wav",
+ "takeWordsSha256": "db8c62b2b675c64c4d1b03327ad531e40dffd90bdbdf93808f2254293624cbae",
+ "fps": 30,
+ "durationInFrames": 1302,
+ "beats": [
+  {
+   "id": "B1",
+   "startFrame": 0,
+   "endFrame": 155,
+   "pauseFrame": 133,
+   "captions": [
+    {
+     "word": "후우",
+     "frame": 4
+    },
+    {
+     "word": "하아",
+     "frame": 79
+    }
+   ],
+   "cues": [
+    {
+     "target": "blow",
+     "action": "pose",
+     "word": "시원할까요",
+     "frame": 43
+    },
+    {
+     "target": "blow",
+     "action": "stop",
+     "word": "하아",
+     "frame": 79
+    },
+    {
+     "target": "blow",
+     "action": "blow",
+     "word": "하아",
+     "frame": 79
+    },
+    {
+     "target": "blow",
+     "action": "pose",
+     "word": "따뜻하잖아요",
+     "frame": 106
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "startFrame": 156,
+   "endFrame": 252,
+   "pauseFrame": 234,
+   "captions": [
+    {
+     "word": "사실",
+     "frame": 156
+    },
+    {
+     "word": "둘",
+     "frame": 203
+    }
+   ],
+   "cues": [
+    {
+     "target": "blow",
+     "action": "exit",
+     "word": "사실",
+     "frame": 156
+    },
+    {
+     "target": "both",
+     "action": "appear",
+     "word": "사실",
+     "frame": 156
+    },
+    {
+     "target": "both",
+     "action": "blow",
+     "word": "입에서",
+     "frame": 173
+    },
+    {
+     "target": "both",
+     "action": "camera",
+     "word": "입에서",
+     "frame": 173,
+     "untilFrame": 234
+    },
+    {
+     "target": "both",
+     "action": "setColor",
+     "word": "둘",
+     "frame": 203
+    },
+    {
+     "target": "both",
+     "action": "pose",
+     "word": "따뜻해요",
+     "frame": 214
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "startFrame": 253,
+   "endFrame": 411,
+   "pauseFrame": 395,
+   "captions": [
+    {
+     "word": "그런데",
+     "frame": 253
+    },
+    {
+     "word": "숨이",
+     "frame": 307
+    },
+    {
+     "word": "주변",
+     "frame": 350
+    }
+   ],
+   "cues": [
+    {
+     "target": "both",
+     "action": "exit",
+     "word": "그런데",
+     "frame": 253
+    },
+    {
+     "target": "lane",
+     "action": "appear",
+     "word": "그런데",
+     "frame": 253
+    },
+    {
+     "target": "lane",
+     "action": "blow",
+     "word": "후우",
+     "frame": 276,
+     "untilFrame": 350
+    },
+    {
+     "target": "lane",
+     "action": "room",
+     "word": "주변",
+     "frame": 350
+    },
+    {
+     "target": "lane",
+     "action": "advance",
+     "word": "주변",
+     "frame": 350,
+     "untilFrame": 395
+    },
+    {
+     "target": "lane",
+     "action": "drawIn",
+     "word": "금방",
+     "frame": 373,
+     "untilFrame": 395
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "startFrame": 412,
+   "endFrame": 512,
+   "pauseFrame": 484,
+   "captions": [
+    {
+     "word": "그래서",
+     "frame": 412
+    },
+    {
+     "word": "대부분",
+     "frame": 447
+    }
+   ],
+   "cues": [
+    {
+     "target": "lane",
+     "action": "camera",
+     "word": "그래서",
+     "frame": 412,
+     "untilFrame": 447
+    },
+    {
+     "target": "lane",
+     "action": "atHand",
+     "word": "대부분",
+     "frame": 447
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "startFrame": 513,
+   "endFrame": 624,
+   "pauseFrame": 601,
+   "captions": [
+    {
+     "word": "그",
+     "frame": 513
+    },
+    {
+     "word": "손의",
+     "frame": 538
+    },
+    {
+     "word": "시원한",
+     "frame": 579
+    }
+   ],
+   "cues": [
+    {
+     "target": "lane",
+     "action": "wind",
+     "word": "바람이",
+     "frame": 518
+    },
+    {
+     "target": "lane",
+     "action": "warm",
+     "word": "손의",
+     "frame": 538
+    },
+    {
+     "target": "lane",
+     "action": "peel",
+     "word": "열을",
+     "frame": 547,
+     "untilFrame": 601
+    },
+    {
+     "target": "lane",
+     "action": "camera",
+     "word": "가져가서",
+     "frame": 554,
+     "untilFrame": 579
+    },
+    {
+     "target": "lane",
+     "action": "pose",
+     "word": "시원한",
+     "frame": 579
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "startFrame": 625,
+   "endFrame": 819,
+   "pauseFrame": 795,
+   "captions": [
+    {
+     "word": "반대로",
+     "frame": 625
+    },
+    {
+     "word": "숨이",
+     "frame": 681
+    },
+    {
+     "word": "주변",
+     "frame": 722
+    },
+    {
+     "word": "그래서",
+     "frame": 771
+    }
+   ],
+   "cues": [
+    {
+     "target": "lane",
+     "action": "stop",
+     "word": "반대로",
+     "frame": 625
+    },
+    {
+     "target": "lane",
+     "action": "pose",
+     "word": "반대로",
+     "frame": 625
+    },
+    {
+     "target": "lane",
+     "action": "blow",
+     "word": "하아",
+     "frame": 652,
+     "untilFrame": 722
+    },
+    {
+     "target": "lane",
+     "action": "advance",
+     "word": "주변",
+     "frame": 722,
+     "untilFrame": 751
+    },
+    {
+     "target": "lane",
+     "action": "warm",
+     "word": "따뜻하죠",
+     "frame": 780
+    },
+    {
+     "target": "lane",
+     "action": "pose",
+     "word": "따뜻하죠",
+     "frame": 780
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "startFrame": 820,
+   "endFrame": 1025,
+   "pauseFrame": 958,
+   "captions": [
+    {
+     "word": "진짜인지",
+     "frame": 820
+    },
+    {
+     "word": "손바닥을",
+     "frame": 863
+    },
+    {
+     "word": "거의",
+     "frame": 896
+    },
+    {
+     "word": "후우",
+     "frame": 937
+    }
+   ],
+   "cues": [
+    {
+     "target": "lane",
+     "action": "exit",
+     "word": "진짜인지",
+     "frame": 820
+    },
+    {
+     "target": "try",
+     "action": "appear",
+     "word": "진짜인지",
+     "frame": 820
+    },
+    {
+     "target": "try",
+     "action": "pose",
+     "word": "해",
+     "frame": 832
+    },
+    {
+     "target": "try",
+     "action": "hand",
+     "word": "손바닥을",
+     "frame": 863,
+     "untilFrame": 907
+    },
+    {
+     "target": "try",
+     "action": "camera",
+     "word": "손바닥을",
+     "frame": 863,
+     "untilFrame": 907
+    },
+    {
+     "target": "try",
+     "action": "label",
+     "word": "닿게",
+     "frame": 907
+    },
+    {
+     "target": "try",
+     "action": "blow",
+     "word": "후우",
+     "frame": 937
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "startFrame": 1026,
+   "endFrame": 1149,
+   "pauseFrame": 1125,
+   "captions": [
+    {
+     "word": "이번엔",
+     "frame": 1026
+    },
+    {
+     "word": "주변",
+     "frame": 1067
+    },
+    {
+     "word": "섞일",
+     "frame": 1088
+    }
+   ],
+   "cues": [
+    {
+     "target": "try",
+     "action": "label",
+     "word": "이번엔",
+     "frame": 1026
+    },
+    {
+     "target": "try",
+     "action": "camera",
+     "word": "이번엔",
+     "frame": 1026
+    },
+    {
+     "target": "try",
+     "action": "setColor",
+     "word": "따뜻하죠",
+     "frame": 1035
+    },
+    {
+     "target": "try",
+     "action": "pose",
+     "word": "따뜻하죠",
+     "frame": 1035
+    },
+    {
+     "target": "try",
+     "action": "warm",
+     "word": "따뜻하죠",
+     "frame": 1035
+    },
+    {
+     "target": "try",
+     "action": "room",
+     "word": "주변",
+     "frame": 1067
+    },
+    {
+     "target": "try",
+     "action": "drawIn",
+     "word": "틈이",
+     "frame": 1096,
+     "untilFrame": 1125
+    }
+   ]
+  },
+  {
+   "id": "B9",
+   "startFrame": 1150,
+   "endFrame": 1301,
+   "pauseFrame": 1287,
+   "captions": [
+    {
+     "word": "다시",
+     "frame": 1150
+    },
+    {
+     "word": "손을",
+     "frame": 1198
+    },
+    {
+     "word": "점점",
+     "frame": 1253
+    }
+   ],
+   "cues": [
+    {
+     "target": "try",
+     "action": "stop",
+     "word": "다시",
+     "frame": 1150
+    },
+    {
+     "target": "try",
+     "action": "camera",
+     "word": "다시",
+     "frame": 1150
+    },
+    {
+     "target": "try",
+     "action": "pose",
+     "word": "다시",
+     "frame": 1150
+    },
+    {
+     "target": "try",
+     "action": "blow",
+     "word": "후우",
+     "frame": 1166
+    },
+    {
+     "target": "try",
+     "action": "hand",
+     "word": "천천히",
+     "frame": 1208,
+     "untilFrame": 1266
+    },
+    {
+     "target": "try",
+     "action": "warm",
+     "word": "점점",
+     "frame": 1253,
+     "untilFrame": 1287
+    },
+    {
+     "target": "try",
+     "action": "pose",
+     "word": "시원해져요",
+     "frame": 1266
+    },
+    {
+     "target": "try",
+     "action": "setColor",
+     "pause": true,
+     "frame": 1287
+    },
+    {
+     "target": "try",
+     "action": "pose",
+     "pause": true,
+     "frame": 1287
+    }
+   ]
+  }
+ ]
+}
