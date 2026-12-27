@@ -11,7 +11,8 @@ Made so far: 001 A4 paper ([episodes/001-a4-paper-ratio](../episodes/001-a4-pape
 004 magenta missing from the rainbow ([episodes/004-magenta-rainbow](../episodes/004-magenta-rainbow/topic.md)),
 005 Hilbert's hotel ([episodes/005-hilbert-hotel](../episodes/005-hilbert-hotel/topic.md)),
 006 82000, zeros and ones in bases 2–5 ([episodes/006-zeros-and-ones](../episodes/006-zeros-and-ones/topic.md)),
-007 static electricity ([episodes/007-static-electricity](../episodes/007-static-electricity/topic.md)).
+007 static electricity ([episodes/007-static-electricity](../episodes/007-static-electricity/topic.md)),
+008 warm and cool breath ([episodes/008-warm-cool-breath](../episodes/008-warm-cool-breath/topic.md)).
 
 ## The human's taste
 
@@ -44,65 +45,28 @@ Summarized from what the human said, with the date.
   there and wants more like it, sequences especially. Take the topic, not
   the telling: research from primary sources, our own picture and script,
   and no reuse of a video's examples, images, or wording.
+- **For 008, an easy one** (2026-12-27): shown what was left in the backlog,
+  the human dropped all of it and asked for something easy, like static
+  electricity (007). Read as: something everyone has felt or done, a
+  question that needs no background, a short answer that surprises a little
+  and can be kept or tried, no abstract machinery. Narrower than the wishes
+  above, for this round.
+- **Deep science is why the channel exists** (2026-12-27). The human started
+  루트와이 because YouTube abroad has plenty of deep science and they found
+  little of it in Korean. Easy rounds are a change of pace, not the aim.
 
 ## Shown, not picked
 
-The human has seen these; they weren't turned down one by one. Names only;
-the notes are in `git show d4a76eb:docs/topics.md`.
+Cleared by the human on 2026-12-27; earlier names are in
+`git show d4413af:docs/topics.md`.
 
-- 2026-09-26, everyday phenomena: propellers bent on a phone camera, wire
-  rope, a wobbly table, mains hum dating a recording, excavator push vs.
-  pull, QR codes with the middle covered, frozen rice icy inside, selfie
-  noses, escalator standing, phones dying in the cold, kettles loudest
-  before boiling, the figure-8 compass wave, no wind behind a fan, CSAT
-  grade 1 as the top 4%.
-- 2026-09-26, quantum and physics: why a magnet is a magnet (no honest 2D
-  picture of exchange found; "Pauli lines spins up" is false in general), a
-  third polarizer, the Sun's core too cold for fusion, gold's color, glass
-  hard yet transparent, glow-in-the-dark stickers.
-- 2026-09-26, picture-first: the cusp at the bottom of a mug, phantom
-  traffic jams, flocks turning as one, wheels spinning backward on video,
-  moiré on photographed screens, coffee-ring stains, toast landing butter
-  side down, zebra stripes and leopard spots (Turing patterns).
-- 2026-09-26, beyond everyday: straight lines that make a circle (Tusi
-  couple), random dots drawing a triangle (chaos game), the fastest slide
-  (brachistochrone), prime spirals, Brownian motion, Chladni figures,
-  Kapitza's upside-down pendulum, snowflake branches, a 50:1 gear in one
-  ring (strain wave), the hanging chain as an arch (catenary), a rotating
-  field from three coils, drilling a square hole (Reuleaux).
-- 2026-09-27, the freer brief's first round (notes in `git show
-  0d2b0b1:docs/topics.md`): a cube through a cube, Penney's game, the
-  spring paradox, the atom that should collapse, delayed neutrons in a
-  reactor, always twelve pentagons, Janus and Epimetheus swapping orbits,
-  the bomb tester, Riemann rearrangement. The human picked their own idea
-  instead, the Moon's rotation.
-- 2026-09-28, the human's own list; 003 took the mirror, 004 magenta, and
-  005 Hilbert's hotel, and the rest are still open (one-line notes in 005's
-  topic.md): why eclipses don't happen every month, graphite vs. diamond
-  colors, touch and Pauli exclusion.
-- 2026-10-05, the human's idea, lined up after 005: real numbers vs.
-  integers, both infinite but different sizes (Cantor's diagonal; notes in
-  005's topic.md). Passed over on 2026-12-26 as not interesting, for
-  static electricity (007), the human's own idea.
-- 2026-10-10, the human's idea while making 006, with a first draft from
-  another chatbot (not kept; the pipeline writes its own): 1/3 never ends
-  in base 10 but is 0.4 in base 12. The honest insight is that the
-  infinity moves rather than vanishes: a fraction ends in base b exactly
-  when its denominator's prime factors divide b, so in base 12 it is 1/5
-  that never ends (0.2497 2497…). Picture: a ruler cut in tenths, where
-  1/3 falls between ticks at every zoom, beside one cut in twelfths, where
-  it lands on the 4th tick. The draft's ending, π = 10 in base π, is a
-  separate and shakier idea (a non-integer base: digits 0–3, expansions
-  not unique, and 4 becomes 10.2201…), so it stays out of this one. Pairs
-  with 006 as a bases episode, the second in the `정수론` playlist 006 opens.
-  Passed over with Cantor's diagonal on 2026-12-26.
-- Set aside earlier as already told in Korean, which no longer counts
-  against an idea (2026-09-27): the lunar birthday cycle, 11,172 Hangul
-  syllables, curved platform gaps, the West Sea's tides, bus bunching,
-  round spring wire, tensegrity, Ackermann steering, spaghetti breaking in
-  three, why the sky isn't purple, a knife slicing vs. pressing, fusion
-  stopping at iron, LED color, liquid mercury, no green stars, remote light
-  on a phone camera, the Curie point demo.
+- 2026-12-27, easy and everyday; 008 took the warm and cool breath (notes in
+  008's topic.md): a padded coat on a snowman and a snowman in the freezer
+  (both the human's ideas), the spinning game (코끼리코), wrinkled fingertips,
+  the threads floating in your sight.
+- 2026-12-27, brought up again by the human right after the backlog was
+  dropped, as the kind of deep topic the channel was started for; not
+  decided: touch and Pauli exclusion.
 
 ## Rejected
 
@@ -112,3 +76,11 @@ the notes are in `git show d4a76eb:docs/topics.md`.
   - Why steel bridges are full of triangles (truss rigidity)
   - The birthday paradox (23 people, 253 pairs)
   - Why honeycombs are hexagonal (tiling the plane, minimal perimeter)
+- 2026-12-27: the backlog, dropped in favor of something easier.
+  - Why eclipses don't happen every month
+  - Graphite vs. diamond color
+  - Cantor's diagonal (real numbers vs. integers)
+  - 1/3 in base 12
+  - A third polarizer
+  - Phantom traffic jams
+  - Kapitza's upside-down pendulum
