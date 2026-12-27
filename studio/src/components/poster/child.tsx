@@ -2,7 +2,7 @@ import React from "react";
 import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
 import { Figure, Piece, tfOf } from "./figure";
-import { FAR, handAt, handPieces, HANDS, Hold, onHand } from "./hands";
+import { handAt, handPieces, HANDS, Hold, onHand } from "./hands";
 import { add, blob, ellipse, joint, mark, mixP, mul, P, SP, tube, turn, unit } from "./kit";
 import { ANKLE, SHOE, shoePieces } from "./shoe";
 
@@ -23,12 +23,12 @@ export type Pose = {
   head: { off: P; deg: number };
   footN: Foot;
   footF: Foot;
-  handN: { wrist: P; deg: number }; // the elbow is solved from the wrist
-  handF: { wrist: P; deg: number };
-  open: number; // 0 side on .. 1 three-quarter, arms clear of the chest. It changes the forearm's length: cut between the two
+  handN: { wrist: P; deg: number }; // the right hand; the elbow is solved from the wrist
+  handF: { wrist: P; deg: number }; // the left hand, which does the reaching: its palm's side faces us
+  open: number; // 0 side on .. 1 three-quarter, arms clear of the chest. It changes the far forearm's length: cut between the two
   twist: number; // px the near shoulder comes forward and the far one goes back
   hips: number; // the same for the hip joints
-  hold: Hold; // the near hand's drawing
+  hold: Hold; // the far hand's drawing; the near one is always closed, seen from its back
   grip?: number; // round a key: 0 loose, the fingers still open .. 1 (default) closed
   mouth: number; // 0 a closed smile .. 1 a wide "o"
   joy?: number; // 0 (default) .. 1: the smile grows from cheek to cheek, and past the middle the eye shuts for it
@@ -114,7 +114,7 @@ const TORSO = { w: 0.96, h: 0.82 };
 const FAR_HIP: P = [14, -10];
 export const UPPER_ARM = 70;
 export const FOREARM = 66;
-const REACH = 90; // the forearm side on, drawn long because it comes toward us
+const REACH = 102; // the far forearm side on, drawn long so that it comes well clear of the chest
 export const GROUND = { n: 8, f: -14 } as const; // the floor line each foot stands on
 
 // A point of the torso, from the hips up along a spine that curves to the
@@ -147,25 +147,30 @@ const kneeOf = (hip: P, ankle: P): P => {
 };
 const ankleOf = (f: Foot) => add(f.heel, turn(mul(ANKLE, BUILD.shoe), f.deg));
 
-// The near limbs' joints, for whatever rides on them.
+// The limbs' joints, for whatever rides on them.
 export const nearArm = (p: Pose) => {
   const sh = bodyPoints(p).up(...shoulders(p).n);
+  return { sh, elbow: joint(sh, p.handN.wrist, UPPER_ARM * BUILD.arm, FOREARM * BUILD.arm), wrist: p.handN.wrist };
+};
+export const farArm = (p: Pose) => {
+  const sh = bodyPoints(p).up(...shoulders(p).f);
   const fore = lerp(REACH, FOREARM, p.open) * BUILD.arm;
-  return { sh, elbow: joint(sh, p.handN.wrist, UPPER_ARM * BUILD.arm, fore), wrist: p.handN.wrist };
+  return { sh, elbow: joint(sh, p.handF.wrist, UPPER_ARM * BUILD.arm, fore), wrist: p.handF.wrist };
 };
 export const nearLeg = (p: Pose) => {
   const hip = bodyPoints(p).up(-10 + p.hips, 14);
   const ankle = ankleOf(p.footN);
   return { hip, knee: kneeOf(hip, ankle), ankle };
 };
-// The near hand's drawing in its place, its foremost tip, and the wrist that
+// The far hand's drawing in its place, its foremost tip, and the wrist that
 // brings a pointing finger's or a key's tip to `tip`.
-const handOf = (p: Pose) => handAt(p.hold, p.handN.wrist, p.handN.deg);
+const handOf = (p: Pose) => handAt(p.hold, p.handF.wrist, p.handF.deg);
 export const tipOf = (p: Pose): P => onHand(handOf(p), HANDS[p.hold].tip);
 export const wristAt = (hold: Hold, tip: P, deg: number): P => add(tip, turn(mul(HANDS[hold].wrist, HANDS[hold].s), deg));
 
 // `dim`: the legs are down in the dark, where a rim would be a stray line.
-const childPieces = (p: Pose, dim = false): Piece[] => {
+// In drawing order; the far leg apart, for its shadow.
+const childParts = (p: Pose, dim = false): { farArm: Piece[]; farLeg: Piece[]; rest: Piece[] } => {
   const { up } = bodyPoints(p);
   const leg = (f: Foot, hip: P, far: boolean): Piece[] => {
     const seat = add(hip, turn([0, -34], p.lean)); // starts inside the sweater, so no corner shows at the hem
@@ -181,26 +186,30 @@ const childPieces = (p: Pose, dim = false): Piece[] => {
   // one tapered shape, round at the shoulder, cut square at the wrist
   const limb = (sh: P, el: P, w: P) => ellipse(sh[0], sh[1], 33, 33) + tube([sh, el, w], [33, 29, 23], true);
   const { sh: shN, elbow: elN, wrist: wN } = nearArm(p);
-  const shF = up(...shoulders(p).f);
-  const wF = p.handF.wrist;
-  const elF = joint(shF, wF, UPPER_ARM * BUILD.arm, FOREARM * BUILD.arm);
+  const { sh: shF, elbow: elF, wrist: wF } = farArm(p);
   const armN = limb(shN, elN, wN);
   const tw = p.open * (p.twist - 25) * 0.16; // the chest turns with the shoulders
   const torso = blob([
     up(-50 + tw, -200), up(8 + tw, -208), up(62 + tw, -196), up(88 + tw, -150), up(96 + tw * 0.4, -70), up(94, 8), [...up(84, 24), 1] as SP, [...up(-84, 24), 1] as SP, up(-98, 6), up(-98 + tw * 0.4, -70), up(-84 + tw, -150),
   ] as SP[]);
-  return [
+  const farArmPieces = [
     { d: limb(shF, elF, wF), fill: c.sleeveFar },
-    ...handPieces("fist", handAt("fist", wF, p.handF.deg), elF, { skin: FAR, sleeve: c.sleeveFar }),
-    ...leg(p.footF, up(FAR_HIP[0] - p.hips, FAR_HIP[1]), true),
+    ...handPieces(p.hold, handOf(p), elF, { grip: p.grip, sleeve: c.sleeveFar }),
+  ];
+  const rest = [
     ...leg(p.footN, up(-10 + p.hips, 14), false),
     { d: armN, fill: c.sleeve }, // the near sleeve's line and rim, where it stands clear of the body
     { d: torso, fill: c.amber },
     ...headPieces(p),
     { d: tube([up(-46, -210), up(12, -202), up(66, -212)], [25, 27, 25]), fill: c.sleeve }, // collar
     { d: armN, fill: c.sleeve, noRim: true },
-    ...handPieces(p.hold, handOf(p), elN, { grip: p.grip }),
+    ...handPieces("fist", handAt("fist", wN, p.handN.deg), elN),
   ];
+  return { farArm: farArmPieces, farLeg: leg(p.footF, up(FAR_HIP[0] - p.hips, FAR_HIP[1]), true), rest };
+};
+const childPieces = (p: Pose, dim?: boolean): Piece[] => {
+  const { farArm: arm, farLeg, rest } = childParts(p, dim);
+  return [...arm, ...farLeg, ...rest];
 };
 
 export const Child: React.FC<{ pose: Pose; shade?: number; dim?: boolean }> = ({ pose, shade, dim }) => (
@@ -213,17 +222,20 @@ export const Child: React.FC<{ pose: Pose; shade?: number; dim?: boolean }> = ({
 // off: laid flat, every small notch would turn into a splinter.
 export const ChildShadow: React.FC<{ pose: Pose }> = ({ pose }) => {
   const [lay, slant] = [0.42, 0.52];
-  const g = (GROUND.n + GROUND.f) / 2;
-  return (
-    <g
-      transform={`matrix(1 0 ${slant} ${-lay} ${-slant * g} ${g * (1 + lay)})`}
-      fill={c.rugShade}
-      stroke={c.rugShade}
-      strokeLinejoin="round"
-    >
-      {childPieces(pose).map((p, i) => (
+  const { farArm: arm, farLeg, rest } = childParts(pose);
+  // Laid down from the floor line `g`. The far leg has its own, or its shadow
+  // would lie apart from the shoe; a little in front of it, so that some shows.
+  const laid = (g: number, pieces: Piece[]) => (
+    <g transform={`matrix(1 0 ${slant} ${-lay} ${-slant * g} ${g * (1 + lay)})`}>
+      {pieces.map((p, i) => (
         <path key={i} d={p.d} transform={tfOf(p.tf)} strokeWidth={16 / (p.tf?.s ?? 1)} />
       ))}
+    </g>
+  );
+  return (
+    <g fill={c.rugShade} stroke={c.rugShade} strokeLinejoin="round">
+      {laid(GROUND.f + 3, farLeg)}
+      {laid((GROUND.n + GROUND.f) / 2, [...arm, ...rest])}
     </g>
   );
 };
@@ -233,10 +245,9 @@ export const ChildShadow: React.FC<{ pose: Pose }> = ({ pose }) => {
 // Where charge i (0..3) sits, each riding on its own part. In the walk: crown,
 // back of the hair, near shoulder, near shin; the near arm sweeps all of the
 // torso, so a sign on the chest or the back can't stay clear. In the hook's
-// framing, which cuts the legs, the fourth sits on the sweater, out of the way
-// of the hand.
+// framing, which cuts the legs, the fourth sits on the sweater's chest.
 export const BODY_CHARGE_R = 42;
-export const HOOK_CHARGE_R = 22;
+export const HOOK_CHARGE_R = 25;
 export const bodySlot = (p: Pose, i: number): P => {
   const hair = (q: P) => add(bodyPoints(p).head, turn(q, headDeg(p) + p.hairLag * 0.3));
   if (i === 0) return hair([-28, -124]);
@@ -244,4 +255,4 @@ export const bodySlot = (p: Pose, i: number): P => {
   if (i === 2) return mixP(nearArm(p).sh, nearArm(p).elbow, 0.22);
   return mixP(nearLeg(p).knee, nearLeg(p).ankle, 0.14);
 };
-export const hookSlot = (p: Pose, i: number): P => (i < 3 ? bodySlot(p, i) : add(p.at, p.hold === "key" ? [-50, -300] : [30, -404]));
+export const hookSlot = (p: Pose, i: number): P => (i < 3 ? bodySlot(p, i) : bodyPoints(p).up(44, -96));

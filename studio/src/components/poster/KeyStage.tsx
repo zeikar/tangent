@@ -88,7 +88,7 @@ export const KeyStage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, 
           dark={
             <>
               <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />
-              <DoorClose />
+              <DoorClose knob={KNOB} r={KNOB_R} />
             </>
           }
         >

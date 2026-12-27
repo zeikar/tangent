@@ -1,6 +1,6 @@
 import React from "react";
 import { lerp } from "../../storyboard/timeline";
-import { poster } from "../../style/theme";
+import { poster, VIDEO } from "../../style/theme";
 import { Figure, tfOf } from "./figure";
 import { add, blob, mul, P, poly, rng, SP, tube, unit, useSafeId } from "./kit";
 
@@ -18,7 +18,8 @@ export const Wall: React.FC<{ lit: boolean; horizon?: number }> = ({ lit, horizo
 );
 
 // The door, on a side wall that runs toward us from x. Its far edge is lit;
-// panels are two marks each, a dark cut and a lit edge.
+// panels are two marks each, a dark cut and a lit edge. The knob's plate lies on
+// the flat between them.
 const doorY = (dx: number, v: number) => lerp(-1010 - dx * 0.62, HORIZON + dx * 0.62, v);
 export const Door: React.FC<{ x: number; shade?: number }> = ({ x, shade = 0 }) => {
   const rim = poster.rim;
@@ -42,23 +43,32 @@ export const Door: React.FC<{ x: number; shade?: number }> = ({ x, shade = 0 }) 
       <path d={q(26, 46, 0, 1)} fill={c.redDeep} />
       <path d={q(46, 51, 0, 1)} fill={c.redLit} />
       {panel(0.06, 0.4)}
-      {panel(0.6, 0.94)}
+      {panel(0.73, 0.94)}
       <path d={q(-rim * 0.5, rim * 0.5, 0, 1)} fill={c.white} />
       {shade > 0 ? <path d={q(-rim * 0.5, 600, 0, 1)} fill={c.night} opacity={shade} /> : null}
     </g>
   );
 };
 
-// The door behind a hand close-up, in screen units: flat, in shadow, ending
-// above the caption.
-export const DoorClose: React.FC = () => {
-  const [edge, foot] = [758, 1240];
+// Where its knob is, from the door's edge, and the ball's radius.
+export const KNOB = { dx: 38, y: -395, r: 40 };
+
+// The same door behind a hand close-up, in screen units: as large as the knob
+// at `knob` makes it, between the heights `top` and `foot`, which ends it above
+// the caption.
+export const DoorClose: React.FC<{ knob: P; r: number; top?: number; foot?: number }> = ({ knob, r, top = -200, foot = 1240 }) => {
+  const id = useSafeId();
+  const s = r / KNOB.r;
   return (
     <>
-      <rect x={edge} width={400} height={foot} fill={c.red} />
-      <rect x={edge + 42} width={40} height={foot} fill={c.redDeep} />
-      <rect x={edge - 5} width={10} height={foot} fill={c.white} />
-      <rect x={edge - 5} width={400} height={foot} fill={c.night} opacity={0.45} />
+      <clipPath id={id}>
+        <rect y={top} width={VIDEO.width + 200} height={foot - top} />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>
+        <g transform={`translate(${knob[0] - KNOB.dx * s} ${knob[1] - KNOB.y * s}) scale(${s})`}>
+          <Door x={0} />
+        </g>
+      </g>
     </>
   );
 };

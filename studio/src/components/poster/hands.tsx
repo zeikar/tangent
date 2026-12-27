@@ -1,19 +1,24 @@
+import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
 import { Piece, Tf } from "./figure";
 import { add, blob, clamp, curve, ellipse, mixP, mul, P, poly, SP, ss, tube, turn } from "./kit";
 
-// The child's hand: five drawings of one hand, the same for the figure and for
-// the close-ups. It is seen from the thumb's side, with the forearm lying back
-// along -x. Between two drawings it changes from one frame to the next, as
-// drawn animation does: a hand's outline melted into another's is no hand.
+// The child's hands, the same for the figure and for the close-ups, with the
+// forearm lying back along -x and the thumb on the -y side. The child faces
+// right, so the near hand is the right one, seen from its back (`fist`), and
+// the far one the left, seen from the palm's side: every other drawing. A left
+// hand on the near arm is wrong, however good it looks. Between two drawings it
+// changes from one frame to the next, as drawn animation does: a hand's outline
+// melted into another's is no hand.
 
 const { color: c } = poster;
 
 // point: the index out, the thumb on the curled middle finger. half: between
 // pointing and open. open: startled, the fingers spread. key: a fist round a
-// key, the thumb pressing on its head. fist: a plain
-// closed hand, for the walk, where it is small.
-export type Hold = "point" | "half" | "open" | "key" | "fist";
+// key, the thumb pressing on its head. Closed and at ease, plain because they
+// are small: curl, the far hand, the thumb over the fingers; fist, the near hand
+// from its back, the thumb showing past its front edge.
+export type Hold = "point" | "half" | "open" | "key" | "curl" | "fist";
 // Each drawing's size on the child; its wrist from its origin, which is the
 // tip that goes to the knob, or the wrist; its foremost tip.
 export const HANDS: Record<Hold, { s: number; wrist: P; tip: P }> = {
@@ -21,6 +26,7 @@ export const HANDS: Record<Hold, { s: number; wrist: P; tip: P }> = {
   half: { s: 0.27, wrist: [0, 0], tip: [301, -172] },
   open: { s: 0.27, wrist: [0, 0], tip: [315, -234] },
   key: { s: 0.25, wrist: [-498, 103], tip: [0, 0] },
+  curl: { s: 0.22, wrist: [0, 0], tip: [290, 0] },
   fist: { s: 0.22, wrist: [0, 0], tip: [290, 0] },
 };
 // Where a point of a drawing lies, and a drawing placed by its wrist.
@@ -32,9 +38,8 @@ export const handAt = (hold: Hold, wrist: P, deg: number, s = HANDS[hold].s): Tf
 });
 
 const EDGE = 0.5; // the line round a finger that lies on skin
-export type Skin = { lit: string; shade: string };
-const NEAR: Skin = { lit: c.skin, shade: c.skinShade };
-export const FAR: Skin = { lit: c.skinDeep, shade: c.skinDeepShade };
+type Skin = { lit: string; shade: string };
+const SKIN: Skin = { lit: c.skin, shade: c.skinShade };
 
 // ---------------------------------------------------------------- pointing
 
@@ -80,22 +85,32 @@ const openPieces = (kind: "open" | "half", tf: Tf, skin: Skin): Piece[] => [
 // prettier-ignore
 const GRIP = {
   hand: [[-495, 12, 1], [-468, 8], [-428, -30], [-376, -67], [-316, -87], [-264, -78], [-220, -58], [-198, 10], [-188, 60], [-200, 120], [-220, 180], [-254, 230], [-318, 245], [-368, 238], [-416, 225], [-460, 201], [-495, 195, 1], [-509, 150], [-512, 90], [-506, 40]] as SP[],
-  shade: [[-303, -4, 1], [-178, -4, 1], [-178, 280, 1], [-440, 280, 1], [-424, 222], [-406, 178], [-384, 132], [-352, 88], [-326, 42]] as SP[],
+  // the hollow of the palm: it ends before the fingers' roots, or its edge would
+  // cut them off
+  shade: [[-303, -4, 1], [-262, 0], [-236, 40], [-232, 100], [-242, 160], [-268, 212], [-300, 280, 1], [-440, 280, 1], [-424, 222], [-406, 178], [-384, 132], [-352, 88], [-326, 42]] as SP[],
   thumb: [[-376, -67], [-316, -87], [-264, -77], [-218, -60], [-190, -40], [-188, -20], [-206, -1], [-238, 8], [-273, 4], [-303, -4, 1], [-348, 10], [-388, -20]] as SP[],
-  line: [[-206, -52], [-190, -40], [-188, -20], [-206, -1], [-238, 8], [-273, 4], [-303, -4]] as SP[],
+  line: [[-256, -76], [-220, -61], [-190, -40], [-188, -20], [-206, -1], [-238, 8], [-273, 4], [-303, -4]] as SP[],
 };
 // Small and swinging, a hand is one shape: more lines would flicker.
 // prettier-ignore
 const FIST = {
   hand: [[-8, -86, 1], [60, -104], [140, -124], [214, -112], [268, -70], [290, -8], [284, 60], [254, 108], [196, 130], [120, 118], [56, 98], [-8, 90, 1], [-22, 40], [-22, -40]] as SP[],
-  lines: [[[288, -20], [252, -26], [214, -18]], [[284, 42], [248, 38], [212, 46]]] as SP[][],
+  thumb: [[40, -84], [118, -132], [200, -138]] as P[],
+  lines: {
+    // from the back: the gaps between the first joints, at the knuckles
+    fist: [[[288, -20], [252, -26], [214, -18]], [[284, 42], [248, 38], [212, 46]]] as SP[][],
+    // from the palm: the thumb, lying along the front
+    curl: [[[66, -44], [126, -28], [184, -30], [220, -52], [222, -82]]] as SP[][],
+  },
 };
-const fistPieces = (tf: Tf, skin: Skin): Piece[] => [
+const fistPieces = (kind: "fist" | "curl", tf: Tf, skin: Skin): Piece[] => [
+  // from the back the thumb is behind the hand: only its outer side shows
+  ...(kind === "fist" ? [{ d: tube(FIST.thumb, [34, 36, 30]), tf, fill: skin.lit, edge: EDGE }] : []),
   { d: blob(FIST.hand), tf, fill: skin.lit, edge: EDGE },
-  ...FIST.lines.map((q): Piece => ({ d: curve(q), tf, fill: "none", stroke: EDGE, noRim: true })),
+  ...FIST.lines[kind].map((q): Piece => ({ d: curve(q), tf, fill: "none", stroke: EDGE, noRim: true })),
 ];
 // The four fingers, index to little: the knuckle, the tip when closed, the
-// thickness. They come round the key from behind, one under the other.
+// thickness. They lie behind the key and close toward us, over it.
 const FINGERS: { knuckle: P; tip: P; r: number }[] = [
   { knuckle: [-218, 44], tip: [-302, 42], r: 37 },
   { knuckle: [-230, 107], tip: [-312, 106], r: 39 },
@@ -107,38 +122,46 @@ const KEY = ellipse(-212, -3, 70, 70) + poly(BLADE);
 // Where a charge sits on each gripping finger, index first: a stair down to the
 // left, since the fingers are thinner than a sign.
 export const gripSeat = (i: number): P => [-194 - 40 * i, FINGERS[i].knuckle[1]];
+const BENT = 0.12;
 // `grip` 0..1: the fingers curl in round the key one after another, from the
-// little one to the index, and the thumb comes down on its head last.
+// little one to the index, and the thumb comes down on its head last. The
+// layers never change: the palm with the fingers' first halves growing out of
+// it, the key, their outer halves, the thumb.
 const gripPieces = (tf: Tf, skin: Skin, grip: number): Piece[] => {
-  const curl = FINGERS.map((_, i) => ss(clamp(grip * 2.4 - (3 - i) * 0.35)));
-  const finger = (i: number): Piece => {
+  // Each finger folds at its knuckle and at its middle joint `j`, both toward
+  // us: the first half shortens until it points at us, the outer one goes on
+  // round until it lies back over the palm.
+  const fingers = [3, 2, 1, 0].map((i) => {
     const { knuckle: k, tip, r } = FINGERS[i];
-    // Stretched out ahead, then pointing at us, then across the palm.
-    const out = add(k, [150 - 12 * i, 10]);
-    const toUs = add(k, [10, 14]);
-    const u = curl[i];
-    const t = u < 0.5 ? mixP(out, toUs, u * 2) : mixP(toUs, tip, u * 2 - 1);
-    const arch = 34 * Math.max(0, 1 - u * 2);
-    return { d: tube([k, add(mixP(k, t, 0.5), [0, -arch]), t], [r, r + 1 - arch * 0.12, r - 1 - arch * 0.28]), tf, fill: skin.lit, edge: EDGE, see: "hand" };
-  };
-  const order = [3, 2, 1, 0];
+    const u = ss(clamp(grip * 2.4 - (3 - i) * 0.35));
+    const cos = Math.cos(Math.PI * u);
+    const j = add(k, [(82 - 6 * i) * Math.cos((Math.PI / 2) * u), 2 - 10 * (1 - u)]);
+    const long = cos > 0 ? 72 - 6 * i : k[0] - tip[0];
+    const dx = long * cos;
+    const t = add(j, [Math.abs(dx) < 1 ? 1 : dx, lerp(12, tip[1] - k[1] - 2, u)]);
+    return { u, r, root: tube([k, j], [r, r]), outer: tube([j, mixP(j, t, 0.5), t], [r, r + 1, r - 1 - 6 * (1 - u)]) };
+  });
   const up = 30 * (1 - clamp(grip * 2.4 - 1.4)); // the thumb, off the key
   const lift = (q: SP[]) => q.map((p) => (p[0] > -280 && p[1] < 12 ? [p[0], p[1] - (up * (p[0] + 280)) / 90, ...p.slice(2)] : p) as SP);
+  const palm = { d: blob(lift(GRIP.hand)), tf, fill: skin.lit };
   return [
-    ...order.filter((i) => curl[i] < 0.5).map(finger),
+    { ...palm, edge: EDGE },
+    ...fingers.map((f): Piece => ({ d: f.root + (f.u < 0.5 ? f.outer : ""), tf, fill: skin.lit, edge: EDGE, see: f.u > BENT ? undefined : "hand" })),
+    // the palm once more, with no line: the fingers grow out of it
+    { ...palm, noLine: true, noRim: true, in: <path d={blob(GRIP.shade)} fill={skin.shade} /> },
     { d: KEY, tf, fill: c.white, edge: EDGE * 1.2, free: true, see: "key" },
-    { d: blob(lift(GRIP.hand)), tf, fill: skin.lit, edge: EDGE, in: <path d={blob(GRIP.shade)} fill={skin.shade} /> },
+    // each once it bends, still clear of the key: with it comes the joint's line
+    ...fingers.filter((f) => f.u > BENT).map((f): Piece => ({ d: f.outer, tf, fill: skin.lit, edge: EDGE, see: "hand" })),
     { d: blob(lift(GRIP.thumb)), tf, fill: skin.lit, noLine: true, noRim: true },
     { d: curve(lift(GRIP.line)), tf, fill: "none", stroke: EDGE * 0.7, noRim: true },
-    ...order.filter((i) => curl[i] >= 0.5).map(finger),
   ];
 };
 
 // A hand in one of its drawings, coming out of its cuff: the sleeve's end, the
 // dark opening, the hand in it. The cuff looks along the forearm, which comes
 // from `from`; the hand bends in it.
-export const handPieces = (hold: Hold, tf: Tf, from: P, o: { grip?: number; skin?: Skin; sleeve?: string } = {}): Piece[] => {
-  const skin = o.skin ?? NEAR;
+export const handPieces = (hold: Hold, tf: Tf, from: P, o: { grip?: number; sleeve?: string } = {}): Piece[] => {
+  const skin = SKIN;
   const wrist = onHand(tf, HANDS[hold].wrist);
   const cuff: Tf = { at: wrist, deg: (Math.atan2(wrist[1] - from[1], wrist[0] - from[0]) * 180) / Math.PI, s: tf.s };
   return [
@@ -148,17 +171,17 @@ export const handPieces = (hold: Hold, tf: Tf, from: P, o: { grip?: number; skin
       ? pointPieces(tf, skin)
       : hold === "open" || hold === "half"
         ? openPieces(hold, tf, skin)
-        : hold === "fist"
-          ? fistPieces(tf, skin)
+        : hold === "fist" || hold === "curl"
+          ? fistPieces(hold, tf, skin)
           : gripPieces(tf, skin, o.grip ?? 1)),
   ];
 };
 
-// A hand in a close-up with its sleeve, which comes into the frame through `to`,
+// The far hand in a close-up with its sleeve, which comes into the frame through `to`,
 // the nearest point first.
 export const closeHand = (hold: Hold, tf: Tf, to: P[], grip?: number): Piece[] => {
   const s = tf.s ?? 1;
   const wrist = onHand(tf, HANDS[hold].wrist);
   const cuff = mixP(wrist, to[0], (40 * s) / Math.hypot(to[0][0] - wrist[0], to[0][1] - wrist[1]));
-  return [{ d: tube([cuff, ...to], [98 * s, ...to.map((_, i) => (112 + 26 * i) * s)], true), fill: c.sleeve }, ...handPieces(hold, tf, to[0], { grip })];
+  return [{ d: tube([cuff, ...to], [98 * s, ...to.map((_, i) => (112 + 26 * i) * s)], true), fill: c.sleeveFar }, ...handPieces(hold, tf, to[0], { grip, sleeve: c.sleeveFar })];
 };

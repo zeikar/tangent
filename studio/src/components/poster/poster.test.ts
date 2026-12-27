@@ -137,7 +137,7 @@ describe("the child", () => {
 
   it("keeps hold of a key when startled", () => {
     const flinch = { action: "flinch", params: {}, from: 0, to: 20, ease: (t: number) => t };
-    for (const [id, holds] of [["relief", ["key"]], ["touch", ["point", "half", "open", "fist"]]] as const) {
+    for (const [id, holds] of [["relief", ["key"]], ["touch", ["point", "half", "open", "curl"]]] as const) {
       const told = { ...shot(id), spec: { ...shot(id).spec, visibleAtStart: true }, start: 0, actions: [flinch] };
       const seen = new Set(Array.from({ length: 90 }, (_, f) => stageAt(told, f)!.pose.hold));
       expect([...seen].sort()).toEqual([...holds].sort());

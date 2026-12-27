@@ -178,7 +178,7 @@ export const walkPose = (s: number, blink: boolean, stop?: number): Pose => {
     open: 1,
     twist: ch((d) => d.twist, 0.4),
     hips: ch((d) => d.hips),
-    hold: "fist",
+    hold: "curl",
     mouth: 0,
     eye: blink ? 0 : 1,
     brow: 0.15,

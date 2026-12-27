@@ -1,9 +1,9 @@
 {
  "episode": "007-static-electricity",
  "render": "render.mp4",
- "renderSha256": "71c4226a1574118e2a6c661c67e5995a4034b113891e64dafb3623ba3eea4e9e",
- "storyboardSha256": "72d5b2f830b5281e2097dda6c1dbe94768f3617dd3b70bd653d743ca265258c1",
- "studioSha256": "08d82b8f5cb21d13eaaac54b0fc1d452e0f973f5cf14fcf1b4b5d2e4130affeb",
+ "renderSha256": "393c6121744279d4a68640f59681d97b8ab5c9c9fdc9e0ebe6159ffbfd8fe154",
+ "storyboardSha256": "6388871f3409b8039b9be13094dabd308df8d8c2bb3ada9083cc9df1e2df8acc",
+ "studioSha256": "41557861f6e1537ef9e99b23d056132776e11600dfea9e2e16ec79712c7edfba",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -713,7 +713,7 @@
   {
    "id": "seen",
    "status": "warn",
-   "summary": "every must-see part (knob, face, hand, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk1's 0 after 16, walk1's 1 after 17, walk1's 2 after 29, walk2's 0 after 2, walk2's 1 after 17, walk2's 2 after 29",
+   "summary": "every must-see part (knob, hand, face, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk1's 0 after 16, walk1's 1 after 16, walk1's 2 after 19, walk2's 0 after 2, walk2's 1 after 16, walk2's 2 after 19, touch's 3 after 8, touch's 1 after 12, touch's 0 after 29",
    "details": [],
    "cites": []
   },

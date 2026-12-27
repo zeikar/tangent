@@ -9,15 +9,15 @@ import {
   ChildShadow,
   HOOK_CHARGE_R,
   hookSlot,
-  nearArm,
+  farArm,
   Pose,
   tipOf,
   wristAt,
 } from "./child";
-import { DOOR, flinched, hookPose, reachAt } from "./hook";
+import { DOOR, flinched, GAP, hookPose, reachAt } from "./hook";
 import { add, along, blob, clamp, ellipse, mixP, P, pop, ramp, ss } from "./kit";
 import { Cam, Dusk, duskOff, Light, LightCut, lightOf, mixCam, mixLight, View } from "./light";
-import { Door, Glow, Knob, knobFace, knobRest, Spark, SparkSpec, Wall } from "./set";
+import { Door, Glow, Knob, KNOB, knobFace, knobRest, Spark, SparkSpec, Wall } from "./set";
 import { Charge, inTurn, opensAt, play } from "./shot";
 import { Sign } from "./signs";
 import { lifts, STEP_F, STRIDE, walkPose } from "./walk";
@@ -28,7 +28,6 @@ import { lifts, STEP_F, STRIDE, walkPose } from "./walk";
 // components → Stage.
 
 const { color: c } = poster;
-const KNOB = { dx: 38, y: -395, r: 40 }; // from the door's edge
 
 // The walk: the frame of its cycle a shot opens on, the landing the child
 // stops on (so four lifts), and the frames until they stand.
@@ -48,7 +47,7 @@ export type StageView = {
   spark?: SparkSpec;
   plus: Charge[];
   minus: Charge[];
-  prints: { at: P; s: number }[];
+  prints: { at: P; s: number; left: boolean }[];
 };
 
 export const stageAt = (el: ElementTimeline, frame: number): StageView | null => {
@@ -80,7 +79,7 @@ const roomActions = (v: Room, frame: number): Record<string, (a: Action) => void
   prints: (a) => {
     (a.params.at as number[]).forEach((x, i, all) => {
       const at = a.from + ((a.to - a.from) * (i + 1)) / (all.length + 1);
-      v.prints.push({ at: [x, i % 2 ? -8 : 12], s: pop((frame - at) / VIDEO.fps) });
+      v.prints.push({ left: i % 2 === 1, at: [x, i % 2 ? -8 : 12], s: pop((frame - at) / VIDEO.fps) });
     });
   },
   pulse: () => {},
@@ -161,14 +160,14 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
   const face = knobFace(knob, KNOB.r);
   const hold: Pose["hold"] = p.hold ?? "point";
   const room: Room = { ...common, prints: [] };
-  let gap = (p.gap as number | undefined) ?? 61;
+  let gap = (p.gap as number | undefined) ?? GAP;
   let raised = 0;
-  const lift = el.actions.find((a) => a.action === "pose" && a.params.handN)?.params.handN.raise ?? 0;
+  const lift = el.actions.find((a) => a.action === "pose" && a.params.hand)?.params.hand.raise ?? 0;
   let pose: Pose = { ...hookPose(hold, [0, 0], 0), ...(p.pose as Partial<Pose> | undefined) };
   const hand = () => {
     const at = reachAt(hold, face, gap);
     const tip: P = [at.tip[0], at.tip[1] + lift - raised];
-    return { ...pose, handN: { wrist: wristAt(hold, tip, at.deg), deg: at.deg } };
+    return { ...pose, handF: { wrist: wristAt(hold, tip, at.deg), deg: at.deg } };
   };
   pose = hand();
   // Alive at rest: a breath and a sway of the hair, and a blink when calm.
@@ -185,11 +184,11 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
     ...roomActions(room, frame),
     pose: (a) => {
       const e = phase(a, frame);
-      const { head, handN, ...rest } = a.params;
+      const { head, hand: to, ...rest } = a.params;
       for (const k of ["mouth", "eye", "brow", "rise", "joy"] as const) if (rest[k] !== undefined) pose[k] = lerp(pose[k] ?? 0, rest[k], e);
       if (head) pose.head = { off: mixP(pose.head.off, head.off, e), deg: lerp(pose.head.deg, head.deg, e) };
-      if (handN) {
-        raised = handN.raise * e;
+      if (to) {
+        raised = to.raise * e;
         pose = hand();
       }
     },
@@ -206,9 +205,9 @@ const hookView = (el: ElementTimeline, frame: number, opens: number, common: Com
       minus.forEach((m, i) => {
         // The one nearest the hand goes first, each in about two thirds of the time.
         const e = ss(inTurn(a, frame, 3 - i, 4, (a.to - a.from) * 0.62));
-        const { sh, elbow, wrist } = nearArm(pose);
+        const { sh, elbow, wrist } = farArm(pose);
         const nape = add(bodyPoints(pose).head, [-78, 92]);
-        const way = i < 2 ? [slot(i), nape, sh, elbow, wrist] : i === 2 ? [slot(i), elbow, wrist] : [slot(i), mixP(elbow, wrist, 0.5), wrist];
+        const way = i < 2 ? [slot(i), nape, sh, elbow, wrist] : [slot(i), sh, elbow, wrist];
         const shiver = e < 1 ? 0 : 1.2;
         const jam = add(tipOf(pose), add(JAM[i], [shiver * Math.sin(frame * 0.9 + i * 2), shiver * Math.cos(frame * 1.1 + i)]));
         m.at = along([...way, jam], e);
@@ -266,12 +265,13 @@ const pulses = (el: ElementTimeline, frame: number) => {
 
 // ---------------------------------------------------------------- drawing
 
-// The sole's heel and ball, apart, as a shoe leaves them.
+// The heel and ball of a right shoe, apart, the ball wider on the big toe's side
+// (-y, away from us, walking right). A left one is its mirror.
 const PRINT =
   ellipse(-44, 0, 21, 21) +
-  blob([[-6, -14], [14, -27], [44, -32], [72, -23], [82, 0], [72, 21], [44, 28], [14, 22], [-6, 13], [-11, 0]]);
-const Print: React.FC<{ at: P; s: number }> = ({ at, s }) =>
-  s <= 0 ? null : <path transform={`translate(${at[0]} ${at[1]}) scale(${s} ${s * 0.68})`} d={PRINT} fill={c.white} opacity={0.8} data-see="print" />;
+  blob([[-6, -16], [14, -29], [46, -36], [76, -30], [86, -8], [74, 14], [46, 25], [14, 20], [-6, 12], [-11, 0]]);
+const Print: React.FC<{ at: P; s: number; left: boolean }> = ({ at, s, left }) =>
+  s <= 0 ? null : <path transform={`translate(${at[0]} ${at[1]}) scale(${s} ${s * 0.68 * (left ? -1 : 1)})`} d={PRINT} fill={c.white} opacity={0.8} data-see="print" />;
 
 export const Stage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, scene }) => {
   const v = stageAt(el, scene.frame);

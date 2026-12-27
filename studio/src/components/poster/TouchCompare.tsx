@@ -18,6 +18,7 @@ const { color: c } = poster;
 const LIGHT: LightSpec = { wedge: [[-300, -200], [600, -200], [700, 1190], [-300, 1262]], mid: [-300, 600] };
 const [TIP_X, KNOB_X, KNOB_R] = [655, 862, 132];
 const ROWS = { bare: 450, key: 925 } as const;
+const BAR = 722; // the bar between them, where it crosses the door
 // Jammed in the finger, behind its tip: overlapping, but each bar still to be
 // seen, and the tip and the gap in front of it clear.
 const JAM: P[] = [[-116, 8], [-90, -10], [-64, 10], [-42, -8]];
@@ -88,7 +89,8 @@ export const TouchCompare: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ 
           dark={
             <>
               <rect x={-100} y={-100} width={VIDEO.width + 200} height={VIDEO.height + 200} fill={c.night} />
-              <DoorClose />
+              <DoorClose knob={[KNOB_X, ROWS.bare]} r={KNOB_R} foot={BAR} />
+              <DoorClose knob={[KNOB_X, ROWS.key]} r={KNOB_R} top={BAR} />
             </>
           }
         >
