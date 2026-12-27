@@ -19,7 +19,7 @@ const told = (params: object, id: string): Partial<Face> => {
 };
 
 export type Mouth = "shut" | "hoo" | "haa";
-const LIPS: Record<Mouth, Lips> = { shut: { hoo: 0, haa: 0 }, hoo: { hoo: 1, haa: 0 }, haa: { hoo: 0, haa: 1 } };
+export const LIPS: Record<Mouth, Lips> = { shut: { hoo: 0, haa: 0 }, hoo: { hoo: 1, haa: 0 }, haa: { hoo: 0, haa: 1 } };
 export const mouthOf = (name: unknown, id: string): Mouth => {
   if (typeof name !== "string" || !Object.hasOwn(LIPS, name)) throw new Error(`BreathStage ${id}: no mouth "${name}" (it has ${Object.keys(LIPS).join(", ")})`);
   return name as Mouth;

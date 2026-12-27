@@ -3,7 +3,7 @@ import { ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
 import { poster, VIDEO } from "../../style/theme";
 import { AirView, CM, Jet, LONGEST, solveAir } from "./air";
 import { Pose, poseAt } from "./body";
-import { breather } from "./breath";
+import { breather, LIPS } from "./breath";
 import { Blower, Breath, CaptionNight, rimAt } from "./BreathStage";
 import { clamp, P, poly, ramp, ss } from "./kit";
 import { Cam, Light, lightOf, View } from "./light";
@@ -67,7 +67,7 @@ export const breathsAt = (el: ElementTimeline, frame: number): CompareView | nul
 const BAR = { left: 694, right: 650, half: 14 };
 const HALVES: P[][] = [
   [[0, 0], [VIDEO.width, 0], [VIDEO.width, BAR.right - BAR.half], [0, BAR.left - BAR.half]],
-  [[0, BAR.left + BAR.half], [VIDEO.width, BAR.right + BAR.half], [VIDEO.width, VIDEO.height], [0, VIDEO.height]],
+  [[0, BAR.left + BAR.half], [VIDEO.width, BAR.right + BAR.half], [VIDEO.width, 1254], [0, 1227]], // down to just over the captions' night, or a chip of the sweater shows under the collar
 ];
 
 export const BreathCompare: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, scene }) => {
@@ -87,8 +87,8 @@ export const BreathCompare: React.FC<{ el: ElementTimeline; scene: Scene }> = ({
             <g opacity={0.999}>
               <View cam={cam}>
                 <path d={poly(v.light)} fill={c.light} />
-                <Blower pose={v.pose} lips={{ hoo: jet === "hoo" ? 1 : 0, haa: jet === "haa" ? 1 : 0 }} rim={rimAt(cam)} />
-                <Breath color={v.color} air={air} plain={air} />
+                <Breath color={v.color} air={air} plain={air} lips={LIPS[jet]} />
+                <Blower pose={v.pose} lips={LIPS[jet]} rim={rimAt(cam)} />
               </View>
             </g>
           </g>

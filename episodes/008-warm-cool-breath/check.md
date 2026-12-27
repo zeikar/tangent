@@ -14,21 +14,21 @@
 | captions | pass | all 26 captions appear 0–0 frames after their cue (limit 3), on one line, inside the caption zone |
 | readable | pass | every name and label stays fully visible at least 30 frames |
 | reaction | pass | B1 —, B2 ≤3, B3 ≤3, B4 ≤3, B5 —, B6 ≤3, B7 ≤3, B8 ≤3, B9 ≤3 (frames from each beat's first word to the first visible change, ≤ where the shot is compared with itself without the cue; — = no cue on that word; limit 3) |
-| cues | warn | 4 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B6 f771 lane.warm +6; B8 f1035 try.warm +11; B9 f1253 try.warm +34 |
+| cues | warn | 5 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B5 f547 lane.peel +27; B6 f771 lane.warm +11; B8 f1035 try.warm +11; B9 f1253 try.warm +34 |
 | blank | pass | the visual zone is never empty for more than 3 frames in a row |
 | shots | pass | every frame draws exactly one full-frame picture |
 | seen | pass | every must-see part (eye, lips, hand, ticks, label) stays inside x 140–940, y 240–1250 on every frame |
 | caption-ground | pass | nothing lighter than gray 45 within 24 px of any caption |
 | still | pass | the picture never stands still for more than 1 frames (from f0; limit 36) |
 | spark | skip | sparks on no frame; at most 0 new shapes in one second (f0; limit 3) |
-| tiles | pass | 36 frames match their single stills in every 16 px block (within 10 levels; limit 24) |
+| tiles | pass | 36 frames match their single stills in every 16 px block (within 11 levels; limit 24) |
 | loudness | pass | -14.1 LUFS integrated (target -14 ±1), true peak -3.4 dBTP (max -1), range 4.2 LU |
 | av-sync | pass | render audio is 0 ms off against narration.mp3 (limit ±20 ms) |
 | words | pass | 26 of 26 words after a pause start within 170 ms of an audible onset (widest "후우" at 31.24 s, -170 ms); limit ±200 ms |
-| loop | pass | 325 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500) |
+| loop | pass | 340 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500) |
 
 **cues** (warn)
 
 - `check/cues-1.png`: cues: B5 lane.warm at f538
-- `check/cues-2.png`: cues: B6 lane.warm at f771
-- `check/cues-3.png`: cues: B8 try.warm at f1035
+- `check/cues-2.png`: cues: B5 lane.peel at f547
+- `check/cues-3.png`: cues: B6 lane.warm at f771

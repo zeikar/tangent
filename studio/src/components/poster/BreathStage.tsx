@@ -19,7 +19,7 @@ import { Lips, LIPS_AT } from "./softHead";
 
 const { color: c } = poster;
 
-type Wisp = { d: string; s: number }; // a line of heat, how far it is there
+type Wisp = { pts: P[]; d: string; s: number }; // a line of heat, how far it is there
 export type BreathView = {
   cam: Cam;
   light: Light;
@@ -87,7 +87,8 @@ const handTf = (x: number): Tf => ({ at: [x, 0], deg: LEAN, s: 1 });
 // Heat leaving the hand: long thin lines, one after another, that set out from
 // the edge of the palm over the breath, part from it, and go up past the
 // fingertips into the dark. Each has a lane of its own, the first one furthest
-// out, so they never touch. In the skin's tone: not grains, not the breath's orange.
+// out, so they never touch. In the warm spot's tone: not grains, not the breath's
+// orange. They come up as they part from the skin, or the first bit is a thorn on it.
 const WISPS = [
   { y: -32, out: 18 },
   { y: -47, out: 10 },
@@ -109,7 +110,7 @@ const wispsAt = (from: number, frame: number, x: number): Wisp[] =>
       return onHand(handTf(x), [palmEdge(up < -60 ? -60 : up) - 1.5 - out * free + 3.4 * free * Math.sin((up + 47) / 17), up]);
     };
     const pts = Array.from({ length: n + 1 }, (_, k) => at(head - long + (long * k) / n));
-    return [{ d: tube(pts, pts.map((_, k) => 0.12 + WISP.wide * Math.sin((Math.PI * k) / n) ** 0.8)), s: 1 - gone }];
+    return [{ pts, d: tube(pts, pts.map((_, k) => 0.12 + WISP.wide * Math.sin((Math.PI * k) / n) ** 0.8)), s: ss(ramp(head, 10, 52)) * (1 - gone) }];
   });
 
 // ---------------------------------------------------------------- drawing
@@ -169,11 +170,13 @@ export const Blower: React.FC<{ pose: Pose; lips: Lips; rim: number }> = ({ pose
     </>
   );
 };
-// The breath from the lips on. In an open mouth, which is as dark as the night,
-// its grains would be crumbs: they come up as they pass the lips.
-export const Breath: React.FC<Pick<BreathView, "color" | "air" | "plain"> & { swell?: (g: Grain) => number }> = ({ color, air, plain, swell = () => 1 }) => (
-  <Grains grains={air.air} plain={plain.air} color={color} swell={(g) => swell(g) * ss(ramp(g.at[0], -15, -4))} />
-);
+// The breath, drawn before the child, so that the lips cover what has not left them.
+// In an open mouth, which is as dark as the night, its grains would be crumbs: they
+// come up as they pass the lips.
+export const Breath: React.FC<Pick<BreathView, "color" | "air" | "plain" | "lips"> & { swell?: (g: Grain) => number }> = ({ color, air, plain, lips, swell = () => 1 }) => {
+  const [from, to] = [lerp(-2, -13, lips.haa), lerp(2.5, -3, lips.haa)]; // the front of the pursed lips; of the open mouth's, which lie further back
+  return <Grains grains={air.air} plain={plain.air} color={color} swell={(g) => swell(g) * ss(ramp(g.at[0], from, to))} />;
+};
 // Rims about as wide on screen however close the camera is.
 export const rimAt = (cam: Cam) => (2.3 / cam.zoom) ** 0.8;
 // Flat night under the picture, for the captions: it belongs to the screen,
@@ -198,21 +201,24 @@ const Picture: React.FC<BreathView> = ({ cam, light, pose, lips, hand, warmth, c
   // cut by the hair, which is as dark as the night, crumbs.
   const inHair = ([x, y]: P) => x < 12 && y < -60;
   const dark = air.room.filter((g) => !inHair(g.at) && !lit(light, g.at) && !lit(light, add(g.at, [6, -2])) && !lit(light, add(g.at, [0, -7])));
-  const swells = (g: Grain) => (g.blue ? 1 + (swell.atHand - 1) * g.near : 1) * (g.near ? 1 : g.blue ? swell.room : 1);
+  // none behind a line of heat, where it would sit on it like a bead
+  const clear = (g: Grain) => Math.min(1, ...wisps.map(({ pts, s }) => 1 - s * (1 - ramp(Math.min(...pts.map((q) => Math.hypot(q[0] - g.at[0], q[1] - g.at[1]))), 5, 11))));
+  // and none in the label's bracket
+  const swells = (g: Grain) => (1 - label.on * ramp(g.at[1], GAP.from - 10, GAP.from - 4)) * (g.blue ? 1 + (swell.atHand - 1) * g.near : 1) * (g.near ? 1 : g.blue ? swell.room : 1);
   return (
     <svg width={VIDEO.width} height={VIDEO.height} style={{ position: "absolute" }}>
       <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />
       <View cam={cam}>
         <path d={poly(light)} fill={c.light} />
-        <Grains grains={dark} color={color} swell={() => swell.room} />
+        <Grains grains={dark} color={color} swell={(g) => swell.room * clear(g)} />
+        <Breath {...{ color, air, plain, lips }} swell={swells} />
         <Blower {...{ pose, lips, rim }} />
-        <Breath {...{ color, air, plain }} swell={swells} />
         <Figure pieces={arm.map((d) => ({ d, fill: c.sleeve, noLine: true }))} rim={poster.rim * rim} line={0} />
         <Figure pieces={palmPieces(tf, warmth * color)} rim={poster.rim * rim} line={poster.line * rim * 0.9} />
         <Cuff w={w} elbow={elbow} rim={rim} />
         <g opacity={color}>
           {wisps.map((q, i) => (
-            <path key={i} d={q.d} fill={c.skin} opacity={q.s} />
+            <path key={i} d={q.d} fill={c.warmSkin} opacity={q.s} />
           ))}
         </g>
       </View>
@@ -221,9 +227,8 @@ const Picture: React.FC<BreathView> = ({ cam, light, pose, lips, hand, warmth, c
     </svg>
   );
 };
-// How far the hand is from the lips: a line down from each, under the breath,
-// joined at the foot, and the measure right below, in the dark under the chin.
-const GAP = { from: 9, to: 41, width: 6, text: [-114, 64] }; // world units under the breath; px; px from the foot's middle
+// How far the hand is from the lips: a short bracket right under the gap, as wide, and the measure right below, in the dark under the chin.
+const GAP = { from: 25, to: 37, width: 6, text: [-114, 77] }; // world units under the breath; px; px from the foot's middle
 const GapLabel: React.FC<{ cam: Cam; hand: number; text: string; on: number }> = ({ cam, hand, text, on }) => {
   const [a, b] = [toScreen(cam, [0, GAP.from]), toScreen(cam, [hand - 2.6, GAP.to])];
   const at: P = [(a[0] + b[0]) / 2 + GAP.text[0], b[1] + GAP.text[1]];

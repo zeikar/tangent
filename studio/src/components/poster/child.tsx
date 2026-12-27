@@ -51,6 +51,7 @@ export type Coat = {
   d: string;
   fill: string;
   rim?: boolean | number; // a number: how strong
+  rimOf?: string; // the outline the rim is drawn from, where it should run out before the shape does
   edge?: string;
   see?: string;
 };
@@ -746,7 +747,7 @@ const Coats: React.FC<{ coats: Coat[]; flash?: number; rim?: number }> = ({
           />
         ) : null}
         {q.rim ? (
-          <path d={q.d} fill={c.white} opacity={q.rim === true || q.rim === 1 ? undefined : q.rim} transform={`translate(${RX * rim} ${RY * rim})`} />
+          <path d={q.rimOf ?? q.d} fill={c.white} opacity={q.rim === true || q.rim === 1 ? undefined : q.rim} transform={`translate(${RX * rim} ${RY * rim})`} />
         ) : null}
         {q.rim && flash > 0 ? (
           <path

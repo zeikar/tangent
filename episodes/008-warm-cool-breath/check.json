@@ -1,9 +1,9 @@
 {
  "episode": "008-warm-cool-breath",
  "render": "render.mp4",
- "renderSha256": "5b1d248cee651b76e7602bc90213516e2faf84293928e964e9884391849793ec",
- "storyboardSha256": "0dcc48456900110ac31ac3b998ba419db5a637c000df7d08bcbc6a3b68303434",
- "studioSha256": "0aac5fa914cec008a13efc70e66f6005db184b89399a374b604913247df629fc",
+ "renderSha256": "a7292e0b7989667e0581b9268f62f6a6320563d1aabbda09e8db3470ba1a69c6",
+ "storyboardSha256": "ec66385f647e534da3e6f0b54426b119f8a1cf143970d04246e310945c9e7062",
+ "studioSha256": "bd45617d5f5561b6a2aa076bc9417faacf59588e95942af2ac2ca85259d3c3e5",
  "verdict": "pass",
  "counts": {
   "fail": 0,
@@ -607,7 +607,7 @@
   {
    "id": "cues",
    "status": "warn",
-   "summary": "4 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B6 f771 lane.warm +6; B8 f1035 try.warm +11; B9 f1253 try.warm +34",
+   "summary": "5 cues show nothing within 5 frames of their word: B5 f538 lane.warm +11; B5 f547 lane.peel +27; B6 f771 lane.warm +11; B8 f1035 try.warm +11; B9 f1253 try.warm +34",
    "details": [
     {
      "beat": "B5",
@@ -616,10 +616,16 @@
      "latency": 11
     },
     {
+     "beat": "B5",
+     "frame": 547,
+     "what": "lane.peel",
+     "latency": 27
+    },
+    {
      "beat": "B6",
      "frame": 771,
      "what": "lane.warm",
-     "latency": 6
+     "latency": 11
     },
     {
      "beat": "B8",
@@ -645,21 +651,21 @@
      "file": "cues-1.png"
     },
     {
+     "frame": 547,
+     "pair": [
+      546,
+      552
+     ],
+     "note": "cues: B5 lane.peel at f547",
+     "file": "cues-2.png"
+    },
+    {
      "frame": 771,
      "pair": [
       770,
       776
      ],
      "note": "cues: B6 lane.warm at f771",
-     "file": "cues-2.png"
-    },
-    {
-     "frame": 1035,
-     "pair": [
-      1034,
-      1040
-     ],
-     "note": "cues: B8 try.warm at f1035",
      "file": "cues-3.png"
     }
    ]
@@ -704,7 +710,7 @@
   {
    "id": "tiles",
    "status": "pass",
-   "summary": "36 frames match their single stills in every 16 px block (within 10 levels; limit 24)",
+   "summary": "36 frames match their single stills in every 16 px block (within 11 levels; limit 24)",
    "cites": []
   },
   {
@@ -860,7 +866,7 @@
   {
    "id": "loop",
    "status": "pass",
-   "summary": "325 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
+   "summary": "340 visual-zone pixels differ by more than 16 levels between the last and first frame (limit 500)",
    "cites": []
   }
  ]

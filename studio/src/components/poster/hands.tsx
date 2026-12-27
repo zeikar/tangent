@@ -164,7 +164,7 @@ const Spot: React.FC<{ warmth: number }> = ({ warmth }) => {
   const id = useSafeId();
   const k = 0.7 + 0.3 * warmth;
   return warmth <= 0 ? null : (
-    <g opacity={Math.min(1, 1.1 * warmth)}>
+    <g opacity={warmth ** 2.2}>
       <radialGradient id={id}>
         <stop offset="0" stopColor={c.warmSkin} />
         <stop offset="0.45" stopColor={c.warmSkin} stopOpacity={0.72} />
