@@ -1,5 +1,5 @@
 {
- "storyboardSha256": "36e59345248c56b89cb164be513f5d869474592a568a29df2f9158f299f60223",
+ "storyboardSha256": "d7d7258b20b814310bf0cae808df999f5af5b5adba314f74bbce31442ac357c2",
  "narrationSource": "take1@1.08.wav",
  "takeWordsSha256": "9e6aeda59986b3384a9abae210a59d38ebba41640a98bc5f928fa84f1bfc24a6",
  "fps": 30,
@@ -59,6 +59,12 @@
     {
      "target": "hook",
      "action": "prints",
+     "word": "걸어왔으니까요",
+     "frame": 84
+    },
+    {
+     "target": "hook",
+     "action": "pose",
      "word": "걸어왔으니까요",
      "frame": 84
     },
@@ -526,6 +532,13 @@
     },
     {
      "target": "offer",
+     "action": "push",
+     "word": "다음엔",
+     "frame": 993,
+     "untilFrame": 1024
+    },
+    {
+     "target": "offer",
      "action": "exit",
      "word": "꼭",
      "frame": 1024
@@ -612,7 +625,7 @@
      "action": "camera",
      "word": "전하는",
      "frame": 1132,
-     "untilFrame": 1218
+     "untilFrame": 1205
     },
     {
      "target": "compare",
@@ -638,14 +651,14 @@
     {
      "target": "compare",
      "action": "exit",
-     "word": "덜",
-     "frame": 1218
+     "word": "훨씬",
+     "frame": 1205
     },
     {
      "target": "relief",
      "action": "appear",
-     "word": "덜",
-     "frame": 1218
+     "word": "훨씬",
+     "frame": 1205
     },
     {
      "target": "relief",

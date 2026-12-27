@@ -127,8 +127,9 @@ export const knobRest = (at: P, r: number, i: number): P => add(at, [(i % 2 ? 0.
 
 // A hard bolt from a to b, white with a blue edge and two short forks. A new
 // `seed` is a new shape: change it no more than every poster.sparkEvery frames.
-export type SparkSpec = { a: P; b: P; seed: number; power: number };
-export const Spark: React.FC<SparkSpec & { w: number }> = ({ a, b, seed, power, w }) => {
+// `sway` moves it on in between: a slow writhing, no new shape.
+export type SparkSpec = { a: P; b: P; seed: number; power: number; sway?: number };
+export const Spark: React.FC<SparkSpec & { w: number }> = ({ a, b, seed, power, sway = 0, w }) => {
   if (power <= 0) return null;
   const r = rng(seed);
   const d: P = [b[0] - a[0], b[1] - a[1]];
@@ -136,7 +137,7 @@ export const Spark: React.FC<SparkSpec & { w: number }> = ({ a, b, seed, power, 
   const sg = seed % 2 ? 1 : -1;
   const at = (t: number, o: number): P => add(add(a, mul(d, t)), mul(n, o));
   const ts = [0, 0.19 + r() * 0.05, 0.36 + r() * 0.05, 0.54 + r() * 0.05, 0.75 + r() * 0.05, 1];
-  const os = [0, 0.11, -0.12, 0.2, -0.15, 0].map((o) => o * sg * (0.85 + r() * 0.3));
+  const os = [0, 0.11, -0.12, 0.2, -0.15, 0].map((o, i) => o * sg * (0.85 + r() * 0.3) * (1 + 0.35 * Math.sin(sway * 0.55 + i * 2.1)));
   const main = ts.map((t, i) => at(t, os[i]));
   const fork = (i: number, t: number, o: number): P[] => [main[i], at(ts[i] + t * 0.5, os[i] + o * 0.75), at(ts[i] + t, os[i] + o)];
   const u = unit(n);

@@ -42,10 +42,6 @@ export const rng = (seed: number) => {
 export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const ramp = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 export const ss = (t: number) => t * t * (3 - 2 * t);
-export const outCubic = (t: number) => 1 - (1 - t) ** 3;
-// Goes to 1 fast, overshoots and settles. t in seconds.
-export const spring = (t: number, freq = 2.2, damp = 5.5) =>
-  t <= 0 ? 0 : 1 - Math.exp(-damp * t) * Math.cos(2 * Math.PI * freq * t);
 // A thing popping into place, `t` seconds after it starts.
 export const pop = (t: number) => (t < 0 ? 0 : 1 + 0.35 * Math.exp(-7 * t) * Math.sin(18 * t) - Math.exp(-16 * t));
 
@@ -66,6 +62,28 @@ export const blob = (raw: readonly SP[]) => {
   let d = `M${n3(pts[0][0])} ${n3(pts[0][1])}`;
   for (let i = 0; i < n; i++) d += bend(at(i - 1), at(i), at(i + 1), at(i + 2));
   return d + "Z";
+};
+
+// A closed curve through points set at uneven distances: each bend is as tight
+// as its own neighbours are close (`k` its fullness).
+export const flow = (raw: readonly P[], k = 0.333) => {
+  const area = raw.reduce((q, p, i) => q + p[0] * raw[(i + 1) % raw.length][1] - raw[(i + 1) % raw.length][0] * p[1], 0);
+  const pts = area > 0 ? [...raw].reverse() : raw;
+  const n = pts.length;
+  const len = (p: P, q: P) => Math.max(Math.hypot(q[0] - p[0], q[1] - p[1]), 1e-3);
+  let d = `M${xy(pts[0])}`;
+  for (let i = 0; i < n; i++) {
+    const [a, b, c, e] = [pts[(i + n - 1) % n], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]];
+    const [l1, l2, l3] = [len(a, b), len(b, c), len(c, e)];
+    const [u, v] = [(l2 / (l1 + l2)) * k, (l2 / (l2 + l3)) * k];
+    d += `C${xy([b[0] + (c[0] - a[0]) * u, b[1] + (c[1] - a[1]) * u])} ${xy([c[0] - (e[0] - b[0]) * v, c[1] - (e[1] - b[1]) * v])} ${xy(c)}`;
+  }
+  return d + "Z";
+};
+// Straight edges, wound the same way as the rest; or against them, a `hole`.
+export const cutOut = (raw: readonly P[], hole = false) => {
+  const area = raw.reduce((q, p, i) => q + p[0] * raw[(i + 1) % raw.length][1] - raw[(i + 1) % raw.length][0] * p[1], 0);
+  return poly(area > 0 !== hole ? [...raw].reverse() : raw);
 };
 
 export const poly = (pts: readonly P[]) => "M" + pts.map(xy).join("L") + "Z";
@@ -147,23 +165,6 @@ export const along = (pts: readonly P[], t: number, curved = true): P => {
   }
   return s[s.length - 1];
 };
-
-// A brush mark: thin, swelling, thin again; `k` bends it (share of its length).
-export const mark = (a: P, b: P, w: number, k = 0.15, from = 0.4) => {
-  const n: P = [-(b[1] - a[1]), b[0] - a[0]];
-  const q = (t: number): P => add(mixP(a, b, t), mul(n, k * 4 * t * (1 - t)));
-  return tube([a, q(0.25), q(0.5), q(0.75), b], [w * from * 0.5, w * lerp(from, 1, 0.8) * 0.5, w * 0.5, w * 0.32, 0.2]);
-};
-
-// Two-bone reach: the joint between a and b for bones l1, l2.
-export const joint = (a: P, b: P, l1: number, l2: number): P => {
-  const d = Math.min(Math.hypot(b[0] - a[0], b[1] - a[1]), l1 + l2 - 0.01);
-  const u = unit([b[0] - a[0], b[1] - a[1]]);
-  const x = (d * d + l1 * l1 - l2 * l2) / (2 * d);
-  const h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
-  return [a[0] + u[0] * x - u[1] * h, a[1] + u[1] * x + u[0] * h];
-};
-
 
 // An id safe inside url(#...). Suffix it only after a character React's ids
 // can't hold (they are base 32, so "r1" + "r" is another element's id).

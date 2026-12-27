@@ -2,15 +2,20 @@ import { describe, expect, it } from "vitest";
 import storyboard from "../../../../episodes/007-static-electricity/storyboard.json";
 import cues from "../../../../episodes/007-static-electricity/cues.json";
 import { Action, ElementTimeline, resolveTimeline } from "../../storyboard/timeline";
-import { hairSpan } from "./hook";
 import { gripSeat } from "./hands";
 import { keyAt, SUNK, throughKey } from "./KeyStage";
 import { ellipse, tube } from "./kit";
 import { toScreen } from "./light";
 import { shoeAt } from "./ShoeStage";
-import { stageAt, WALK_N } from "./Stage";
+import { stageAt } from "./Stage";
 import { compareAt } from "./TouchCompare";
-import { footAt, STEP_F } from "./walk";
+import { atDoor } from "./hook";
+import { hairPoints, headPoint } from "./child";
+import { K } from "./body";
+import { handShapes, holdOf, SHAPES, still } from "./jointHand";
+import { read } from "./motion";
+import { inSole, SHOE_AT } from "./tread";
+import { lifts, theWalk, WALK_N } from "./walk";
 
 // Episode 007's own storyboard and cues, frame by frame: the counts its
 // explanation rests on.
@@ -117,41 +122,115 @@ describe("the shoe", () => {
       if (v.dx !== dx) expect(v.lift, `f${f}`).toBeCloseTo(0, 6);
       dx = v.dx;
     }
+    expect(dx).toBeGreaterThan(100);
+  });
+
+  it("comes down on its word, not before, and never through the rug", () => {
+    const el = shot("shoe");
+    const lands = el.actions.filter((a) => a.action === "setFoot" && a.params.lift === 0);
+    expect(lands).toHaveLength(2);
+    for (const a of lands) {
+      expect(shoeAt(el, a.to)!.lift).toBeCloseTo(0, 6);
+      expect(shoeAt(el, a.to - 1)!.lift).toBeGreaterThan(1);
+    }
+    for (const { f, v } of views(el, shoeAt))
+      for (const x of [240, 634, 800]) expect(inSole(v, x, 0)[1], `f${f} x${x}`).toBeLessThan(SHOE_AT[1] + 1);
+  });
+
+  it("moves the same whichever frame is drawn first", () => {
+    const seen = JSON.stringify(shoeAt(shot("shoe"), 230));
+    const other = resolveTimeline(storyboard as never, cues as never).find((e) => e.spec.id === "shoe")!;
+    for (const f of [560, 140, 505]) shoeAt(other, f);
+    expect(JSON.stringify(shoeAt(other, 230)) === seen).toBe(true);
   });
 });
 
 describe("the child", () => {
+  // Both performances, sampled four times a frame.
+  const every = (frames: number) => Array.from({ length: frames * 4 }, (_, i) => i / 4);
+  const door = () => ["hook", "touch", "offer", "relief"].map((id) => atDoor(shot(id)).body);
+
   it("never slides a planted foot", () => {
-    for (const side of ["near", "far"] as const) {
-      const spot = new Map<number, number>();
-      for (let i = 0; i <= WALK_N + STEP_F; i++) {
-        const foot = footAt(12 + i, side, 4);
-        if (!foot.planted || foot.deg > 0) continue; // on its ball the heel swings
-        const x = spot.get(foot.k) ?? foot.heel[0];
-        expect(foot.heel[0]).toBeCloseTo(x, 6);
-        spot.set(foot.k, x);
+    for (const [body, stands] of [[theWalk().body, 2] as const, ...door().map((b) => [b, 1] as const)])
+      for (const side of ["n", "f"] as const) {
+        const spots: number[] = [];
+        for (const t of every(130)) {
+          // flat on the floor: the ankle stands still over it
+          if (Math.abs(read(body.pitch[side], t)) > 1e-9 || Math.abs(read(body.ankle[side][1], t) - 42) > 1e-9) continue;
+          const x = read(body.ankle[side][0], t);
+          if (!spots.some((s) => Math.abs(s - x) < 1e-6)) spots.push(x);
+        }
+        expect(spots.length).toBeGreaterThanOrEqual(stands);
+        for (const [i, a] of spots.entries()) for (const b of spots.slice(i + 1)) expect(Math.abs(a - b)).toBeGreaterThan(10);
       }
-      expect(spot.size).toBeGreaterThan(1);
-    }
   });
 
-  it("keeps hold of a key when startled", () => {
+  it("never bends an elbow or a knee backwards, nor jerks a joint", () => {
+    const ang = (a: readonly [number, number], b: readonly [number, number]) => Math.atan2(b[0] - a[0], a[1] - b[1]);
+    for (const body of [theWalk().body, ...door()])
+      for (const side of ["n", "f"] as const) {
+        const at = (q: "shoulder" | "elbow" | "wrist" | "hipJoint" | "knee" | "ankle", t: number) => [read(body[q][side][0], t), read(body[q][side][1], t)] as const;
+        for (const t of every(130)) {
+          const turn = (x: number) => Math.atan2(Math.sin(x), Math.cos(x));
+          expect(turn(ang(at("elbow", t), at("wrist", t)) - ang(at("shoulder", t), at("elbow", t))), `${side} elbow ${t}`).toBeGreaterThan(0);
+          expect(turn(ang(at("hipJoint", t), at("knee", t)) - ang(at("knee", t), at("ankle", t))), `${side} knee ${t}`).toBeGreaterThan(0);
+        }
+      }
+  });
+
+  it("moves the same whichever frame is drawn first", () => {
+    const el = shot("hook");
+    const seen = JSON.stringify(stageAt(el, 90));
+    // another render thread: its own timeline, its frames in another order
+    const other = resolveTimeline(storyboard as never, cues as never).find((e) => e.spec.id === "hook")!;
+    for (const f of [130, 3, 41]) stageAt(other, f);
+    expect(JSON.stringify(stageAt(other, 90)) === seen).toBe(true);
+  });
+
+  it("has lifted a foot four times, near and far in turn, when the body is named", () => {
+    const b7 = cues.beats.find((b) => b.id === "B7")!;
+    const named = b7.captions.find((c) => c.word === "몸에")!.frame - b7.startFrame;
+    expect(lifts(named - 8).map((l) => l.side)).toEqual(["n", "f", "n", "f"]); // 8: a - is up in a quarter of a second
+    expect(lifts(WALK_N)).toHaveLength(4);
+  });
+
+  it("keeps hold of a key when startled, and else lets the hand fly open", () => {
     const flinch = { action: "flinch", params: {}, from: 0, to: 20, ease: (t: number) => t };
-    for (const [id, holds] of [["relief", ["key"]], ["touch", ["point", "half", "open", "curl"]]] as const) {
+    for (const [id, key] of [["relief", true], ["touch", false]] as const) {
       const told = { ...shot(id), spec: { ...shot(id).spec, visibleAtStart: true }, start: 0, actions: [flinch] };
-      const seen = new Set(Array.from({ length: 90 }, (_, f) => stageAt(told, f)!.pose.hold));
-      expect([...seen].sort()).toEqual([...holds].sort());
-      expect(stageAt(told, 0)!.spark!.power).toBe(0); // no spark was told
+      const seen = Array.from({ length: 90 }, (_, f) => stageAt(told, f)!);
+      const closed = seen.map((v) => Math.min(...v.pose.grip.f.curl.flat()));
+      if (key) expect(Math.min(...closed)).toBeGreaterThan(0.9);
+      else expect(Math.min(...closed)).toBeLessThan(0.6);
+      for (const v of seen) expect(v.look.key).toBe(key ? "held" : undefined);
+      expect(seen[0].spark!.power).toBe(0); // no spark was told
     }
   });
 
-  it("never has a right hand on the reaching arm", () => {
-    const el = shot("relief");
-    const told = (props: object) => () =>
-      stageAt({ ...el, spec: { ...el.spec, visibleAtStart: true, props: { ...el.spec.props, ...props } }, start: 0, actions: [] }, 0);
-    for (const hold of ["point", "half", "open", "key", "curl"]) expect(told({ hold })()!.pose.hold).toBe(hold);
-    for (const hold of ["fist", "mitten"]) expect(told({ hold })).toThrow(hold);
-    expect(told({ pose: { hold: "fist" } })).toThrow("fist");
+  // Near is a right hand from its back, far a left one from its palm: both have
+  // the thumb forward (+x) when they hang, and up when they reach for the door.
+  it("has its thumbs on the right side", () => {
+    const pose = stageAt(shot("hook"), 5)!.pose;
+    for (const [angle, on] of [[0, 0], [Math.PI / 2, 1]] as const)
+      for (const side of ["n", "f"] as const) {
+        const at = handShapes({ ...pose, wrist: { n: [0, 0], f: [0, 0] }, grip: { n: still(SHAPES.open, angle), f: still(SHAPES.open, angle) } }, side);
+        const tip = at[at.length - 1].match(/-?[\d.]+/g)!.map(Number);
+        expect(on ? -tip[1] : tip[0]).toBeGreaterThan(25);
+      }
+    expect(() => holdOf("fist")).toThrow("fist");
+  });
+
+  it("keeps a startled mouth clear of the collar", () => {
+    for (const id of ["hook", "touch", "relief"])
+      for (const { f, v } of views(shot(id), stageAt)) {
+        const { chest, collar, turn, face } = v.pose;
+        if (face.o < 0.5 || turn > 0.2) continue;
+        const [x, y] = headPoint(v.pose, [101, -44 - 10 * face.o]);
+        const at = [x / K - chest[0] - 4 - collar[0], -y / K - chest[1] - 17 - collar[1]];
+        const up = Math.cos(collar[2]) * at[1] - Math.sin(collar[2]) * at[0];
+        const along = Math.cos(collar[2]) * at[0] + Math.sin(collar[2]) * at[1];
+        if (along < 72) expect(up, `${id} f${f}`).toBeGreaterThan(24); // the collar's upper edge
+      }
   });
 
   it("keeps the hair in the frame at the door", () => {
@@ -159,8 +238,8 @@ describe("the child", () => {
     for (const id of ["hook", "touch", "offer", "relief"])
       for (const { f, v } of views(shot(id), stageAt)) {
         if (id === "hook" && f >= wide) break;
-        const { left, top } = hairSpan(v.pose);
-        const [x, y] = toScreen(v.cam, [left, top]);
+        const pts = hairPoints(v.pose);
+        const [x, y] = toScreen(v.cam, [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1]))]);
         expect(x, `f${f}`).toBeGreaterThan(8);
         expect(y, `f${f}`).toBeGreaterThan(8);
       }

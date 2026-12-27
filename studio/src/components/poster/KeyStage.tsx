@@ -3,10 +3,11 @@ import { ElementTimeline, lerp, phase, Scene } from "../../storyboard/timeline";
 import { poster, VIDEO } from "../../style/theme";
 import { Figure, Tf } from "./figure";
 import { closeHand, gripSeat, onHand } from "./hands";
-import { along, clamp, mixP, P, ramp, ss } from "./kit";
+import { add, along, clamp, mixP, P, ramp, ss } from "./kit";
 import { Cam, LightCut, lightOf, LightSpec, View } from "./light";
 import { DoorClose, Glow, Knob, knobFace, knobRest, Spark, SparkSpec } from "./set";
-import { Charge, inTurn, opensAt, play } from "./shot";
+import { hill, through } from "./motion";
+import { carriedOn, Charge, inTurn, landsAt, opensAt, play, settle } from "./shot";
 import { Sign } from "./signs";
 
 // Close on the hand with the key: the fist in the light at the left, the knob
@@ -41,7 +42,13 @@ export const throughKey = (tf: Tf, i: number, t: number, face: P, rest: P, r: nu
   return { at: along([out, onHand(tf, [-8, 0]), face, rest], ss(u), false), r: lerp(small, 34, ss(ramp(u, 0.6, 1))), s: 1 };
 };
 
-type KeyView = { tf: Tf; grip: number; minus: Charge[]; spark: SparkSpec };
+// A held-out hand is never quite still. How far `t` frames in it is from its
+// place, in px.
+export const drift = (t: number): P => [1.6 * Math.sin(t * 0.083), 2.4 * Math.sin(t * 0.061 + 1)];
+// The spark's kick, by frames from it: back, a little too far forward, still.
+const KICK = through([[-1, 0], [2, 1], [7, -0.22], [13, 0.06], [19, 0]]);
+
+type KeyView = { cam: Cam; tf: Tf; grip: number; minus: Charge[]; spark: SparkSpec };
 
 export const keyAt = (el: ElementTimeline, frame: number): KeyView | null => {
   if (opensAt(el, frame) === null) return null;
@@ -49,19 +56,34 @@ export const keyAt = (el: ElementTimeline, frame: number): KeyView | null => {
   if (p.minus > BACK.length) throw new Error(`KeyStage ${el.spec.id}: "minus" is ${p.minus}, but the hand has room for ${BACK.length}, one to a finger`);
   let tip = p.tip as P;
   let grip = p.grip as number;
+  let deg = TILT;
+  let s = S;
   const spark: SparkSpec = { a: tip, b: knobFace(KNOB, KNOB_R), seed: 3, power: 0 };
   play(el, frame, {
-    squeeze: (a) => void (grip = lerp(grip, 1, phase(a, frame))),
-    reach: (a) => void (tip = mixP(tip, a.params.tip, phase(a, frame))),
+    // Closed, the fist tightens once more and lets off a little.
+    squeeze: (a) => {
+      grip = lerp(grip, 1, phase(a, frame));
+      const tight = hill(frame, a.to - 5, a.to + 2, a.to + 4, a.to + 14);
+      deg -= 2.6 * tight;
+      s *= 1 - 0.022 * tight;
+    },
+    // It draws back a little before it goes.
+    reach: (a) => {
+      const u = ramp(frame, a.from, a.to);
+      tip = mixP(tip, a.params.tip, phase(a, frame) - 0.34 * hill(u, 0, 0.22, 0.24, 0.6));
+    },
     ...Object.fromEntries(["spread", "spark", "discharge"].map((k) => [k, () => {}])),
   });
-  const tf: Tf = { at: tip, deg: TILT, s: S };
+  const kick = el.actions.reduce((k, a) => (a.action === "spark" ? k + KICK(frame - a.from) : k), 0);
+  tip = add(add(tip, drift(frame - el.start)), [-13 * kick, -6 * kick]);
+  const tf: Tf = { at: tip, deg: deg + 2.4 * kick, s };
   const minus: Charge[] = Array.from({ length: p.minus as number }, (_, i) => ({ at: onHand(tf, BACK[i]), s: 1, r: p.signR }));
   play(el, frame, {
     ...Object.fromEntries(["squeeze", "reach"].map((k) => [k, () => {}])),
     spread: (a) =>
       minus.forEach((m, i) => {
         m.at = mixP(m.at, onHand(tf, gripSeat(i)), ss(inTurn(a, frame, i, 4, 14)));
+        m.s = settle(frame - landsAt(a, i, 4, 14), 0.5).s;
       }),
     // One short spark: on in 3 frames, off over the last 5, one shape a `sparkEvery`.
     spark: (a) => {
@@ -70,29 +92,28 @@ export const keyAt = (el: ElementTimeline, frame: number): KeyView | null => {
       spark.power = Math.min(clamp((frame - a.from + 1) / 3), 1 - ss(ramp(frame, a.to - 5, a.to)));
     },
     discharge: (a) =>
-      minus.forEach((_, i) => (minus[i] = throughKey(tf, i, ramp(frame, a.from, a.to), spark.b, knobRest(KNOB, KNOB_R, i), p.signR))),
+      minus.forEach((_, i) => {
+        const q = throughKey(tf, i, ramp(frame, a.from, a.to), spark.b, knobRest(KNOB, KNOB_R, i), p.signR);
+        minus[i] = { ...q, s: q.s * settle(frame - a.to, 0.7).s };
+      }),
   });
-  return { tf, grip, minus, spark };
+  return { cam: carriedOn(HOME, el, frame), tf, grip, minus, spark };
 };
 
 export const KeyStage: React.FC<{ el: ElementTimeline; scene: Scene }> = ({ el, scene }) => {
   const v = keyAt(el, scene.frame);
   if (!v) return null;
-  const { tf, grip, minus, spark } = v;
+  const { cam, tf, grip, minus, spark } = v;
   const w = (p: P) => onHand(tf, p);
   return (
     <svg width={VIDEO.width} height={VIDEO.height} style={{ position: "absolute" }}>
-      <View cam={HOME}>
+      <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />
+      <View cam={cam}>
         <LightCut
           light={lightOf(LIGHT)}
-          dark={
-            <>
-              <rect width={VIDEO.width} height={VIDEO.height} fill={c.night} />
-              <DoorClose knob={KNOB} r={KNOB_R} />
-            </>
-          }
+          dark={<DoorClose knob={KNOB} r={KNOB_R} />}
         >
-          <rect width={VIDEO.width} height={VIDEO.height} fill={c.light} />
+          <rect x={-200} y={-200} width={VIDEO.width + 400} height={VIDEO.height + 400} fill={c.light} />
         </LightCut>
         <Glow at={mixP(spark.a, spark.b, 0.5)} r={230} power={spark.power} />
         <Knob at={KNOB} r={KNOB_R} rim={poster.handRim} line={poster.handLine} spark={spark.power} />

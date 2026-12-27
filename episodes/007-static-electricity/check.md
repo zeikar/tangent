@@ -17,9 +17,9 @@
 | cues | warn | 2 cues show nothing within 5 frames of their word: B2 f84 hook.prints +18; B6 f493 shoe.slide +20 |
 | blank | pass | the visual zone is never empty for more than 3 frames in a row |
 | shots | pass | every frame draws exactly one full-frame picture |
-| seen | warn | every must-see part (knob, hand, face, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk1's 0 after 16, walk1's 1 after 16, walk1's 2 after 19, walk2's 0 after 2, walk2's 1 after 16, walk2's 2 after 19, touch's 3 after 8, touch's 1 after 12, touch's 0 after 29 |
+| seen | warn | every must-see part (knob, hand, face, spark, print, shoe, grain, sign, key) stays inside x 140–940, y 240–1250 on every frame; signs the camera leaves behind sooner than 30 frames: walk2's 0 after 18, touch's 3 after 8, touch's 1 after 12, touch's 0 after 28 |
 | caption-ground | pass | nothing lighter than gray 45 within 24 px of any caption |
-| still | pass | the picture never stands still for more than 22 frames (from f1060; limit 36) |
+| still | pass | the picture never stands still for more than 5 frames (from f700; limit 36) |
 | spark | pass | sparks on f0–35, f934–950, f1100–1120; at most 3 new shapes in one second (f0; limit 3) |
 | tiles | pass | 44 frames match their single stills in every 16 px block (within 12 levels; limit 24) |
 | loudness | pass | -14.2 LUFS integrated (target -14 ±1), true peak -1.2 dBTP (max -1), range 2.9 LU |

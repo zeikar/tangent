@@ -1,259 +1,880 @@
 import React from "react";
-import { lerp } from "../../storyboard/timeline";
 import { poster } from "../../style/theme";
-import { Figure, Piece, tfOf } from "./figure";
-import { FarHold, handAt, handPieces, HANDS, Hold, onHand } from "./hands";
-import { add, blob, ellipse, joint, mark, mixP, mul, P, poly, SP, tube, turn, unit } from "./kit";
-import { ANKLE, SHOE, shoePieces } from "./shoe";
+import {
+  ANK,
+  BACK,
+  BALL,
+  K,
+  Lock,
+  LockName,
+  LOCKS,
+  Pose,
+  Side,
+  world,
+} from "./body";
+import { Cuff, handShapes, JointHand } from "./jointHand";
+import { through } from "./motion";
+import {
+  add,
+  clamp,
+  cutOut,
+  ellipse,
+  flow,
+  mixP,
+  mul,
+  P,
+  unit,
+  useSafeId,
+  poly,
+} from "./kit";
 
-// The channel's recurring child, one rig from close-up to full figure: messy
-// dark mop, mustard sweater, blue jeans, off-white shoes. Flat shapes, no line
-// inside the figure. World units: y = 0 is the ground, the child is about 760
-// tall to the hair.
+// The channel's recurring child: messy dark mop, mustard sweater, blue jeans,
+// off-white shoes. Flat colors, one rim, and nothing that doesn't move or mean
+// something. How it stands and moves comes solved from body.ts, in its units
+// (y up); every shape here is set in them and laid out in the world's.
 
 const { color: c } = poster;
 
-export type Foot = { heel: P; deg: number; toe?: number }; // the sole under the heel, the shoe's angle (toe down +), and how far the toes bend back up
-export type Pose = {
-  at: P; // the ground under the hips
-  hip: number; // the hips' height
-  lean: number; // torso, degrees forward
-  bend: number; // px the chest curves forward of the hips, on top of the lean
-  squash: number; // torso height, 1 at rest
-  head: { off: P; deg: number };
-  footN: Foot;
-  footF: Foot;
-  handN: { wrist: P; deg: number }; // the right hand; the elbow is solved from the wrist
-  handF: { wrist: P; deg: number }; // the left hand, which does the reaching: its palm's side faces us
-  open: number; // 0 side on .. 1 three-quarter, arms clear of the chest. It changes the far forearm's length: cut between the two
-  twist: number; // px the near shoulder comes forward and the far one goes back
-  hips: number; // the same for the hip joints
-  hold: FarHold; // the far hand's drawing; the near one is always closed, seen from its back
-  grip?: number; // round a key: 0 loose, the fingers still open .. 1 (default) closed
-  mouth: number; // 0 a closed smile .. 1 a wide "o"
-  joy?: number; // 0 (default) .. 1: the smile grows from cheek to cheek, and past three quarters the eye shuts for it
-  eye: number; // 1 at rest, larger when startled, 0 shut
-  brow: number; // 0 .. 1 raised: the eye rides up with it
-  rise: number; // hair standing up, 0 .. 1.2
-  hairLag: number; // degrees the locks trail behind
+export const GROUND = { n: 7, f: -8 } as const; // the floor line each foot stands on, world px
+// What the pose doesn't hold: which hands are drawn, and the light on the child.
+export type Look = {
+  key?: "held" | "shown"; // in the far hand
+  flash?: number; // 0..1 a spark's light on whatever faces the door
 };
 
-export const BUILD = { leg: 126, shoe: 0.96, arm: 1.08 }; // half a leg's length, the shoe's and the arm's scale
+const rot = (rad: number, [x, y]: P): P => [
+  Math.cos(rad) * x - Math.sin(rad) * y,
+  Math.sin(rad) * x + Math.cos(rad) * y,
+];
+type Coat = {
+  d: string;
+  fill: string;
+  rim?: boolean;
+  edge?: string;
+  see?: string;
+};
+
+// ---------------------------------------------------------------- limbs
+
+// A sleeve or a trouser leg: a tube round a bent limb, its two sides with their
+// own thickness, the bend itself rounded, the inside of it never crossing over.
+const LEG = {
+  front: through([
+    [0, 27],
+    [0.3, 27],
+    [0.52, 25],
+    [0.8, 20],
+    [1, 20],
+  ]),
+  rear: through([
+    [0, 29],
+    [0.3, 27],
+    [0.52, 24],
+    [0.8, 22],
+    [1, 21],
+  ]),
+};
+const ARM = {
+  front: through([
+    [0, 26],
+    [0.25, 29],
+    [0.55, 27],
+    [0.85, 24],
+    [1, 22],
+  ]),
+  rear: through([
+    [0, 27],
+    [0.25, 28],
+    [0.55, 30],
+    [0.85, 27],
+    [1, 24],
+  ]),
+};
+const N = 20;
+const limb = (
+  a: P,
+  k: P,
+  b: P,
+  r: number,
+  w: typeof LEG,
+  flare: number,
+  from: number,
+) => {
+  const [u1, u2] = [unit(add(k, mul(a, -1))), unit(add(b, mul(k, -1)))];
+  const [l1, l2] = [
+    Math.hypot(k[0] - a[0], k[1] - a[1]),
+    Math.hypot(b[0] - k[0], b[1] - k[1]),
+  ];
+  const [p1, p2] = [
+    add(k, mul(u1, -Math.min(r, l1 * 0.9))),
+    add(k, mul(u2, Math.min(r, l2 * 0.9))),
+  ];
+  const line: P[] = [];
+  for (let i = 0; i < N; i++) line.push(mixP(a, p1, i / N));
+  for (let i = 0; i < N; i++)
+    line.push(mixP(mixP(p1, k, i / N), mixP(k, p2, i / N), i / N));
+  for (let i = 0; i <= N; i++) line.push(mixP(p2, b, i / N));
+  const seg = line
+    .slice(1)
+    .map((p, i) => Math.hypot(p[0] - line[i][0], p[1] - line[i][1]));
+  const total = seg.reduce((x, y) => x + y, 0);
+  const dirs = line.map((_, i) =>
+    unit(
+      add(
+        line[Math.min(i + 1, line.length - 1)],
+        mul(line[Math.max(i - 1, 0)], -1),
+      ),
+    ),
+  );
+  const [front, rear]: P[][] = [[], []];
+  let s = 0;
+  line.forEach((p, i) => {
+    if (i > 0) s += seg[i - 1];
+    const q = s / total;
+    const [d0, d1] = [
+      dirs[Math.max(i - 1, 0)],
+      dirs[Math.min(i + 1, dirs.length - 1)],
+    ];
+    const step =
+      seg[Math.max(i - 1, 0)] + seg[Math.min(i, seg.length - 1)] || 1;
+    const bent = Math.asin(clamp(d0[0] * d1[1] - d0[1] * d1[0], -1, 1)) / step;
+    const n: P = [-dirs[i][1], dirs[i][0]];
+    const inside = (v: number) =>
+      v > 0 ? v / (1 + (v * Math.abs(bent) * 1.05) ** 4) ** 0.25 : v;
+    const [f, g] = [w.front(q), w.rear(q)];
+    const out = clamp((q - from) / (1 - from)) ** 2 * flare;
+    front.push(add(p, mul(n, (bent > 0 ? inside(f) : f) + out)));
+    rear.push(add(p, mul(n, -(bent < 0 ? inside(g) : g) + out * 1.1)));
+  });
+  return [...front, ...rear.reverse()];
+};
+
+// ---------------------------------------------------------------- shoes and legs
+
+const SOLE: P[] = [
+  [0, 8],
+  [2, 2],
+  [9, 0],
+  [30, 0],
+  [68, 0],
+  [90, 0],
+  [99, 3],
+  [103, 10],
+  [99, 15],
+  [66, 15],
+  [30, 15],
+  [4, 15],
+];
+const UPPER: P[] = [
+  [3, 12],
+  [4, 28],
+  [9, 48],
+  [30, 51],
+  [50, 49],
+  [60, 36],
+  [80, 32],
+  [96, 25],
+  [101, 13],
+  [66, 12],
+  [30, 12],
+];
+const legCoats = (p: Pose, side: Side, dim: boolean): Coat[] => {
+  const near = side === "n";
+  const [hip, knee, ank] = [p.hipJoint[side], p.knee[side], p.ankle[side]];
+  const [pitch, toe] = [p.pitch[side], p.toe[side]];
+  const down = (q: P): P => [world(q)[0], world(q)[1] + GROUND[side]];
+  const shoe = (pts: P[]) =>
+    pts.map(([x, y]) => {
+      const u = clamp((x - 56) / 22);
+      const a = rot((toe - pitch) * u * u * (3 - 2 * u), [x - BALL, y]);
+      return down(add(ank, rot(pitch, [BALL + a[0] - ANK[0], a[1] - ANK[1]])));
+    });
+  const shin = unit(add(ank, mul(knee, -1)));
+  const seat: P = add(hip, [0, 14]);
+  const tube = limb(
+    seat,
+    knee,
+    add(ank, mul(shin, -(2 - p.cuffUp[side]))),
+    34,
+    LEG,
+    p.cuff[side],
+    0.66,
+  ).map(down);
+  const [x, y] = down(add(hip, [-1, 14]));
+  return [
+    { d: flow(shoe(UPPER)), fill: near ? c.white : c.shoeFar, rim: true },
+    { d: flow(shoe(SOLE), 0.29), fill: near ? c.sole : c.soleFar },
+    {
+      d: cutOut(tube) + ellipse(x, y, 28 * K, 28 * K),
+      fill: near ? c.denim : c.denimDeep,
+      rim: !dim,
+    },
+  ];
+};
+
+// ---------------------------------------------------------------- sweater
+
+const sweaterCoat = (p: Pose): Coat => {
+  const at = (o: P, x: number, y: number) => add(o, rot(-p.lean, [x, y]));
+  const fat = clamp((BACK - p.back) * 0.55, -5, 9);
+  const [hx, hy, ht] = p.hem;
+  const [f, r] = [at(p.hip, 62, 4), at(p.hip, -62, 4)];
+  const bow = p.bow;
+  const pts: P[] = [
+    at(p.chest, -34, 10),
+    at(p.chest, 40, 10),
+    at(p.chest, 60, -20),
+    at(p.chest, 68 + fat + bow * 0.8, -70),
+    add(at(p.hip, 68 + fat + bow, 44), [hx * 0.35, hy * 0.3]),
+    add(f, [hx, hy + ht + 5]),
+    add(f, [hx - 7, hy + ht - 4]),
+    add(mixP(f, r, 0.5), [hx, hy - 5]),
+    add(r, [hx + 7, hy - ht - 3]),
+    add(r, [hx, hy - ht + 6]),
+    add(at(p.hip, -68 - fat + bow * 0.9, 44), [hx * 0.35, hy * 0.3]),
+    at(p.chest, -68 - fat + bow, -70),
+    at(p.chest, -58, -20),
+  ];
+  return { d: flow(pts.map(world)), fill: c.amber, rim: true, edge: c.sleeve };
+};
+const COLLAR: P[] = [
+  [-70, 6],
+  [-62, 24],
+  [-36, 25],
+  [0, 20],
+  [38, 24],
+  [62, 24],
+  [72, 4],
+  [62, -18],
+  [36, -26],
+  [0, -30],
+  [-36, -26],
+  [-62, -14],
+];
+const collarCoat = (p: Pose): Coat => {
+  const [x, y, r] = p.collar;
+  const flat = 1 - 0.012 * y;
+  return {
+    d: flow(
+      COLLAR.map(([a, b]) =>
+        world(add(add(p.chest, [4 + x, 17 + y]), rot(r, [a, b * flat]))),
+      ),
+    ),
+    fill: c.sleeve,
+    edge: c.sleeveFar,
+  };
+};
+
+// ---------------------------------------------------------------- arms
+
+// The sleeve ends in an opening we look into a little, and the hand comes out
+// of that.
+const sleeveCoat = (p: Pose, side: Side): Coat & { cuff: Cuff } => {
+  const [sh, el, wr] = [p.shoulder[side], p.elbow[side], p.wrist[side]];
+  const [d, d0] = [unit(add(wr, mul(el, -1))), unit(add(el, mul(sh, -1)))];
+  const n0: P = [-d0[1], d0[0]];
+  const cap = Array.from({ length: 13 }, (_, i) => -1.5 + (3 * i) / 12).map(
+    (t) =>
+      add(sh, add(mul(d0, -26 * Math.cos(t)), mul(n0, 26.5 * Math.sin(t)))),
+  );
+  const tube = limb(sh, el, add(wr, d), 36, ARM, p.sleeve[side], 0.6);
+  const [front, rear] = [
+    tube.slice(0, tube.length / 2),
+    tube.slice(tube.length / 2),
+  ];
+  const [f, r] = [front[front.length - 1], rear[0]];
+  const [mid, half] = [mixP(f, r, 0.5), mul(add(f, mul(r, -1)), 0.5)];
+  const arc = (k: number, deep: number, from: number, to: number, n: number) =>
+    Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n).map(
+      (t) =>
+        add(mid, add(mul(half, k * Math.cos(t)), mul(d, deep * Math.sin(t)))),
+    );
+  const wide = mul(half, 5);
+  return {
+    d: cutOut(
+      [
+        ...cap,
+        ...front,
+        ...arc(1, 8.6, 0, Math.PI, 16).slice(1, -1),
+        ...rear,
+      ].map(world),
+    ),
+    fill: side === "n" ? c.sleeve : c.sleeveFar,
+    rim: side === "f",
+    cuff: {
+      mouth: arc(0.94, 8.8, 0, 2 * Math.PI, 32)
+        .slice(0, -1)
+        .map(world),
+      filled: arc(0.94, 4, 0, 2 * Math.PI, 32)
+        .slice(0, -1)
+        .map(world),
+      reach: [
+        add(mid, wide),
+        add(add(mid, wide), mul(d, 260)),
+        add(add(mid, mul(wide, -1)), mul(d, 260)),
+        add(mid, mul(wide, -1)),
+      ].map(world),
+      beside: [1, -1].map((sg) =>
+        [
+          add(mid, mul(half, sg)),
+          add(mid, mul(wide, sg)),
+          add(add(mid, mul(wide, sg)), mul(d, -70)),
+          add(add(mid, mul(half, sg)), mul(d, -70)),
+        ].map(world),
+      ),
+    },
+  };
+};
 
 // ---------------------------------------------------------------- head
 
-// The mop: a short round mass whose edge breaks into clumps of unlike sizes
-// that lean different ways. Each point is [x, y at rest, x, y standing up, 1
-// where clumps part], for a skull of 100. Evenly spaced they make a star; cut
-// in deeply they look like ears.
-const MOP: readonly (readonly [number, number, number, number, 1?])[] = [
-  [84, -58, 84, -66, 1], [104, -48, 112, -62], [118, -22, 138, -44], [134, -28, 156, -54], [146, -76, 162, -104], [124, -114, 134, -134], [94, -122, 98, -138, 1],
-  [124, -136, 136, -160], [134, -158, 142, -190], [106, -180, 108, -212], [68, -178, 68, -206], [40, -154, 42, -168, 1],
-  [36, -186, 36, -212], [8, -216, 2, -252], [-18, -212, -30, -246], [-20, -180, -30, -198], [-30, -160, -34, -170, 1],
-  [-68, -174, -76, -194], [-114, -158, -128, -182], [-146, -128, -164, -152], [-146, -108, -164, -126], [-122, -92, -128, -102, 1],
-  [-158, -84, -170, -102], [-192, -74, -212, -98], [-200, -50, -222, -70], [-172, -26, -186, -40], [-142, -18, -146, -26, 1],
-  [-164, 8, -174, -4], [-172, 44, -190, 28], [-154, 58, -172, 48], [-126, 48, -132, 44, 1],
-  [-134, 78, -148, 70], [-122, 98, -136, 94], [-94, 96, -100, 94], [-62, 84, -62, 84, 1],
-  [-50, 96, -50, 96], [-38, 86, -38, 86], [-50, 34, -50, 34, 1], [-38, 4, -38, 4], [-14, 40, -14, 36, 1],
-  [2, -4, 2, -8], [20, -40, 20, -44], [50, -60, 50, -66],
-];
-const mopPoints = (rise: number, lag: number): SP[] => {
-  // levels off at about half: further up, the clumps turn into long spikes
-  const k = 0.55 * Math.tanh(Math.max(0, rise) / 0.55);
-  return MOP.map(([x0, y0, x1, y1, part]) => {
-    const p: P = [lerp(x0, x1, k) + 16, lerp(y0, y1, k) + 22];
-    // the ends trail, the roots don't
-    const q = add(turn(p, lag * Math.max(0, Math.min(1.1, (Math.hypot(p[0], p[1]) - 105) / 60))), [-16, -22]);
-    return part ? [q[0], q[1], 1] : [q[0], q[1]];
+// Drawn round the ear, 1.78 to a unit, on a trace of the first child.
+const trace = (...pts: P[]) =>
+  pts.map(([x, y]): P => [(x - 310) / 1.78, (615 - y) / 1.78]);
+const FACE = trace(
+  [300, 560],
+  [400, 470],
+  [505, 480],
+  [522, 518],
+  [530, 552],
+  [553, 567],
+  [566, 590],
+  [556, 612],
+  [541, 627],
+  [547, 650],
+  [544, 682],
+  [527, 713],
+  [498, 736],
+  [460, 750],
+  [380, 770],
+  [308, 760],
+  [302, 690],
+);
+const CORE = trace(
+  [505, 487],
+  [475, 480],
+  [440, 490],
+  [410, 518],
+  [385, 568],
+  [364, 622],
+  [352, 647],
+  [348, 610],
+  [320, 640],
+  [302, 668],
+  [306, 700],
+  [312, 745],
+  [245, 742],
+  [185, 680],
+  [150, 620],
+  [152, 545],
+  [185, 440],
+  [250, 352],
+  [330, 335],
+  [450, 340],
+  [535, 372],
+  [556, 402],
+  [545, 480],
+);
+const EAR = trace(
+  [267, 612],
+  [274, 584],
+  [298, 569],
+  [328, 571],
+  [348, 592],
+  [352, 622],
+  [346, 650],
+  [330, 700],
+  [304, 700],
+  [299, 667],
+  [278, 650],
+);
+const one = (x: number, y: number) => trace([x, y])[0];
+// Each lock: its outline, where it grows and where it ends.
+const HAIR: Record<LockName, { pts: P[]; root: P; tip: P }> = {
+  top: {
+    pts: trace(
+      [335, 400],
+      [331, 300],
+      [337, 262],
+      [338, 216],
+      [352, 196],
+      [376, 192],
+      [402, 199],
+      [425, 222],
+      [443, 255],
+      [451, 290],
+      [440, 400],
+    ),
+    root: one(386, 330),
+    tip: one(372, 192),
+  },
+  front: {
+    pts: trace(
+      [420, 370],
+      [452, 318],
+      [474, 293],
+      [500, 273],
+      [540, 264],
+      [580, 270],
+      [605, 290],
+      [613, 316],
+      [594, 350],
+      [560, 371],
+      [510, 410],
+    ),
+    root: one(480, 355),
+    tip: one(612, 308),
+  },
+  fringe: {
+    pts: trace(
+      [470, 400],
+      [548, 375],
+      [590, 385],
+      [622, 410],
+      [638, 445],
+      [634, 490],
+      [618, 528],
+      [598, 542],
+      [579, 535],
+      [557, 503],
+      [512, 487],
+      [455, 470],
+    ),
+    root: one(525, 430),
+    tip: one(598, 542),
+  },
+  backtop: {
+    pts: trace(
+      [370, 340],
+      [326, 310],
+      [295, 285],
+      [262, 275],
+      [215, 285],
+      [165, 312],
+      [130, 345],
+      [114, 372],
+      [124, 397],
+      [158, 422],
+      [250, 460],
+    ),
+    root: one(270, 375),
+    tip: one(114, 370),
+  },
+  back: {
+    pts: trace(
+      [230, 400],
+      [158, 422],
+      [90, 427],
+      [52, 433],
+      [28, 453],
+      [24, 478],
+      [45, 510],
+      [85, 536],
+      [130, 550],
+      [230, 550],
+    ),
+    root: one(180, 485),
+    tip: one(24, 470),
+  },
+  low: {
+    pts: [
+      [-50, 60],
+      [-88, 50],
+      [-110, 34],
+      [-127, 15],
+      [-127, -2],
+      [-114, -11],
+      [-86, -11],
+      [-50, -12],
+    ],
+    root: [-66, 18],
+    tip: [-128, 4],
+  },
+  nape: {
+    pts: [
+      [-50, 0],
+      [-86, -11],
+      [-98, -28],
+      [-99, -42],
+      [-88, -54],
+      [-66, -59],
+      [-34, -57],
+      [-18, -30],
+    ],
+    root: [-52, -28],
+    tip: [-98, -46],
+  },
+};
+// Standing up, a lock turns toward the crown and grows a little longer.
+const lockShape = (name: LockName, { a, b, long }: Lock, rise: number): P[] => {
+  const { pts, root, tip } = HAIR[name];
+  const ax = unit(add(tip, mul(root, -1)));
+  const len = Math.hypot(tip[0] - root[0], tip[1] - root[1]);
+  const nx: P = [-ax[1], ax[0]];
+  const up = ((90 - LOCKS[name].deg) / 90) * rise * 0.2;
+  return pts.map((q) => {
+    const p = add(q, mul(root, -1));
+    let [al, ac] = [p[0] * ax[0] + p[1] * ax[1], p[0] * nx[0] + p[1] * nx[1]];
+    const u = clamp(al / len, 0, 1.05);
+    const w = u * u * (3 - 2 * Math.min(u, 1));
+    const s = long + 0.16 * rise;
+    [al, ac] = [al * (1 + s * w), ac * (1 - 0.5 * s * w)];
+    const [x, y] = rot((a * 0.75 + up) * w + b * w * w * 0.55, [al, ac]);
+    return add(root, add(mul(ax, x), mul(nx, y)));
   });
 };
-const face = blob([
-  [40, -90], [76, -64], [90, -32], [93, -14], [105, -6], [113, 6], [107, 19], [98, 26], [101, 42], [97, 64], [77, 88], [38, 100], [-8, 93], [-44, 66], [-52, 20], [-30, -50],
-] as SP[]);
-const ear = blob([[-66, 20], [-58, -4], [-34, -10], [-16, 6], [-16, 30], [-34, 50], [-56, 44]] as SP[]);
 
-const headDeg = (p: Pose) => p.lean * 0.5 + p.head.deg;
-// Where two locks part behind the neck, by their points in MOP.
-const NAPE = [29, 30, 31] as const;
-const nape = (p: Pose): P[] => {
-  const mop = mopPoints(p.rise, p.hairLag);
-  return NAPE.map((i) => [mop[i][0], mop[i][1]]);
-};
-// The middle of that notch, in the world.
-export const napeAt = (p: Pose): P => {
-  const [a, b, d] = nape(p);
-  return add(bodyPoints(p).head, turn(mul(add(add(a, b), d), 1 / 3), headDeg(p)));
-};
-const headPieces = (p: Pose, closed = false): Piece[] => {
-  const tf = { at: bodyPoints(p).head, deg: headDeg(p) };
-  const { mouth: m, eye: e, joy = 0 } = p;
-  const j = joy * (1 - m); // no smile on an "o"
-  return [
-    {
-      d: face,
-      tf,
-      fill: c.skin,
-      see: "face",
-      over: (
-        <g fill={c.night}>
-          {j > 0.75 ? (
-            <path d={mark([47, 0], [76, -3], 8, -0.36, 0.45)} />
-          ) : e > 0.12 ? (
-            <ellipse cx={61} cy={-4 - 5 * p.brow} rx={6.6 + (e - 1) * 7} ry={12.5 * e} transform="rotate(9 61 -4)" />
-          ) : (
-            <path d={mark([48, -2], [72, -4], 6, 0.2)} />
-          )}
-          {m > 0.06 ? (
-            <ellipse rx={4.5 + 6.5 * m} ry={5 + 11 * m} transform="translate(77 58) rotate(14)" />
-          ) : (
-            <path d={mark([lerp(66, 45, j), lerp(54, 46, j)], [lerp(91, 95, j), lerp(50, 39, j)], lerp(6.5, 13, j), lerp(0.17, 0.34, j), 0.3)} />
-          )}
-        </g>
-      ),
-    },
-    ...(closed ? [{ d: poly(nape(p)), tf, fill: c.night, noRim: true }] : []),
-    { d: blob(mopPoints(p.rise, p.hairLag)), tf, fill: c.night },
-    { d: ear, tf, fill: c.skin, noRim: true },
-  ];
-};
-// The hair's outline, for keeping it in the frame.
-export const hairPoints = (p: Pose): P[] =>
-  mopPoints(p.rise, p.hairLag).map((q) => add(bodyPoints(p).head, turn([q[0], q[1]], headDeg(p))));
-
-// ---------------------------------------------------------------- body
-
-const TORSO = { w: 0.96, h: 0.82 };
-const FAR_HIP: P = [14, -10];
-export const UPPER_ARM = 70;
-export const FOREARM = 66;
-const REACH = 102; // the far forearm side on, drawn long so that it comes well clear of the chest
-export const GROUND = { n: 8, f: -14 } as const; // the floor line each foot stands on
-
-// A point of the torso, from the hips up along a spine that curves to the
-// collar and runs straight on from there; and the head's center.
-export const bodyPoints = (p: Pose) => {
-  const hips: P = [p.at[0], p.at[1] - p.hip];
-  const curve = (y: number) => {
-    const t = Math.max(0, -y / 200);
-    return p.bend * (t < 1 ? t * t : 2 * t - 1);
-  };
-  const up = (x: number, y: number): P => add(hips, turn([x * TORSO.w + curve(y), y * TORSO.h * p.squash], p.lean));
-  return { hips, up, head: add(up(17, -328), p.head.off) };
-};
-export const shoulders = (p: Pose): { n: P; f: P } => ({
-  n: [lerp(-74, -78, p.open) + p.twist, lerp(-104, -146, p.open)],
-  f: [lerp(30, 70, p.open) - p.twist, -146],
-});
-
-// A leg's knee, bones of equal length. The last bit of bend is taken out before
-// the leg is at full reach: 2% short of it a knee still stands 25 px out, so a
-// straight leg would never look straight, and would snap on its way there.
-const kneeOf = (hip: P, ankle: P): P => {
-  const l = BUILD.leg;
-  const d: P = [ankle[0] - hip[0], ankle[1] - hip[1]];
-  const reach = Math.hypot(...d) / (2 * l);
-  const u = Math.max(0, Math.min(1, (reach - 0.9) / 0.085));
-  const out = l * Math.sqrt(Math.max(0, 1 - reach * reach)) * (1 - u * u * (3 - 2 * u));
-  const n = unit(d);
-  return [hip[0] + d[0] / 2 + n[1] * out, hip[1] + d[1] / 2 - n[0] * out];
-};
-const ankleOf = (f: Foot) => add(f.heel, turn(mul(ANKLE, BUILD.shoe), f.deg));
-
-// The limbs' joints, for whatever rides on them.
-export const nearArm = (p: Pose) => {
-  const sh = bodyPoints(p).up(...shoulders(p).n);
-  return { sh, elbow: joint(sh, p.handN.wrist, UPPER_ARM * BUILD.arm, FOREARM * BUILD.arm), wrist: p.handN.wrist };
-};
-export const farArm = (p: Pose) => {
-  const sh = bodyPoints(p).up(...shoulders(p).f);
-  const fore = lerp(REACH, FOREARM, p.open) * BUILD.arm;
-  return { sh, elbow: joint(sh, p.handF.wrist, UPPER_ARM * BUILD.arm, fore), wrist: p.handF.wrist };
-};
-export const nearLeg = (p: Pose) => {
-  const hip = bodyPoints(p).up(-10 + p.hips, 14);
-  const ankle = ankleOf(p.footN);
-  return { hip, knee: kneeOf(hip, ankle), ankle };
-};
-// The far hand's drawing in its place, its foremost tip, and the wrist that
-// brings a pointing finger's or a key's tip to `tip`.
-const handOf = (p: Pose) => handAt(p.hold, p.handF.wrist, p.handF.deg);
-export const tipOf = (p: Pose): P => onHand(handOf(p), HANDS[p.hold].tip);
-export const wristAt = (hold: Hold, tip: P, deg: number): P => add(tip, turn(mul(HANDS[hold].wrist, HANDS[hold].s), deg));
-
-// `dim`: the legs are down in the dark, where a rim would be a stray line.
-// `closed`: so is the notch in the hair behind the neck, and it is filled.
-// In drawing order; the far leg apart, for its shadow.
-const childParts = (p: Pose, dim = false, closed = false): { farArm: Piece[]; farLeg: Piece[]; rest: Piece[] } => {
-  const { up } = bodyPoints(p);
-  const leg = (f: Foot, hip: P, far: boolean): Piece[] => {
-    const seat = add(hip, turn([0, -34], p.lean)); // starts inside the sweater, so no corner shows at the hem
-    const a = ankleOf(f);
-    const knee = kneeOf(hip, a);
-    const s = unit([a[0] - knee[0], a[1] - knee[1]]);
-    return [
-      { d: tube([add(a, mul(s, -24)), add(a, mul(s, 10))], [14, 13], true), fill: far ? c.skinDeep : c.skin },
-      ...shoePieces(f.heel, f.deg, SHOE * BUILD.shoe, far, f.toe),
-      { d: tube([seat, hip, knee, add(a, mul(s, -4))], [40, 38, 28, 21], true), fill: far ? c.denimDeep : c.denim, noRim: dim },
+// Turning to look back the head goes through a front view: `face` 1 toward the
+// door, -1 back, in between how far it has come.
+const MID = -6; // the skull's middle, about which it turns
+const headMap = (p: Pose) => {
+  const face = Math.cos(Math.PI * p.turn);
+  const wide = Math.sign(face || 1) * (0.86 + 0.14 * Math.abs(face));
+  const tilt = p.nod * face;
+  const X = (q: P, k = wide): P => {
+    const [x, y] = [
+      (MID + (q[0] - 30 - MID) * k) * (1 + p.squash * -0.8),
+      (q[1] + 45) * (1 + p.squash),
     ];
+    return world(add(add(p.head, [0, 25]), rot(tilt, [x, y])));
   };
-  // one tapered shape, round at the shoulder, cut square at the wrist
-  const limb = (sh: P, el: P, w: P) => ellipse(sh[0], sh[1], 33, 33) + tube([sh, el, w], [33, 29, 23], true);
-  const { sh: shN, elbow: elN, wrist: wN } = nearArm(p);
-  const { sh: shF, elbow: elF, wrist: wF } = farArm(p);
-  const armN = limb(shN, elN, wN);
-  const tw = p.open * (p.twist - 25) * 0.16; // the chest turns with the shoulders
-  const torso = blob([
-    up(-50 + tw, -200), up(8 + tw, -208), up(62 + tw, -196), up(88 + tw, -150), up(96 + tw * 0.4, -70), up(94, 8), [...up(84, 24), 1] as SP, [...up(-84, 24), 1] as SP, up(-98, 6), up(-98 + tw * 0.4, -70), up(-84 + tw, -150),
-  ] as SP[]);
-  const farArmPieces = [
-    { d: limb(shF, elF, wF), fill: c.sleeveFar },
-    ...handPieces(p.hold, handOf(p), elF, { grip: p.grip, sleeve: c.sleeveFar }),
-  ];
-  const rest = [
-    ...leg(p.footN, up(-10 + p.hips, 14), false),
-    { d: armN, fill: c.sleeve }, // the near sleeve's line and rim, where it stands clear of the body
-    { d: torso, fill: c.amber },
-    ...headPieces(p, closed),
-    { d: tube([up(-46, -210), up(12, -202), up(66, -212)], [25, 27, 25]), fill: c.sleeve }, // collar
-    { d: armN, fill: c.sleeve, noRim: true },
-    ...handPieces("fist", handAt("fist", wN, p.handN.deg), elN),
-  ];
-  return { farArm: farArmPieces, farLeg: leg(p.footF, up(FAR_HIP[0] - p.hips, FAR_HIP[1]), true), rest };
+  return { face, X };
 };
-const childPieces = (p: Pose, dim?: boolean, closed?: boolean): Piece[] => {
-  const { farArm: arm, farLeg, rest } = childParts(p, dim, closed);
-  return [...arm, ...farLeg, ...rest];
+const disc = (x: number, y: number, a: number, b: number, t: number): P[] =>
+  Array.from({ length: 12 }, (_, i) => (i / 12) * 2 * Math.PI).map(
+    (v): P => add([x, y], rot(t, [a * Math.cos(v), b * Math.sin(v)])),
+  );
+const arch = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  thick: number,
+): P[] => [
+  [x - w, y],
+  [x - w * 0.5, y + h * 0.75],
+  [x, y + h],
+  [x + w * 0.5, y + h * 0.75],
+  [x + w, y],
+  [x + w * 0.45, y + h * 0.75 - thick],
+  [x, y + h - thick],
+  [x - w * 0.45, y + h * 0.75 - thick],
+];
+const headCoats = (
+  p: Pose,
+): {
+  hair: Coat[];
+  face: Coat[];
+  ear: Coat[];
+  features: Coat[];
+  front: boolean;
+} => {
+  const { face, X } = headMap(p);
+  const { eye: e, squeeze, brow, o, smile, joy, look } = p.face;
+  const front = Math.abs(face) < 0.72;
+  const shape = (pts: P[], k?: number) =>
+    flow(
+      pts.map((q) => X(q)),
+      k,
+    );
+  const hair = [
+    ...(Object.keys(HAIR) as LockName[]).map((k) =>
+      shape(lockShape(k, p.locks[k], p.rise)),
+    ),
+    shape(CORE, 0.3),
+  ].map((d): Coat => ({ d, fill: c.night }));
+  const ink = (pts: P[]): Coat => ({
+    d: flow(pts.map((q) => X(q))),
+    fill: c.night,
+  });
+  const eyeAt = (x: number, y: number): Coat =>
+    squeeze > 0.4
+      ? // shut tight: two folds that meet toward the nose
+        {
+          d: poly(
+            (
+              [
+                [-18, 13],
+                [11, 1],
+                [-15, -11],
+                [-11, -19],
+                [21, -3],
+                [22, 4],
+                [-14, 21],
+              ] as P[]
+            ).map(([a, b]) => X([x + a, y + b])),
+          ),
+          fill: c.night,
+        }
+      : joy > 0.75
+        ? ink(arch(x, y - 5, 13, 11, 6))
+        : ink(
+            disc(
+              x,
+              y + 5 * brow,
+              (6.8 + 1.2 * (1 - clamp(e))) * (0.6 + 0.4 * Math.max(1, e)),
+              Math.max(13.5 * e, 1.9),
+              -0.16,
+            ),
+          );
+  const mouthAt = (x: number, y: number, k = 1): Coat => {
+    if (o > 0.05)
+      return ink(
+        disc(x + 2 * k, y + 4, (3.5 + 6 * o) * k, 3 + 10 * o, -0.1 * k),
+      );
+    const [w, d] = [(13 + 1.5 * smile + 9 * joy) * k, 6 + 5 * smile + 9 * joy];
+    const m = x - 5 * joy * k;
+    return ink([
+      [m - w - 3 * joy * k, y + 3 * smile + 5 * joy],
+      [m, y - 3 * joy],
+      [m + w * (1 - 0.25 * joy), y + 1.5 * smile + 4 * joy],
+      [m + w * 0.6, y - 3 - d * 0.62],
+      [m, y - 3 - d],
+      [m - w * 0.6, y - 3 - d * 0.68],
+    ]);
+  };
+  if (front) {
+    // Between the two profiles: what sits on the face goes round with it, as on
+    // a ball seen from the front. `round` is an angle from straight at us.
+    const turned = Math.asin(face);
+    const C = 24 + 20 * face;
+    const on = (round: number) => C + 78 * Math.sin(turned + round);
+    const down = p.nod * 12; // looking down, the face slides down it
+    const seen = (round: number) => Math.cos(turned + round);
+    const F = (pts: P[], k?: number) =>
+      flow(
+        pts.map((q) => X(q, 1)),
+        k,
+      );
+    const outline = (
+      [
+        [-64, 50],
+        [0, 66],
+        [64, 50],
+        [78, 8],
+        [72, -34],
+        [44, -72],
+        [0, -86],
+        [-44, -72],
+        [-72, -34],
+        [-78, 8],
+      ] as P[]
+    ).map(([x, y]): P => [C + x + face * (y < 0 ? 14 : 2), y]);
+    const [l, r] = [
+      seen(-1.05) > 0 ? on(-1.05) : C - 80,
+      seen(1.05) > 0 ? on(1.05) : C + 80,
+    ];
+    const mid = (u: number) => l + (r - l) * u;
+    // how far the hair comes down beside the face: to the ear where there is one
+    const [dl, dr] = [-1.05, 1.05].map((q) => 24 - 34 * clamp(seen(q) * 2.4));
+    // prettier-ignore
+    const cap: P[] = [[l, dl], [l + 5, 32], [mid(0.18), 46], [mid(0.36), 35], [mid(0.52), 48], [mid(0.7), 36], [r - 6, 42], [r - 2, 24], [r, dr], [Math.max(r + 6, C + 76), dr - 14], [C + 90, dr + 10], [C + 92, 44], [C + 60, 92], [C, 108], [C - 60, 92], [C - 92, 44], [C - 90, dl + 10], [Math.min(l - 6, C - 76), dl - 14]];
+    const eye = (round: number) =>
+      disc(
+        on(round),
+        21 + down + 5 * brow,
+        (6.8 + 1.2 * (1 - clamp(e))) * (0.35 + 0.65 * seen(round)),
+        Math.max(13 * e, 1.9),
+        0,
+      );
+    const line = (pts: P[]): Coat => ({ d: F(pts), fill: c.night });
+    return {
+      hair,
+      front,
+      face: [
+        { d: F(outline), fill: c.skin, rim: true, see: "face" },
+        { d: F(cap, 0.28), fill: c.night },
+      ],
+      features: [
+        ...[-0.4, 0.4].filter((q) => seen(q) > 0.25).map((q) => line(eye(q))),
+        ...[0].map(() => {
+          const m = on(0) + 3 * face;
+          const k = 0.55 + 0.35 * seen(0);
+          return o > 0.05
+            ? line(disc(m, -31 + down, (3.5 + 6 * o) * k, 3 + 10 * o, 0))
+            : line([
+                [m - 12 * k, -31 + down],
+                [m, -34 + down],
+                [m + 12 * k, -31 + down],
+                [m + 7 * k, -39 - 2 * smile + down],
+                [m, -42 - 4 * smile + down],
+                [m - 7 * k, -39 - 2 * smile + down],
+              ]);
+        }),
+      ],
+      ear: [-1.6, 1.6]
+        .filter((q) => seen(q) > 0.12)
+        .map((q) => ({
+          d: F(EAR.map(([x, y]): P => [on(q) - Math.sign(q) * x * 0.75, y])),
+          fill: c.skin,
+        })),
+    };
+  }
+  return {
+    hair,
+    front,
+    face: [{ d: shape(FACE), fill: c.skin, rim: true, see: "face" }],
+    features: [eyeAt(94 + 5 * look, 21 - 7 * look), mouthAt(99, -45)],
+    ear: [{ d: shape(EAR), fill: c.skin }],
+  };
 };
 
-export const Child: React.FC<{ pose: Pose; shade?: number; dim?: boolean; closed?: boolean }> = ({ pose, shade, dim, closed }) => (
-  <Figure pieces={childPieces(pose, dim, closed)} rim={poster.rim} line={poster.line} outline shade={shade} />
+// ---------------------------------------------------------------- put together
+
+const [RX, RY] = [poster.toward[0] * poster.rim, poster.toward[1] * poster.rim];
+// A spark lights them from the door's side: for as long as it does, a blue edge
+// there instead of the white one.
+const sparkEdge = (flash: number): P => [
+  poster.rim * (0.9 + 1.3 * flash),
+  poster.rim * 0.5 * flash,
+];
+const Coats: React.FC<{ coats: Coat[]; flash?: number }> = ({
+  coats,
+  flash = 0,
+}) => (
+  <>
+    {coats.map((q, i) => (
+      <React.Fragment key={i}>
+        {q.edge ? (
+          <path
+            d={q.d}
+            fill={q.edge}
+            transform={`translate(${-RX * 0.95} ${-RY * 0.7})`}
+          />
+        ) : null}
+        {q.rim ? (
+          <path d={q.d} fill={c.white} transform={`translate(${RX} ${RY})`} />
+        ) : null}
+        {q.rim && flash > 0 ? (
+          <path
+            d={q.d}
+            fill={c.glow[1]}
+            transform={`translate(${sparkEdge(flash).join(" ")})`}
+          />
+        ) : null}
+        <path d={q.d} fill={q.fill} data-see={q.see} />
+      </React.Fragment>
+    ))}
+  </>
 );
+export const Child: React.FC<{
+  pose: Pose;
+  look: Look;
+  shade?: number;
+  dim?: boolean;
+  light?: string;
+}> = ({ pose, look, shade = 0, dim = false, light }) => {
+  const id = useSafeId();
+  const legs = [...legCoats(pose, "f", dim), ...legCoats(pose, "n", dim)];
+  const sleeve = { f: sleeveCoat(pose, "f"), n: sleeveCoat(pose, "n") };
+  const flash = look.flash ?? 0;
+  const head = headCoats(pose);
+  const sweater = sweaterCoat(pose);
+  const collar = collarCoat(pose);
+  const hairs = (dx: number, dy: number, fill: string) =>
+    head.hair.map((q, i) => (
+      <path
+        key={i}
+        d={q.d}
+        fill={fill}
+        transform={dx || dy ? `translate(${dx} ${dy})` : undefined}
+      />
+    ));
+  return (
+    <g>
+      {light ? (
+        <clipPath id={`${id}-lit`}>
+          <path d={light} />
+        </clipPath>
+      ) : null}
+      <Coats coats={[sleeve.f]} flash={flash} />
+      <JointHand
+        pose={pose}
+        side="f"
+        edge={flash > 0 ? sparkEdge(flash) : undefined}
+        cuff={sleeve.f.cuff}
+        withKey={look.key}
+        under={[...legs, sweater].map((q) => q.d)}
+        across={handShapes(pose, "n")}
+      />
+      <Coats coats={legs} />
+      <Coats coats={[sweater]} flash={flash} />
+      <g clipPath={light ? `url(#${id}-lit)` : undefined}>
+        {hairs(RX, RY, c.white)}
+      </g>
+      {head.front ? hairs(0, 0, c.night) : null}
+      <Coats coats={head.face} flash={flash} />
+      <Coats coats={head.features} />
+      {head.front ? null : hairs(0, 0, c.night)}
+      <Coats coats={[...head.ear, collar]} />
+      <Coats coats={[sleeve.n]} />
+      <JointHand pose={pose} side="n" cuff={sleeve.n.cuff} />
+      {shade > 0 ? (
+        <g opacity={shade}>
+          {outlines(pose).map((d, i) => (
+            <path key={i} d={d} fill={c.night} />
+          ))}
+        </g>
+      ) : null}
+    </g>
+  );
+};
 
-// The child's shadow: its own outline, hair and all, laid on the floor in one
-// color. It falls toward us 0.42 per unit of height and aside 0.52; much less
-// of the first and the outline is squashed past knowing. A stroke rounds it
-// off: laid flat, every small notch would turn into a splinter.
+// Every shape of the child, for its shade and its shadow: all of it, one leg,
+// or all but the legs.
+const outlines = (p: Pose, part: Side | "all" | "body" = "all"): string[] => {
+  const legs = (side: Side) => legCoats(p, side, true);
+  if (part === "n" || part === "f") return legs(part).map((q) => q.d);
+  const head = headCoats(p);
+  return [
+    sleeveCoat(p, "f"),
+    ...(part === "body" ? [] : [...legs("f"), ...legs("n")]),
+    sweaterCoat(p),
+    ...head.hair,
+    ...head.face,
+    collarCoat(p),
+    sleeveCoat(p, "n"),
+  ]
+    .map((q) => q.d)
+    .concat(handShapes(p, "f"), handShapes(p, "n"));
+};
+
+// The child's shadow: its own outline laid on the floor in one color, toward us
+// 0.42 per unit of height and aside 0.52. A stroke rounds it off: laid flat,
+// every small notch would turn into a splinter. Each leg is laid down from its
+// own foot's floor line, so its shadow starts at the shoe.
 export const ChildShadow: React.FC<{ pose: Pose }> = ({ pose }) => {
   const [lay, slant] = [0.42, 0.52];
-  const { farArm: arm, farLeg, rest } = childParts(pose);
-  // Laid down from the floor line `g`. The far leg has its own, or its shadow
-  // would lie apart from the shoe; a little in front of it, so that some shows.
-  const laid = (g: number, pieces: Piece[]) => (
-    <g transform={`matrix(1 0 ${slant} ${-lay} ${-slant * g} ${g * (1 + lay)})`}>
-      {pieces.map((p, i) => (
-        <path key={i} d={p.d} transform={tfOf(p.tf)} strokeWidth={16 / (p.tf?.s ?? 1)} />
+  const laid = (g: number, part: Side | "body") => (
+    <g
+      transform={`matrix(1 0 ${slant} ${-lay} ${-slant * g} ${g * (1 + lay)})`}
+    >
+      {outlines(pose, part).map((d, i) => (
+        <path key={i} d={d} strokeWidth={10} />
       ))}
     </g>
   );
   return (
     <g fill={c.rugShade} stroke={c.rugShade} strokeLinejoin="round">
-      {laid(GROUND.f + 3, farLeg)}
-      {laid((GROUND.n + GROUND.f) / 2, [...arm, ...rest])}
+      {laid(GROUND.f + 3, "f")}
+      {laid(GROUND.n + 2, "n")}
+      {laid((GROUND.n + GROUND.f) / 2, "body")}
     </g>
   );
 };
 
-// ---------------------------------------------------------------- charges
+// ---------------------------------------------------------------- places on the child
+
+export const headPoint = (p: Pose, q: P): P => headMap(p).X(q);
+export const hairPoints = (p: Pose): P[] =>
+  (Object.keys(HAIR) as LockName[]).flatMap((k) =>
+    lockShape(k, p.locks[k], p.rise).map((q) => headPoint(p, q)),
+  );
+export const soleOf = (p: Pose, side: Side): P =>
+  add(
+    world(add(p.ankle[side], rot(p.pitch[side], [30 - ANK[0], 12 - ANK[1]]))),
+    [0, GROUND[side]],
+  );
 
 // Where charge i (0..3) sits, each riding on its own part. In the walk: crown,
 // back of the hair, near shoulder, near shin; the near arm sweeps all of the
@@ -262,10 +883,10 @@ export const ChildShadow: React.FC<{ pose: Pose }> = ({ pose }) => {
 export const BODY_CHARGE_R = 42;
 export const HOOK_CHARGE_R = 25;
 export const bodySlot = (p: Pose, i: number): P => {
-  const hair = (q: P) => add(bodyPoints(p).head, turn(q, headDeg(p) + p.hairLag * 0.3));
-  if (i === 0) return hair([-28, -124]);
-  if (i === 1) return hair([-112, -20]);
-  if (i === 2) return mixP(nearArm(p).sh, nearArm(p).elbow, 0.22);
-  return mixP(nearLeg(p).knee, nearLeg(p).ankle, 0.14);
+  if (i === 0) return headPoint(p, [24, 128]);
+  if (i === 1) return headPoint(p, [-62, 40]);
+  if (i === 2) return world(mixP(p.shoulder.n, p.elbow.n, 0.22));
+  return add(world(mixP(p.knee.n, p.ankle.n, 0.14)), [0, GROUND.n]);
 };
-export const hookSlot = (p: Pose, i: number): P => (i < 3 ? bodySlot(p, i) : bodyPoints(p).up(44, -96));
+export const hookSlot = (p: Pose, i: number): P =>
+  i < 3 ? bodySlot(p, i) : world(add(p.chest, rot(-p.lean, [38, -74])));

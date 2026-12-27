@@ -273,7 +273,6 @@ export const poster = {
     white: "#FFF2D2", // rims, highlights, shoes, keys
     skin: "#FFC992",
     skinShade: "#EDA670", // a hand's side away from the light
-    skinDeep: "#E9A070", // the far ankle
     amber: "#F29A12", // sweater
     sleeve: "#BC640B", // collar and near arm: told from the body by tone alone
     sleeveFar: "#994F0B", // the far arm, which does the reaching: a little darker

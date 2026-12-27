@@ -4,10 +4,10 @@ import { poster, VIDEO } from "../../style/theme";
 import { Figure, Piece, Tf } from "./figure";
 import { closeHand, gripSeat, onHand } from "./hands";
 import { add, along, mixP, P, ramp, ss } from "./kit";
-import { BACK, throughKey } from "./KeyStage";
+import { BACK, drift, throughKey } from "./KeyStage";
 import { Cam, LightCut, lightOf, LightSpec, mixCam, View } from "./light";
 import { DoorClose, Knob, knobFace, knobRest } from "./set";
-import { Charge, inTurn, opensAt, play } from "./shot";
+import { Charge, inTurn, landsAt, opensAt, play, settle } from "./shot";
 import { Sign } from "./signs";
 
 // The same four charges through a bare fingertip and through a hand round a
@@ -35,7 +35,7 @@ export const compareAt = (el: ElementTimeline, frame: number): CompareView | nul
   let cam = p.cam as Cam;
   const row = (kind: keyof typeof ROWS): RowView => {
     const y = ROWS[kind];
-    const tf: Tf = { at: [TIP_X, y + 10], deg: -8, s: 0.9 };
+    const tf: Tf = { at: add([TIP_X, y + 10], drift(frame - el.start)), deg: -8, s: 0.9 }; // both alike
     const knob: P = [KNOB_X, y];
     const hold = kind === "bare" ? "point" : "key";
     return {
@@ -59,20 +59,25 @@ export const compareAt = (el: ElementTimeline, frame: number): CompareView | nul
         const knuckle = onHand(bare.tf, [-190, -6]);
         bare.minus[i].at = along([bare.minus[i].at, knuckle, jam(3 - i)], e);
         key.minus[i].at = mixP(key.minus[i].at, onHand(key.tf, gripSeat(i)), e);
+        bare.minus[i].s = key.minus[i].s = settle(frame - landsAt(a, i, 4, 11), 0.5).s;
       }),
     hold: () => {
       held = true;
       [0, 1, 2, 3].forEach((i) => (bare.minus[i].at = jam(3 - i)));
     },
     // Above, one after another through the one spot; below, all four at
-    // once, each in at its own finger. Both fours are on their knobs on the same frame.
-    pass: (a) =>
+    // once, each in at its own finger. Both fours are on their knobs on the same
+    // frame, `stand` frames before the action ends.
+    pass: (told) => {
+      const a = { ...told, to: told.to - ((told.params.stand as number | undefined) ?? 0) };
       [0, 1, 2, 3].forEach((i) => {
         const e = ss(inTurn(a, frame, i, 4, 17));
         const rest = (q: RowView): [P, P] => [knobFace(q.knob, KNOB_R), knobRest(q.knob, KNOB_R, i)];
-        bare.minus[i] = { ...bare.minus[i], at: along([bare.minus[i].at, onHand(bare.tf, [0, 0]), ...rest(bare)], e, false), r: lerp(r, 34, e) };
-        key.minus[i] = throughKey(key.tf, i, ramp(frame, a.from, a.to), ...rest(key), r);
-      }),
+        bare.minus[i] = { ...bare.minus[i], at: along([bare.minus[i].at, onHand(bare.tf, [0, 0]), ...rest(bare)], e, false), r: lerp(r, 34, e), s: settle(frame - landsAt(a, i, 4, 17), 0.2).s };
+        const q = throughKey(key.tf, i, ramp(frame, a.from, a.to), ...rest(key), r);
+        key.minus[i] = { ...q, s: q.s * settle(frame - a.to, 0.2).s };
+      });
+    },
   });
   return { cam, rows: [bare, key] };
 };
