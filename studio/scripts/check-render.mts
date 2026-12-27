@@ -17,10 +17,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSy
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { checks, content, VIDEO, zone } from "../src/style/theme.ts";
-import { type Box, envelopeLag, ffprobe, levels, loudness, pcm, pixelPass } from "./check/media.mts";
+import { blocksOff, type Box, envelopeLag, ffprobe, levels, loudness, pcm, pixelPass } from "./check/media.mts";
 import { cuesSha256, cuesStale } from "./cues-fresh.mts";
 import { readTag, studioSha256 } from "./fingerprint.mts";
-import { bundleStudio, type ElementSnap, type FrameSnap, probeFrames, type TextItem } from "./probe.mts";
+import { bundleStudio, type ElementSnap, type FrameSnap, probeFrames, renderStills, type Seen, type TextItem } from "./probe.mts";
 
 type Status = "pass" | "warn" | "fail" | "skip";
 // A cited frame (with boxes), or a pair of frames (labeled before/after
@@ -165,9 +165,15 @@ const cueFrames: { beat: string; frame: number; what: string }[] = cues.beats.fl
 const loopPromised = storyboard.loop === true;
 
 const serveUrl = bundleStudio();
+const probing = probeFrames({ serveUrl, id: slug, inputProps: { showSafeArea: false, storyboard, cues } });
+// The poster look is full-frame pictures: the pixel pass then also looks round
+// each caption, so it needs the probe's caption boxes first.
+const poster = storyboard.look === "poster";
+const captionBoxes = poster ? (await probing).map((s) => s.els.find((e) => e.id === "captions")?.texts[0]?.box) : [];
 const [snaps, px] = await Promise.all([
-  probeFrames({ serveUrl, id: slug, inputProps: { showSafeArea: false, storyboard, cues } }),
+  probing,
   pixelPass(render, {
+    full: poster ? { captions: captionBoxes, ring: checks.full.captionRing, ground: checks.full.captionGround } : undefined,
     width: VIDEO.width,
     height: VIDEO.height,
     // Visual ink may use the gap under zone.visual (a rising label dips into
@@ -189,6 +195,11 @@ const componentOf = new Map(timeline.elements.map((e) => [e.id, e.component]));
 // Probed elements that live in the caption band rather than the picture: the
 // captions and the channel mark (Episode.tsx).
 const captionBand = new Set(["captions", "logo"]);
+// The full-frame pictures a frame shows. They bleed off its edges, so ink
+// bounds and centering say nothing about them: what counts is where the parts
+// they mark as must-see are (`seen` below), and that captions stand on dark.
+const fullOn = (s: FrameSnap) => s.els.filter((e) => e.sees);
+const isFull = snaps.map((s) => fullOn(s).length > 0);
 
 // Geometry helpers over probe snapshots.
 const inflate = ([l, t, r, b]: Box, d: number): Box => [l - d, t - d, r + d, b + d];
@@ -267,8 +278,10 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
 // ---- Bounds -------------------------------------------------------------------
 {
   // One cited frame per run of offending frames: its worst.
-  const byFrame = new Map(px.outside.map((o) => [o.frame, o]));
-  const runCites: Cite[] = runsOf(px.outside.map((o) => o.frame))
+  const outside = px.outside.filter((o) => !isFull[o.frame]);
+  const drawn = isFull.includes(false);
+  const byFrame = new Map(outside.map((o) => [o.frame, o]));
+  const runCites: Cite[] = runsOf(outside.map((o) => o.frame))
     .map((run) => run.map((f) => byFrame.get(f)!).reduce((a, b) => (b.pixels > a.pixels ? b : a)))
     .sort((a, b) => b.pixels - a.pixels)
     .map((o) => ({ frame: o.frame, boxes: [o.box], note: `bounds: ${o.pixels} ink px outside, x ${o.box[0]}–${o.box[2] - 1}, y ${o.box[1]}–${o.box[3] - 1}` }));
@@ -285,15 +298,17 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
     const i = intrusions.find((x) => x.frame === run[0])!;
     return { frame: i.frame, boxes: [i.box], note: `bounds: ${i.id} reaches y ${r0(i.bottom)}, into the caption band` };
   });
-  const vis = px.visual.filter((b): b is Box => b !== null);
+  const vis = px.visual.filter((b, f): b is Box => b !== null && !isFull[f]);
   const span = vis.length
     ? `visual ink x ${Math.min(...vis.map((b) => b[0]))}–${Math.max(...vis.map((b) => b[2])) - 1}, y ${Math.min(...vis.map((b) => b[1]))}–${Math.max(...vis.map((b) => b[3])) - 1}`
     : "no visual ink";
   add({
     id: "bounds",
-    status: px.outside.length || intrusions.length ? "fail" : "pass",
-    summary: px.outside.length || intrusions.length
-      ? `${px.outside.length} frames put ink outside x ${content.left}–${content.right} / the zones (${ranges(px.outside.map((o) => o.frame))})` +
+    status: outside.length || intrusions.length ? "fail" : drawn ? "pass" : "skip",
+    summary: !drawn
+      ? "every frame is a full-frame picture that bleeds off the edges on purpose: see `seen`"
+      : outside.length || intrusions.length
+      ? `${outside.length} frames put ink outside x ${content.left}–${content.right} / the zones (${ranges(outside.map((o) => o.frame))})` +
         (intrusions.length ? `; ${new Set(intrusions.map((i) => i.id)).size} elements reach into the caption band (${ranges([...new Set(intrusions.map((i) => i.frame))])})` : "")
       : `all ${px.frames} frames inside x ${content.left}–${content.right}, visual ink below y ${zone.visual.top} and above the caption band, captions in y ${zone.caption.top}–${zone.caption.bottom}; ${span}`,
     cites: [...runCites, ...intrusionCites],
@@ -303,7 +318,7 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
 // ---- Centering at beat ends: all ink, and the picture without its edge labels ----------
 {
   const rows = cues.beats.map((b: { id: string; endFrame: number }) => {
-    const box = px.visual[b.endFrame];
+    const box = isFull[b.endFrame] ? null : px.visual[b.endFrame];
     const els = snaps[b.endFrame].els.filter((e) => !captionBand.has(e.id));
     const picture = union(
       els.flatMap((e) => [
@@ -326,7 +341,8 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
           `${r.beat} ${r.off === null ? "—" : sign(r.off)}${r.pictureOff === null ? "" : `/${sign(r.pictureOff)}`}`,
         )
         .join(", ") +
-      ` (px off x ${content.centerX}: all ink / picture without edge labels; tolerance ±${checks.centerTolerance})`,
+      ` (px off x ${content.centerX}: all ink / picture without edge labels; tolerance ±${checks.centerTolerance}` +
+      `${isFull.includes(true) ? "; full-frame pictures are composed off center on purpose" : ""})`,
     details: rows.map(({ box, picture, ...r }: { box: unknown; picture: unknown }) => r),
     cites: rows
       .filter((r: { status: Status }) => r.status === "fail")
@@ -663,7 +679,8 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
 
 // ---- Blank frames between beats (warn) --------------------------------------------------------------
 {
-  const blank = runsOf(px.visual.flatMap((b, f) => (b === null ? [f] : []))).filter((r) => r.length > checks.blankFrames);
+  // A full-frame picture has no empty ground: it is blank when it is one tone.
+  const blank = runsOf(px.visual.flatMap((b, f) => ((isFull[f] ? px.flat[f] : b === null) ? [f] : []))).filter((r) => r.length > checks.blankFrames);
   add({
     id: "blank",
     status: blank.length ? "warn" : "pass",
@@ -672,6 +689,131 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
       : `the visual zone is never empty for more than ${checks.blankFrames} frames in a row`,
     cites: blank.map((r) => ({ frame: r[0], pair: [r[0] - 1, r[r.length - 1]] as [number, number], note: `blank: empty visual zone ${ranges(r)}` })),
   });
+}
+
+// ---- Full-frame pictures --------------------------------------------------------------------------------
+if (poster || isFull.includes(true)) {
+  // One picture a frame: none leaves bare ground, two hide one another.
+  const wrong = snaps.filter((s) => fullOn(s).length !== 1);
+  add({
+    id: "shots",
+    status: wrong.length ? "fail" : "pass",
+    summary: wrong.length
+      ? `${wrong.length} frames draw no full-frame picture or more than one: ${ranges(wrong.map((s) => s.frame))}`
+      : "every frame draws exactly one full-frame picture",
+    cites: wrong.slice(0, 1).map((s) => ({ frame: s.frame, note: `shots: ${fullOn(s).map((e) => e.id).join(", ") || "none"}` })),
+  });
+
+  // Must-see parts inside the content bounds and the visual zone, clear of the
+  // caption and the Shorts interface. A sign the camera travels away from
+  // ("sign-passing") must have stood in sight first; one that leaves sooner than
+  // `seenFrames` is a warn, since whether it was read is for a person to say.
+  const inZone = ([l, t, r, b]: Box) => l >= content.left && r <= content.right && t >= zone.visual.top && b <= zone.visual.bottom;
+  const outs: { frame: number; id: string; seen: Seen }[] = [];
+  const brief = new Map<string, number>(); // signs that left sooner, with how long they stood
+  const parts = new Map<string, number>();
+  for (const [f, s] of snaps.entries()) {
+    for (const el of fullOn(s)) {
+      const kept = el.sees!.filter((q) => q.what !== "sign-passing");
+      for (const q of kept) {
+        parts.set(q.what, (parts.get(q.what) ?? 0) + 1);
+        if (!inZone(q.box)) outs.push({ frame: s.frame, id: el.id, seen: q });
+      }
+      for (const q of el.sees!.filter((q) => q.what === "sign-passing")) {
+        if (inZone(q.box)) continue;
+        const past = (k: number) => snaps[f - k]?.els.find((e) => e.id === el.id)?.sees?.find((p) => p.what === q.what && p.key === q.key);
+        let stood = 0;
+        for (let k = 1; past(k); k++) if (inZone(past(k)!.box)) stood++;
+        const name = `${el.id}'s ${q.key}`;
+        if (!stood) outs.push({ frame: s.frame, id: el.id, seen: q });
+        else if (stood < checks.full.seenFrames && !brief.has(name)) brief.set(name, stood);
+      }
+    }
+  }
+  const groups = [...new Set(outs.map((o) => `${o.id}|${o.seen.what}`))].map((key) => {
+    const of = outs.filter((o) => `${o.id}|${o.seen.what}` === key);
+    const past = (o: (typeof outs)[number]) =>
+      Math.max(content.left - o.seen.box[0], o.seen.box[2] - content.right, zone.visual.top - o.seen.box[1], o.seen.box[3] - zone.visual.bottom);
+    const worstOut = of.reduce((a, b) => (past(b) > past(a) ? b : a));
+    return { id: worstOut.id, what: worstOut.seen.what, frames: [...new Set(of.map((o) => o.frame))], worst: worstOut, by: past(worstOut) };
+  });
+  add({
+    id: "seen",
+    status: groups.length ? "fail" : brief.size ? "warn" : "pass",
+    summary: groups.length
+      ? groups.map((g) => `${g.id}'s ${g.what} is up to ${r0(g.by)} px out (${ranges(g.frames)})`).join("; ")
+      : `every must-see part (${[...parts.keys()].join(", ")}) stays inside x ${content.left}–${content.right}, y ${zone.visual.top}–${zone.visual.bottom} on every frame` +
+        (brief.size
+          ? `; signs the camera leaves behind sooner than ${checks.full.seenFrames} frames: ${[...brief].map(([n, k]) => `${n} after ${k}`).join(", ")}`
+          : ""),
+    details: groups.map((g) => ({ id: g.id, what: g.what, frames: g.frames, by: g.by, box: g.worst.seen.box })),
+    cites: groups.map((g) => ({ frame: g.worst.frame, boxes: [g.worst.seen.box], note: `seen: ${g.id}'s ${g.what}, ${r0(g.by)} px out` })),
+  });
+
+  const lit = px.litGround.flatMap((n, f) => (n > checks.changePixels ? [f] : []));
+  add({
+    id: "caption-ground",
+    status: lit.length ? "fail" : "pass",
+    summary: lit.length
+      ? `captions stand on something light in ${lit.length} frames (${ranges(lit)}): over ${checks.changePixels} px within ${checks.full.captionRing} px of the text are above gray ${checks.full.captionGround}`
+      : `nothing lighter than gray ${checks.full.captionGround} within ${checks.full.captionRing} px of any caption`,
+    cites: runsOf(lit).map((r) => {
+      const f = r.reduce((a, b) => (px.litGround[b] > px.litGround[a] ? b : a));
+      return { frame: f, boxes: captionBoxes[f] ? [inflate(captionBoxes[f], checks.full.captionRing)] : [], note: `caption-ground: ${px.litGround[f]} light px round the caption` };
+    }),
+  });
+
+  const holds = [...px.changedAt, px.frames].slice(1).map((f, i) => ({ from: px.changedAt[i], length: f - px.changedAt[i] }));
+  const long = holds.filter((h) => h.length > checks.full.stillFrames);
+  const longest = holds.reduce((a, b) => (b.length > a.length ? b : a));
+  add({
+    id: "still",
+    status: long.length ? "warn" : "pass",
+    summary: long.length
+      ? `the picture stands still for ${long.map((h) => `${h.length} frames (f${h.from}–${h.from + h.length - 1})`).join(", ")} (over ${checks.full.stillFrames})`
+      : `the picture never stands still for more than ${longest.length} frames (from f${longest.from}; limit ${checks.full.stillFrames})`,
+    cites: long.map((h) => ({ frame: h.from, pair: [h.from, h.from + h.length - 1] as [number, number], note: `still: f${h.from}–${h.from + h.length - 1}` })),
+  });
+
+  // A flickering spark is a strobe: its new shapes, itself coming on included.
+  const shapes = snaps.map((s) => fullOn(s).flatMap((e) => e.sees!.filter((q) => q.shape).map((q) => `${e.id}|${q.shape}`)).join());
+  const news = shapes.flatMap((v, f) => (v && v !== shapes[f - 1] ? [f] : []));
+  const most = news.map((f) => ({ from: f, n: news.filter((g) => g >= f && g < f + fps).length })).reduce((a, b) => (b.n > a.n ? b : a), { from: 0, n: 0 });
+  const times = runsOf(shapes.flatMap((v, f) => (v ? [f] : [])));
+  add({
+    id: "spark",
+    status: most.n > checks.full.sparkShapes ? "fail" : times.length ? "pass" : "skip",
+    summary: `sparks on ${times.map((r) => `f${r[0]}–${r[r.length - 1]}`).join(", ") || "no frame"}; at most ${most.n} new shapes in one second (f${most.from}; limit ${checks.full.sparkShapes})`,
+    cites: most.n > checks.full.sparkShapes ? [{ frame: most.from, note: `spark: ${most.n} shapes in the second from here` }] : [],
+  });
+
+  // The render against single stills: in a long render Chrome can keep stale
+  // tiles of a clipped layer (black squares along the light's edge), which no
+  // still shows.
+  const picks = [
+    ...new Set(
+      cues.beats.flatMap((b: { startFrame: number; endFrame: number }) =>
+        [0, 0.33, 0.67, 1].map((t) => Math.min(px.frames - 1, Math.round(b.startFrame + (b.endFrame - b.startFrame) * t))),
+      ) as number[],
+    ),
+  ];
+  const dir = mkdtempSync(join(tmpdir(), "check-stills-"));
+  try {
+    await renderStills({ serveUrl, id: slug, inputProps: { showSafeArea: false, storyboard, cues }, frames: picks, dir });
+    const { block: size, blockDiff: limit } = checks.full;
+    const rows = blocksOff(render, picks.map((frame) => ({ frame, path: join(dir, `f${frame}.png`) })), { width: VIDEO.width, height: VIDEO.height, size, limit });
+    const off = rows.filter((r) => r.blocks.length);
+    add({
+      id: "tiles",
+      status: off.length ? "fail" : "pass",
+      summary: off.length
+        ? off.map((r) => `f${r.frame}: ${r.blocks.length} blocks of ${size} px differ from a single still`).join("; ")
+        : `${picks.length} frames match their single stills in every ${size} px block (within ${Math.max(...rows.map((r) => r.worst)).toFixed(0)} levels; limit ${limit})`,
+      cites: off.map((r) => ({ frame: r.frame, boxes: r.blocks.slice(0, 12), note: `tiles: differs from a single still by up to ${r0(r.worst)} levels` })),
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 // ---- Audio --------------------------------------------------------------------------------------------
@@ -699,6 +841,9 @@ const visibleOpacity = (snap: FrameSnap, id: string) => {
   const sameWords = spoken.length === words.length && spoken.every((w: string, i: number) => w === words[i].word);
   const lv = renderPcm ? levels(renderPcm) : new Float64Array();
   const onsets: number[] = []; // ms
+  // A take can open on its first word: before the file's start there is silence too.
+  const opens = lv.findIndex((l) => l >= checks.onset.speechDb);
+  if (opens >= 0 && lv.slice(0, opens).every((l) => l > checks.onset.dipDb) && opens * 10 < checks.onset.lookbackMs) onsets.push(0);
   const back = checks.onset.lookbackMs / 10;
   for (let k = 1; k < lv.length; k++) {
     if (lv[k] < checks.onset.speechDb || lv[k - 1] >= checks.onset.speechDb) continue;

@@ -21,11 +21,25 @@ Remotion project: style guide and reusable scene components. 1080×1920, 30 fps.
   (`components/Camera.tsx`) is shown through it, clipped just inside the
   visual zone, and the probe clips its geometry the same way; a caption with
   `until` ends there instead of at the next caption.
+  `params: {cut: true}` on an `appear` or `exit` makes it take no frames, and
+  that entrance doesn't wait for the exit: a clean cut between two shots.
+- `src/components/poster/`: the poster look (episode 007 on): near-black navy,
+  one hard-edged shape of light, a child as the recurring character. An episode
+  opts in with `"look": "poster"` in its storyboard, which gives the navy
+  ground, `$+$` / `$-$` captions drawn as the picture's discs, and PNG frames.
+  Its elements are whole shots (`Stage`, `ShoeStage`, `KeyStage`,
+  `TouchCompare`), registered `full` in `StoryboardPlayer.tsx`; each computes
+  its state in a pure function of the frame (`stageAt`, `shoeAt`, ...), which
+  `poster.test.ts` runs over the episode. Colors and strokes: `poster` in
+  `theme.ts`. `LightCut`'s clipped group is keyed by frame, or a long render
+  keeps stale tiles of it (black squares).
 - `src/probe/`: with the `probe` prop, a composition logs what every frame
   draws (lines, fills, text ink, glyph heights) for `check-render` and
   `measure-tex`; the player marks elements `data-el`, text items `data-text`.
   It reads strokes from `line`, `polyline` and `rect` only, so curves are
   drawn as polylines (`components/geometry.ts`).
+  A `full` element reports only its parts marked `data-see`: those the viewer
+  must be able to see.
 - `src/compositions/StyleSheet.tsx`: visual check for the style guide.
 - `src/brand/`: channel branding (루트와이, √y) as stills in the `brand` folder:
   `Logo` (transparent), `Avatar` (profile picture, 800×800), `Watermark` (video
@@ -52,7 +66,7 @@ npx skills add remotion-dev/skills -a claude-code --copy -y \
   -s remotion-markup -s remotion-render -s remotion-captions -s remotion-docs
 npm run dev                                   # Studio preview
 npm run lint                                  # eslint, tsc over src/ and scripts/
-npm test                                      # vitest: timeline, validator, cue freshness
+npm test                                      # vitest: timeline, components, validator, cue freshness
 npm run verify                                # both, then every episode's checks (CI runs this)
 npx remotion still StyleSheet out/a.png --frame=45
 npx remotion still StyleSheet out/a.png --props='{"showSafeArea":true}'
@@ -116,6 +130,11 @@ node scripts/render.mts $ep
 # theme.ts. → check.json, check.md, check/ (labeled contact sheet, cited
 # frames, before/after pairs) in $ep or --out <dir>; exit 1 on a fail. The
 # files carry no timestamps: re-checking an unchanged render changes nothing.
+# Full-frame pictures (the poster look) bleed off the frame, so instead of
+# bounds and centering: one picture a frame (shots), must-see parts inside the
+# safe area on every frame (seen), dark round every caption (caption-ground),
+# no long standstill (still), no strobing spark (spark), and frames equal to
+# single stills (tiles).
 node scripts/check-render.mts $ep [--out <dir>]
 # Ink box and smallest glyph of TeX as the studio renders it (default size
 # type.mathInline; --display for \displaystyle; --token=mathDisplay | --size=N)

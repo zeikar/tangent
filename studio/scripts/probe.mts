@@ -2,7 +2,7 @@
 // screenshots, and returns what each frame draws (src/probe/snapshot.ts).
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { renderFrames, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderFrames, renderStill, selectComposition } from "@remotion/renderer";
 import { PROBE_PREFIX } from "../src/probe/prefix.ts";
 import { runDir } from "./run-dir.mts";
 
@@ -18,7 +18,8 @@ export type TextItem = {
   lines?: number;
 };
 export type Fill = [...box: Box, opacity: number, corners?: number[]];
-export type ElementSnap = { id: string; lines: Line[]; fills: Fill[]; texts: TextItem[] };
+export type Seen = { what: string; box: Box; shape?: string; key?: string };
+export type ElementSnap = { id: string; lines: Line[]; fills: Fill[]; texts: TextItem[]; sees?: Seen[] };
 export type FrameSnap = { frame: number; els: ElementSnap[]; extra?: unknown };
 
 const studio = join(import.meta.dirname, "..");
@@ -87,4 +88,28 @@ const probe = async (
     out.push(s);
   }
   return out;
+};
+
+// Single stills of a composition, each drawn on its own rather than in a run,
+// written to `dir` as f<frame>.png.
+export const renderStills = async (opts: { serveUrl: string; id: string; inputProps: Record<string, unknown>; frames: number[]; dir: string }) => {
+  const { serveUrl, id, inputProps, dir } = opts;
+  const cwd = process.cwd();
+  process.chdir(studio); // as in probeFrames
+  try {
+    const puppeteerInstance = await openBrowser("chrome");
+    try {
+      const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance, logLevel: "error" });
+      const queue = [...opts.frames];
+      const work = async () => {
+        for (let f = queue.shift(); f !== undefined; f = queue.shift())
+          await renderStill({ composition, serveUrl, inputProps, frame: f, output: join(dir, `f${f}.png`), puppeteerInstance, logLevel: "error" });
+      };
+      await Promise.all([work(), work(), work(), work()]);
+    } finally {
+      await puppeteerInstance.close({ silent: true });
+    }
+  } finally {
+    process.chdir(cwd);
+  }
 };

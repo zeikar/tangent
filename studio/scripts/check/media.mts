@@ -40,6 +40,9 @@ export type PixelOpts = {
   reactFrames: number[]; // frames to time the first visible change from (words, cues)
   reactionWindow: number; // frames to look for it
   loop: boolean;
+  // Full-frame pictures only: each frame's caption ink box, the ring round it
+  // that must be dark, and how dark.
+  full?: { captions: (Box | undefined)[]; ring: number; ground: number };
 };
 
 export type PixelStats = {
@@ -49,6 +52,10 @@ export type PixelStats = {
   outside: { frame: number; pixels: number; box: Box }[]; // ink outside content x / the zones
   reaction: Map<number, number | null>; // react frame -> frames to the first visible change
   captionChange: number[]; // caption-band pixels changed since the previous frame
+  // With `full`, per frame:
+  litGround: number[]; // pixels in the ring round the caption lighter than `ground`
+  flat: boolean[]; // the visual zone is one tone
+  changedAt: number[]; // frames the visual zone visibly differs from the last such frame
   loopPixels: number | null; // visual-zone pixels differing between the last and first frame
 };
 
@@ -60,7 +67,8 @@ export const pixelPass = (render: string, o: PixelOpts): Promise<PixelStats> =>
     const zoneRows = [o.visual.top, o.visual.bottom + 1] as const;
     const zoneSize = (zoneRows[1] - zoneRows[0]) * W;
     const refs = new Map<number, Uint8Array>(); // visual zone of the frame before each word
-    const stats: PixelStats = { frames: 0, background: 0, visual: [], outside: [], reaction: new Map(), captionChange: [], loopPixels: null };
+    const stats: PixelStats = { frames: 0, background: 0, visual: [], outside: [], reaction: new Map(), captionChange: [], litGround: [], flat: [], changedAt: [], loopPixels: null };
+    let held: Uint8Array | null = null; // the visual zone when it last visibly changed
     const capStart = o.caption.top * W;
     const capSize = (o.caption.bottom + 1 - o.caption.top) * W;
     let prevCaption: Uint8Array | null = null;
@@ -129,6 +137,29 @@ export const pixelPass = (render: string, o: PixelOpts): Promise<PixelStats> =>
         if (changed(ref, zoneStart) > o.changePixels) stats.reaction.set(w, f - w);
         else if (f >= w + o.reactionWindow) stats.reaction.set(w, null);
         if (stats.reaction.has(w)) refs.delete(w);
+      }
+      if (o.full) {
+        const box = o.full.captions[f];
+        let lit = 0;
+        if (box) {
+          const [l, t, r, b] = [Math.floor(box[0]) - 4, Math.floor(box[1]) - 4, Math.ceil(box[2]) + 4, Math.ceil(box[3]) + 4];
+          const d = o.full.ring;
+          for (let y = t - d; y < b + d; y++)
+            for (let x = Math.max(0, l - d); x < Math.min(W, r + d); x++)
+              if ((y < t || y >= b || x < l || x >= r) && frame[y * W + x] > o.full.ground) lit++;
+        }
+        stats.litGround.push(lit);
+        const z = zone();
+        let [lo, hi] = [255, 0];
+        for (let i = 0; i < z.length; i++) {
+          if (z[i] < lo) lo = z[i];
+          if (z[i] > hi) hi = z[i];
+        }
+        stats.flat.push(hi - lo < o.inkLevel);
+        if (!held || changed(held, zoneStart) > o.changePixels) {
+          held = Uint8Array.from(z);
+          stats.changedAt.push(f);
+        }
       }
       if (o.loop) {
         if (f === 0) first = Uint8Array.from(zone());
@@ -222,4 +253,33 @@ export const levels = (s: Int16Array) => {
     out[i] = rms > 0 ? 20 * Math.log10(rms) : -120;
   }
   return out;
+};
+
+// Blocks (`size` px square) of the render's frames whose mean color differs
+// from a still's by more than `limit` levels in any channel.
+export const blocksOff = (
+  render: string,
+  stills: { frame: number; path: string }[],
+  o: { width: number; height: number; size: number; limit: number },
+): { frame: number; blocks: Box[]; worst: number }[] => {
+  const bytes = o.width * o.height * 3;
+  const raw = (args: string[]) =>
+    execFileSync("ffmpeg", ["-v", "error", ...args, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 30 });
+  return stills.map(({ frame, path }) => {
+    const a = raw(["-i", render, "-vf", `select=eq(n\\,${frame}),scale=in_color_matrix=bt709:in_range=tv`, "-frames:v", "1"]);
+    const b = raw(["-i", path]);
+    if (a.length !== bytes || b.length !== bytes) throw new Error(`frame ${frame}: the render and its still differ in size`);
+    const blocks: Box[] = [];
+    let worst = 0;
+    for (let y = 0; y + o.size <= o.height; y += o.size)
+      for (let x = 0; x + o.size <= o.width; x += o.size) {
+        const sum = [0, 0, 0];
+        for (let j = y; j < y + o.size; j++)
+          for (let i = (j * o.width + x) * 3, k = 0; k < o.size * 3; k++) sum[k % 3] += a[i + k] - b[i + k];
+        const off = Math.max(...sum.map(Math.abs)) / o.size ** 2;
+        worst = Math.max(worst, off);
+        if (off > o.limit) blocks.push([x, y, x + o.size, y + o.size]);
+      }
+    return { frame, blocks, worst };
+  });
 };

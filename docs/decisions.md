@@ -20,6 +20,11 @@ LLM-drawn SVG ends up looking like clip art. Kurzgesagt-ish scenes come later
 via image-generated stills split into layers and animated in code (parallax,
 reveals).
 
+From episode 007 (2026-12-27) the look is a flat poster drawn in code:
+near-black navy, one large hard-edged shape of light, few flat colors, and a
+child as the recurring character (`studio/README.md` → `components/poster/`).
+Episodes 001–006 keep the earlier look.
+
 ## Palette: our own blue and yellow, not Manim's
 
 Milestone 1 used Manim's default accents (`#58C4DD` blue, `#F4D345` yellow,

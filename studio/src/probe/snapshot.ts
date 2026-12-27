@@ -5,7 +5,9 @@
 //
 // Elements are the [data-el] wrappers StoryboardPlayer draws, plus the
 // channel mark ("logo"); text items are [data-text] nodes (their value is the
-// kind: name, edge-label, equation, ...).
+// kind: name, edge-label, equation, ...). A [data-full] element is a picture
+// that bleeds off the frame: its shapes say nothing about layout, so it reports
+// only the parts it marks [data-see], which the viewer must be able to see.
 
 import { textNodeInk as glyphInk } from "../components/ink";
 
@@ -24,7 +26,11 @@ export type TextItem = {
   origin?: [x: number, y: number]; // a [data-baseline] marker inside the item: left edge, baseline
   lines?: number; // captions: how many lines the text wraps to
 };
-export type ElementSnap = { id: string; lines: Line[]; fills: Fill[]; texts: TextItem[] };
+// A must-see part of a full-frame picture; `shape` names a spark's current one,
+// `key` tells parts that come and go apart.
+export type Seen = { what: string; box: Box; shape?: string; key?: string };
+// `sees` only on a full-frame element, and only while it draws anything.
+export type ElementSnap = { id: string; lines: Line[]; fills: Fill[]; texts: TextItem[]; sees?: Seen[] };
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const r2 = (n: number) => Number(n.toFixed(2));
@@ -169,8 +175,25 @@ const clipped = (snap: ElementSnap, c: Box): ElementSnap => ({
   }),
 });
 
+const fullSnap = (el: HTMLElement): ElementSnap => {
+  const none = { id: el.dataset.el!, lines: [], fills: [], texts: [] };
+  if (!el.childElementCount) return none;
+  const sees = new Map<string, Seen>(); // a figure half in the light is drawn twice
+  el.querySelectorAll<SVGGraphicsElement>("[data-see]").forEach((g) => {
+    if (g.closest("clipPath")) return;
+    const r = g.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const seen: Seen = { what: g.dataset.see!, box: [r.left, r.top, r.right, r.bottom].map(r1) as Box };
+    if (g.dataset.shape) seen.shape = g.dataset.shape;
+    if (g.dataset.key) seen.key = g.dataset.key;
+    sees.set(JSON.stringify(seen), seen);
+  });
+  return { ...none, sees: [...sees.values()] };
+};
+
 export const snapshot = (): ElementSnap[] =>
   [...document.querySelectorAll<HTMLElement>("[data-el]")].map((el) => {
+    if (el.dataset.full !== undefined) return fullSnap(el);
     const lines: Line[] = [];
     const fills: Fill[] = [];
     el.querySelectorAll<SVGGraphicsElement>("line, polyline, rect, path, polygon").forEach((g) => {
