@@ -1,5 +1,69 @@
 # Review · 008-warm-cool-breath
 
+## Round 4 · 2026-12-28
+
+**Verdict: ship.** The new hand holds up in every beat that shows it. One small note
+(r4#1) that need not hold the episode.
+
+Checked on render `f3a9a740…` (commit b63697b): every beat with the hand, both hand
+moves every 2 frames at the cuff, and every beat end. Evidence is in `review/r4/`.
+
+- **check-render:** 0 fail, 1 warn, 17 pass, 4 skip. My first run failed `freshness`;
+  a second run on the finished file passed. I did not trace the first failure.
+  The render was made again during my review and came out byte for byte the same.
+
+### Issues
+
+1. **r4#1, optional · B7 f907–1025 · the 1 cm bracket sits left of the gap.**
+   (`b7-gap-r3-r4.png`) It spans x 439–471, while the gap at the lips while blowing is
+   about x 459–485. So its middle is about 17 px left of
+   the gap's, and its left leg stands under the lip. In round 3 it was about 8 px further
+   right, with the right leg touching the palm. The storyboard asks for this shift, and
+   with "약 1 cm" right below it still reads. If B7 is opened again: put the bracket a
+   little higher, where the palm curves away, and centre it.
+
+### Checked and fine
+
+- **The hand as a drawing:** four fingers and a thumb that grows out of the palm, the
+  near fingers overlapping the far ones, one clean outline. It reads as an open palm
+  at full size and at phone size. The faint palm lines do not compete with the warm
+  spot. (`ends.png`, `b5-b6-hand.png`)
+- **Air lands on the palm:** the median gap from the last grain to the skin is 12–21 px in
+  B4, 10–13 px in B5 and 1 px in B6, close to round 2 (14–19, 8–11, 1), and grains
+  touch it in every beat.
+- **No grain on the hand:** 723 frames scanned for blue, orange and grey on skin (every
+  frame from f820, every third before, without B2): none. The same scan does find the
+  blue ones of round 1. No orange on the lip in B8 either.
+- **Heat lines (B5):** they start at the little finger's edge, as in round 3, first
+  faint at f556. (`b5-heat.png`)
+- **Warm spot:** in the middle of the palm, under the lines, and as strong as in round 3
+  (ΔE 6.9–7.3 in B6 where both hands show bare palm). At rest it is 0.6. (`b8-hand.png`)
+- **The gap:** the palm's edge at the lips moved by at most 2 px, so it is still about
+  1 cm.
+- **Fringe and fingertips, B7–B9:** the fingers are 12–28 px taller in the close shots
+  and stay clear of the hair. The dark side of the fingers sets them off from the lamp.
+  (`fingertips.png`)
+- **Seam to the cuff:** closed on every frame looked at in f864–908 and f1218–1262. The
+  hand bends in the sleeve without a jump; B7's move speeds up and slows down evenly.
+  (`b7-move.png`, `b9-move.png`)
+- **Safe area:** palm and fingertips pass `seen` on every frame. The thumb is left out
+  of that check, as the storyboard's SAFE AREA note allows. It now reaches x 982 in the
+  wide shot (955 before), 98 px from the frame's edge, so nothing is cut.
+- **Loop:** 314 pixels differ (limit 500).
+- **Warn, five late cues:** the same five as in round 3, accepted for the same reasons.
+- **Unchanged:** the audio is identical to round 3, sample for sample, and captions are
+  the same in the 28 frames compared. `verify.py` passes.
+- **Poster tests:** all 26 pass, but "lands on the palm and never goes over it" ran past
+  vitest's 5 s limit twice while the machine was busy. It passes with a longer limit.
+- **007:** not rendered again. In the shared files only the open palm's code, the 1 cm
+  bracket and the added color changed, and 007 uses none of them.
+- **Before upload:** `publish/008-warm-cool-breath.mp4` is still the round 3 render, and
+  the thumbnail there dates from the same time.
+
+### What the instructions should have said
+
+- Don't start a review while a render or its check is still running on the same episode.
+
 ## Round 3 · 2026-12-28
 
 **Verdict: ship.** r2#1 is fixed, the paler warmth still reads, and I found nothing new
