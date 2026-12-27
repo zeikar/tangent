@@ -1,5 +1,54 @@
 # Review · 007-static-electricity
 
+## Round 8 · 2026-12-27
+
+**Verdict: ship.** The polish holds and nothing new has to be fixed. One optional
+point (r8#1).
+
+Short round on render `8b87199b…` (commit 3585d15): only the changed ranges,
+f0–137 and f936–992, frame by frame where things move. Evidence is in
+`review/r8/`.
+
+- **check-render:** 0 fail, 2 warn, 16 pass, 4 skip. The warns are the two
+  accepted in round 7.
+- **Audio:** identical to round 7, sample for sample.
+
+### Optional
+
+#### 1. B2: the second footprint touches the shoe
+
+The second print ends 2–4 px behind the near shoe's sole. In round 7 that gap was
+about 30 px, and the gap between the two prints is about 75 px. At 270 px wide
+the print and the shoe run together, so it reads a little like part of the shoe.
+The first print is clear, so the trail still leads to the feet. Moving both
+prints about 40 px left would put the first one outside x 140, so the fix is
+closer spacing: move only the second one, by 25–30 px.
+(`b2-prints-shoe.png`, `phone-270.png` f112 and f137)
+
+### Checked and fine
+
+- **r7#1: fixed.** The mouth is open from f936, two frames into the spark, and grows
+  into the recoil. (`b9-mouth.png`)
+- **B1 zap:** the near shoe does not move a pixel from f30 to f62. Knees and arms
+  bend over it without a break.
+- **Camera f64–91:** smooth, no jump at the caption change. (`b1-b2-sheet.png`)
+- **Face:** the turn takes f89–92 with a blink in the middle, then one clean
+  three-quarter face with two eyes, a nose and a small flat mouth. It reads at
+  270 px. (`b2-head-turn.png`)
+- **Footprints as steps:** heel and sole are told apart and point to the door. They
+  appear at f97 and f109, as before.
+- **Frame 0:** spark, finger, knob and startled face read at full size and at
+  270 px. It works as the thumbnail.
+- **Captions:** text and cues unchanged, 29 of 29 in the zone on one line. The
+  check now says "−3–0 frames". In the changed ranges the captions swap exactly on
+  their cues (f70, f934), the same frames as in round 7.
+- **Outside the ranges:** the frames I compared with round 7 differ only by
+  scattered encoder noise.
+
+### What the instructions should have said
+
+- Nothing new.
+
 ## Round 7 · 2026-12-27
 
 **Verdict: ship.** Nothing has to change before upload. The last beat now says
