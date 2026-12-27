@@ -31,8 +31,8 @@ the build reruns without re-aligning.
 
 Where speech ends is measured, not taken from the aligner (its word ends run
 early): the start of the first run of SILENCE_RUN seconds below SILENCE_DB
-after the beat's last word starts. That point is also the beat's
-{"pause": true} anchor.
+after the beat's last word starts; a take already quiet at its end counts as
+silent after it. That point is also the beat's {"pause": true} anchor.
 """
 import array
 import hashlib
@@ -85,6 +85,10 @@ for i in range(0, len(samples), hop):
     chunk = samples[i : i + hop]
     rms = math.sqrt(sum(s * s for s in chunk) / len(chunk)) / 32768
     levels.append(20 * math.log10(rms) if rms > 0 else -120.0)
+# A take can end on the last word's tail: past its end is silence too. One that
+# ends while still loud was cut off, and fails below.
+if levels[-1] < SILENCE_DB:
+    levels += [-120.0] * math.ceil(SILENCE_RUN / HOP)
 
 
 def speech_end(after, before):
@@ -133,13 +137,14 @@ trim = max(0.0, min(onset, aligned[0]["start"]) - LEAD)
 
 # Speech end per beat and the insertion point in the gap after it (take time).
 ends, inserts = [], []  # inserts: (take time, seconds of silence)
-take_len = len(samples) / rate
 for k, bw in enumerate(beat_words):
-    nxt = beat_words[k + 1][0]["start"] if k + 1 < len(beat_words) else take_len
+    nxt = beat_words[k + 1][0]["start"] if k + 1 < len(beat_words) else math.inf
     end = speech_end(bw[-1]["start"], nxt)
     pause = sb["beats"][k]["pauseAfter"]
     if end is None:
-        if pause > 0 or k + 1 == len(beat_words):
+        if k + 1 == len(beat_words):
+            sys.exit(f"{sb['beats'][k]['id']}: the take ends while still sounding; cut off?")
+        if pause > 0:
             sys.exit(f"{sb['beats'][k]['id']}: no {SILENCE_RUN}s silence after its last word to put the pause in")
         end = nxt  # joined straight onto the next beat
     ends.append(end)
