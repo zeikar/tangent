@@ -449,3 +449,30 @@ and their reasons: `episodes/007-static-electricity/checkpoints.md`.
   Studio shows before it types anything.
 - **Open:** whether the poster look and the drawing reviewer become the
   channel's default. Decide with the audience numbers against 001–006.
+
+### Episode 008, warm and cool breath (2026-12-27 → 30)
+
+An easy, familiar question after 007, by the human's choice. Two script
+variants, four takes, four QA rounds, 43.40 s.
+
+- **A mockup of the whole scene comes before the first finished shot.** Only
+  the hand and the mouths had references at first; the human asked whether the
+  air did too. Two scene mockups settled it at once: air as counted grains,
+  breath orange and room blue.
+- **A character drawn small doesn't survive a close-up.** 007's head looked
+  ugly at this size, and the human named the hair as the reason. The first
+  redesign mockups had kept the hair; a sheet with only the hairstyle changed
+  got a pick in one message. Ask which part is wrong before redrawing.
+- **The hand was the last thing to fall.** Three drawing reviews and three QA
+  rounds passed it, and the human found it awkward at the final check. What
+  was wrong was mostly the black palm lines: skin creases go in a slightly
+  darker skin tone, and dark lines are for gaps between fingers. Put a hand
+  that fills a third of the frame in front of the human at the first look.
+- **A finished shot shown early paid off,** and so did the separate drawing
+  reviewer (11 findings, then 8, then none).
+- **A word the take blurs is a script note.** "방 공기" was transcribed as
+  "반공기" in both takes; "주변 공기" fixed it in one retake.
+- **A note sent to a working agent lands after its report.** Production
+  reported, the render was committed and QA started, and only then did it act
+  on the fainter-lines note and replace the render under QA. Wait for the
+  answer to every note before starting QA.
