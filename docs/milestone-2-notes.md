@@ -476,3 +476,8 @@ variants, four takes, four QA rounds, 43.40 s.
   reported, the render was committed and QA started, and only then did it act
   on the fainter-lines note and replace the render under QA. Wait for the
   answer to every note before starting QA.
+- **Upload:** the first run of the `upload` script end to end. It stopped
+  three times, each safely and without a duplicate: Studio's menus don't open
+  in a background tab, the wait after creating the playlist never ended, and
+  the check after going public read the page too early. The last two are fixed;
+  the first is now in the skill.

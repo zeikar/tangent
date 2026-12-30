@@ -1,5 +1,7 @@
 # 008 · 하~ 불면 따뜻한데 후~ 불면 왜 시원할까?
 
+Published: https://youtube.com/shorts/AuE6LrQuWYQ (2026-12-30)
+
 Video: `publish/008-warm-cool-breath.mp4` · Thumbnail: `publish/008-warm-cool-breath.thumb.png`
 
 ## Title

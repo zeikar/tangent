@@ -36,3 +36,4 @@
 - 2026-12-30 · final · approved with metadata: the redrawn hand, the
   "거의 닿게 대고" reading as it is, a new playlist `온도 이야기`. Push,
   release and private upload approved; going public waits for a second yes.
+- 2026-12-30 · public · approved after a look at the private upload.
