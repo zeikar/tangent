@@ -9,7 +9,7 @@
 
 Needs the `chrome` skill, Studio in Korean, and ffmpeg. Stops at the first
 thing that isn't as expected and leaves its tab open to look at. One run at a
-time: tabs opened at the same moment get each other's ids.
+time.
 """
 import base64
 import fcntl

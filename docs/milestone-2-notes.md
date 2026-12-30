@@ -444,7 +444,8 @@ and their reasons: `episodes/007-static-electricity/checkpoints.md`.
   be automated. The agent uploaded the video as private before asking, which
   the skill now rules out with two separate yeses. The human caught that
   playlist and paid promotion were unset; both are now required in
-  `publish.md`. Chrome tabs opened at the same moment swap ids, so the skill
-  checks the file name Studio shows before it types anything.
+  `publish.md`. Chrome tabs opened at the same moment swapped ids (fixed in
+  the `chrome` skill the same day); the skill still checks the file name
+  Studio shows before it types anything.
 - **Open:** whether the poster look and the drawing reviewer become the
   channel's default. Decide with the audience numbers against 001–006.

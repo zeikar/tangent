@@ -38,9 +38,8 @@ Run from the repo root, `Y=.claude/skills/upload/scripts/youtube.py`:
 7. Add the link to `publish.md` and the release notes (episode runbook,
    stage 10).
 
-Run one command at a time, with nothing else opening Chrome tabs: tabs opened
-at the same moment get each other's ids. The script refuses a second run of
-itself, and any video whose file name isn't `<slug>.mp4`.
+Run one command at a time. The script refuses a second run of itself, and any
+video whose file name isn't `<slug>.mp4`.
 
 After a metadata change, before or after publishing: edit `publish.md`, ask
 the human, run `fill`. It enters only what differs. It never removes tags;
