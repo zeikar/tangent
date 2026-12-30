@@ -38,7 +38,9 @@ Run from the repo root, `Y=.claude/skills/upload/scripts/youtube.py`:
 7. Add the link to `publish.md` and the release notes (episode runbook,
    stage 10).
 
-Run one command at a time. The script refuses a second run of itself, and any
+Run one command at a time. For `fill` and `publish`, ask the human to leave its
+tab in front and the window visible until it ends: Studio doesn't open its
+menus in a background tab. The script refuses a second run of itself, and any
 video whose file name isn't `<slug>.mp4`.
 
 After a metadata change, before or after publishing: edit `publish.md`, ask
@@ -75,8 +77,8 @@ Studio's page has changed; don't click around the problem by hand.
 
 `fill`, `verify` and `publish` are safe to run again.
 
-`check` and `verify` have run against the real pages (007, 2026-12-27);
-`fill` only with nothing to change, or with saving switched off. `upload`,
-`publish`, saving, sending a thumbnail and creating a playlist did the same
-steps by hand for 007 but first run as this script with the next episode:
-watch them, then drop this paragraph.
+Not yet run as this script; watch each the first time, then drop its line:
+
+- `publish`: first runs with 008.
+- The wait after creating a playlist: fixed after 008's was made, so it first
+  runs with the next new one.

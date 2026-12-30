@@ -41,7 +41,7 @@ const S = ms => new Promise(r => setTimeout(r, ms));
 const vis = e => !!(e && (e.offsetWidth || e.offsetHeight));
 const press = e => (e.querySelector("button") || e).click();
 const until = async (what, f, ms = 20000) => { const end = Date.now() + ms;
-  for (;;) { const v = f(); if (v) return v; if (Date.now() > end) throw new Error("timed out: " + what); await S(200); } };
+  for (;;) { const v = f(); if (v) return v; if (Date.now() > end) throw new Error("timed out: " + what + (document.hidden ? " (the tab was in the background; Studio doesn't open its menus there)" : "")); await S(200); } };
 const text = e => e.innerText.replace(/\u00a0/g, " ").trim();
 const type = async (box, value) => { box.focus(); const r = document.createRange(); r.selectNodeContents(box);
   const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("insertText", false, value);
@@ -297,7 +297,8 @@ def set_playlist(tab, ep):
           if (!/공개 상태\\n+공개\\n/.test(d.innerText)) throw new Error("new playlist would not be public");
           await type(d.querySelector("#textbox"), name);
           press(await until("create button", () => [...d.querySelectorAll("#create-button")].find(b => vis(b) && b.getAttribute("aria-disabled") === "false")));
-          await until("the new playlist", () => !vis(d) && rows().some(r => r.name === name)); await S(800);
+          // The form's outer element keeps its size once closed; its button doesn't.
+          await until("the new playlist", () => ![...d.querySelectorAll("#create-button")].some(vis) && rows().some(r => r.name === name)); await S(800);
         }
         for (const r of rows()) if (on(r) !== (r.name === name)) { r.box.click(); await S(300); }
         const chosen = rows().filter(on).map(r => r.name).join(", ");
