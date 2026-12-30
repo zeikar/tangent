@@ -33,3 +33,6 @@
 - 2026-12-28 · final · the redrawn hand is fine (seen on two stills): rounder
   fingers, the thumb growing out of the palm, and above all faint palm lines
   instead of black ones.
+- 2026-12-30 · final · approved with metadata: the redrawn hand, the
+  "거의 닿게 대고" reading as it is, a new playlist `온도 이야기`. Push,
+  release and private upload approved; going public waits for a second yes.
