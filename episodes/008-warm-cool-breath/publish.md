@@ -42,7 +42,7 @@ Video: `publish/008-warm-cool-breath.mp4` · Thumbnail: `publish/008-warm-cool-b
 
 ## When uploading
 - Thumbnail: 0:00.7 (anywhere in 0.0–1.4 s), 손바닥에 후~ 부는 아이의 옆얼굴과 손, 그 사이의 가는 입김, 자막 "후— 불면 왜 시원할까요?", 눈을 감기(1.5초부터) 전
-- Playlist: 온도 이야기 (new: create it with this upload)
+- Playlist: 온도 이야기
 - Audience: No, it's not made for kids (아니요, 아동용이 아닙니다)
 - Paid promotion: No (아니요)
 - Altered or synthetic content: No (아니요)
