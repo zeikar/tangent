@@ -274,7 +274,8 @@ def upload(ep):
 def require_visibility(ep, wanted):
     """Read it from a freshly loaded page: Studio's save button says nothing about what was stored."""
     tab = edit_page(ep)
-    if (now := tab.js("return visibility();")) != wanted:
+    # A fresh page can show the old visibility for a moment (008).
+    if (now := tab.js("for (let i = 0; i < 50 && visibility() !== wanted; i++) await S(200); return visibility();", wanted=wanted)) != wanted:
         fail(f"visibility is {now!r}, expected {wanted!r}")
     tab.close()
 

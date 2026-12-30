@@ -77,8 +77,5 @@ Studio's page has changed; don't click around the problem by hand.
 
 `fill`, `verify` and `publish` are safe to run again.
 
-Not yet run as this script; watch each the first time, then drop its line:
-
-- `publish`: first runs with 008.
-- The wait after creating a playlist: fixed after 008's was made, so it first
-  runs with the next new one.
+Not yet run as this script: the wait after creating a playlist, fixed after
+008's was made. Watch it with the next new one, then drop this paragraph.
